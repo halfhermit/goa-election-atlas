@@ -28,3 +28,13 @@ create table if not exists public.pulse (
 );
 create index if not exists pulse_ip_idx on public.pulse (ip_hash, updated_at desc);
 alter table public.pulse enable row level security;
+
+-- Optional: let the server use the anon key instead of the service_role key.
+-- Replace CHANGE_ME with a long random secret and set the same value as SUPABASE_DB_SECRET in Vercel.
+-- create policy server_only on public.tips for all to anon
+--   using ((current_setting('request.headers', true)::json->>'x-atlas-key') = 'CHANGE_ME')
+--   with check ((current_setting('request.headers', true)::json->>'x-atlas-key') = 'CHANGE_ME');
+-- create policy server_only on public.pulse for all to anon
+--   using ((current_setting('request.headers', true)::json->>'x-atlas-key') = 'CHANGE_ME')
+--   with check ((current_setting('request.headers', true)::json->>'x-atlas-key') = 'CHANGE_ME');
+-- revoke all on public.tips, public.pulse from authenticated;

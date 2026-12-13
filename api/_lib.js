@@ -1,11 +1,14 @@
 // Shared helpers for the tips API. Needs env vars SUPABASE_URL, SUPABASE_SERVICE_KEY, ADMIN_TOKEN, TIP_SALT.
+// SUPABASE_SERVICE_KEY may be the service_role key, or the anon key together with SUPABASE_DB_SECRET
+// (sent as the x-atlas-key header that the row-level security policies in supabase/schema.sql check).
 import crypto from 'node:crypto';
 export const SB = process.env.SUPABASE_URL;
 const KEY = process.env.SUPABASE_SERVICE_KEY;
+const DB_SECRET = process.env.SUPABASE_DB_SECRET;
 export async function sb(path, opts = {}) {
   const r = await fetch(`${SB}/rest/v1/${path}`, {
     ...opts,
-    headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', Prefer: 'return=representation', ...(opts.headers || {}) },
+    headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', Prefer: 'return=representation', ...(DB_SECRET ? { 'x-atlas-key': DB_SECRET } : {}), ...(opts.headers || {}) },
   });
   const text = await r.text();
   if (!r.ok) throw new Error(`Supabase ${r.status}: ${text}`);
