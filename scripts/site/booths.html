@@ -1,0 +1,10 @@
+<section class="band" id="booths"><div class="wrap">
+ <h2>Booth-wise results</h2>
+ <p>Results for every polling station, read from the Returning Officers' Form 20 result sheets published by the Chief Electoral Officer, Goa. The sheets are scanned images, so we read them with OCR and checked each booth row: the candidates' votes must add up to the booth's total of valid votes.</p>
+ <div class="seg" role="group" aria-label="Election" id="bYear"><button data-y="2022" aria-pressed="true">Assembly 2022</button><button data-y="2024" aria-pressed="false">Lok Sabha 2024</button></div>
+ <label style="display:inline-grid;gap:2px;font-size:15px">Seat <select id="bSel"></select></label>
+ <p class="warn" id="bNote" style="margin-top:12px"></p>
+ <div id="bSum" style="margin-top:12px"></div>
+ <div class="scroll" style="margin-top:14px"><table id="bTab"></table></div>
+ <p class="note" style="margin-top:10px">Booth figures are EVM votes only; postal ballots are counted separately for the whole seat, so booth totals add up to a little less than the seat totals. Rows marked "auto-fixed" had one unreadable number that we filled in from the booth total. Source: <a href="https://ceo.goa.gov.in/form-20/" target="_blank" rel="noopener">CEO Goa, Form 20</a>.</p>
+</div></section>
