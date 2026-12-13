@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goa Assembly election atlas</title>
+<meta name="author" content="Ajay Manerkar">
+<meta name="claude:search" content="An interactive atlas of Goa Legislative Assembly elections from 1963 to 2022 with a modelled 60-seat boundary map from Census 2011, a clickable map of today's 40 seats, and a 2027 election tracker with sitting MLAs, alliances, candidate news and reader tips. Browse party tallies and seat winners and look up any constituency. Like an election almanac and results explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1b20);--ink:light-dark(#10232a,#e6f0f2);--mut:light-dark(#4d6268,#9db3b8);--sea:light-dark(#0b4f5c,#0f3b45);--seaInk:#f1f8f9;--line:light-dark(#d7e2e4,#23404a);--card:light-dark(#f2f7f8,#102a31);--acc:#f2b705;--lat:#c0502a;--tile:light-dark(#e3ecee,#1b3a43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mukta,Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--sea);color:var(--seaInk);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;gap:4px 18px;align-items:center;overflow-x:auto;white-space:nowrap;height:52px}
+nav b{font-family:Mukta,sans-serif;font-size:19px;margin-right:auto;padding-right:12px;flex:none}
+nav .wrap{scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+@media(max-width:700px){nav{padding:0 12px}nav .wrap{gap:4px 16px;height:48px}nav b{font-size:16px;padding-right:4px}nav a{font-size:14px}}
+nav a{text-decoration:none;opacity:.88;padding:12px 2px;font-size:15px;flex:none}
+nav a:hover{opacity:1}
+nav a[aria-selected=true]{opacity:1;font-weight:600;box-shadow:inset 0 -3px 0 #f2b705}
+body>section,body>header{display:none}body>.on{display:block}
+.hero{background:var(--sea);color:var(--seaInk)}
+.hero p{color:#cfe3e6}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig b{display:block;font:800 clamp(28px,4vw,40px)/1 Mukta,sans-serif;color:var(--acc)}
+.fig span{font-size:14px;color:#cfe3e6}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:8px}
+.seg button{border:1px solid currentColor;background:transparent;color:inherit;padding:6px 12px;cursor:pointer;opacity:.85}
+.seg button[aria-pressed=true]{background:var(--acc);color:#10232a;border-color:var(--acc);opacity:1;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.map{width:100%;height:auto;display:block}
+.tile{cursor:pointer}
+.tile rect{stroke:var(--bg);stroke-width:2}
+.hero .tile rect{stroke:var(--sea)}
+.tile.sel rect{stroke:var(--acc);stroke-width:4}
+.tile text{font:600 8.6px Inter,sans-serif;pointer-events:none}
+.tlab{font:700 12px Mukta,sans-serif;fill:currentColor;opacity:.75}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px 18px}
+.panel h3{font-size:26px;margin-bottom:2px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;margin:10px 0;font-size:15px}
+.kv span:nth-child(even){font-weight:600;text-align:right}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.ramp{height:10px;border-radius:5px;margin-top:6px}
+.note{font-size:14px;color:var(--mut)}
+.hero .note{color:#bcd6da}
+.warn{border-left:4px solid var(--acc);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0;font-size:15px;max-width:none}
+.hero .warn{background:rgba(242,183,5,.12);color:#f1f8f9}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:16px 18px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px}
+.bar .t{height:20px;border-radius:4px;background:var(--tile);overflow:hidden;display:flex}
+.bar .t i{display:block;height:100%}
+.bar b{text-align:right;font-weight:600}
+.yrs{display:grid;gap:5px}
+.yr{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;align-items:center;cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:3px 4px;border-radius:6px;text-align:left;min-height:34px}
+.yr[aria-pressed=true]{background:var(--card);outline:2px solid var(--acc)}
+.yr .t{display:flex;height:22px;border-radius:4px;overflow:hidden}
+.yr .t i{height:100%;display:block}
+.yr span{font-weight:700;font-family:Mukta,sans-serif;font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13.5px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.pd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.vl{fill:transparent;stroke:currentColor;stroke-opacity:.35;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}.vl.in{stroke-opacity:.9;stroke-width:1}.vl.vs{fill:#f2b705;fill-opacity:.55;stroke:#f2b705;stroke-opacity:1;stroke-width:2}.vl:hover{fill:#fff;fill-opacity:.25}
+.vchips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0;max-height:220px;overflow:auto}.vchips button{font:inherit;font-size:13px;padding:4px 8px;min-height:32px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.vchips button[aria-pressed=true]{background:#f2b705;color:#10232a;border-color:#f2b705}.vchips .tn{font-weight:600}
+.zb{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.ac{stroke:var(--bg);stroke-width:1.2;cursor:pointer;vector-effect:non-scaling-stroke}.ac:hover{fill-opacity:.8}.ac.sel{stroke:#f2b705;stroke-width:3.5}
+footer{background:var(--sea);color:#cfe3e6;font-size:14px}
+footer a{color:#fff}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{background:var(--card);border-radius:10px;padding:12px 14px}
+.steps li b{display:block;font-family:Mukta,sans-serif;font-size:18px}
+.mv{display:grid;grid-template-columns:7em minmax(0,1fr) 5em;gap:8px;align-items:center;font-size:14px}
+.mv .t{position:relative;height:20px}
+.mv .t i{position:absolute;top:3px;height:14px;border-radius:3px}
+.hist{display:grid;gap:6px}
+.hist div{display:grid;grid-template-columns:3.4em 4.6em minmax(0,1fr);gap:8px;font-size:14.5px;align-items:baseline}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.tile rect{transition:fill .25s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap" role="tablist" aria-label="Sections"><b>Goa election atlas</b><a href="#projection" role="tab">60-seat model</a><a href="#tracker" role="tab">2027 tracker</a><a href="#proj27" role="tab">2027 projection</a><a href="#booths" role="tab">Booth results</a><a href="#map" role="tab">Today's 40 seats</a><a href="#history" role="tab">Results 1963–2022</a><a href="#lookup" role="tab">Seat lookup</a><a href="#talukas" role="tab">Demographics</a><a href="#method" role="tab">Method</a></div></nav>
+
+<header class="hero band" id="projection"><div class="wrap grid">
+ <div>
+  <h1>A 60-seat Goa Assembly would likely carry 6 ST seats and 1 SC seat</h1>
+  <p>Goa elects 40 MLAs today on a map drawn in 2008. India's new delimitation law points to 60 Assembly seats for Goa, based on Census 2011. This is our model of how those 60 seats could fall. It is not an official map. <a href="#method" style="color:#f2b705">How it was drawn</a>.</p>
+  <div class="figs">
+   <div class="fig"><b>60</b><span>seats, up from 40</span></div>
+   <div class="fig"><b id="fQuota"></b><span>people per seat (2011)</span></div>
+   <div class="fig"><b id="fRes"></b><span>ST + SC seats (today 0 + 1)</span></div>
+   <div class="fig"><b>14</b><span>Assembly elections since 1963</span></div>
+  </div>
+  <div class="seg" role="group" aria-label="Colour the map by" id="metric"></div>
+  <label style="display:inline-flex;gap:6px;align-items:center;min-height:44px;margin-right:10px;color:#e6f0f2"><input type="checkbox" id="gv6" style="min-height:auto;width:20px;height:20px"> Show all village boundaries</label><div class="seg" role="group" aria-label="View" id="view60"><button id="v-geo" aria-pressed="true" data-v="geo">Boundary map</button><button id="v-tile" aria-pressed="false" data-v="tile">Tile view</button></div>
+  <div style="position:relative" id="geo60wrap">
+   <svg id="g60" class="map" style="background:#0a3b45;border-radius:12px;touch-action:none;cursor:grab;max-height:80vh" role="img" aria-label="Boundary map of 60 projected seats"></svg>
+   <div style="position:absolute;right:10px;top:10px;display:grid;gap:6px"><button class="zb" id="z6in" aria-label="Zoom in">+</button><button class="zb" id="z6out" aria-label="Zoom out">−</button><button class="zb" id="z6re" aria-label="Reset view">⟲</button></div>
+  </div>
+  <svg class="map" id="map60" style="display:none" role="img" aria-label="Tile map of 60 projected seats grouped by taluka"></svg>
+  <div id="leg60"></div>
+ </div>
+ <div>
+  <div class="panel" id="detail" aria-live="polite"></div>
+  <p class="warn" style="margin-top:14px">Seat lines are drawn from Census 2011 village and town boundaries, but village populations were not available, so each seat's population is an estimate and every seat shows its taluka's rates for SC, ST, literacy, sex ratio and urban share.</p>
+ </div>
+</div></header>
+
+
+<section class="band" id="tracker"><div class="wrap">
+ <h2>Goa votes in early 2027: who is in the fray</h2>
+ <p>The current Assembly's term ends on 14 March 2027. Poll dates have not been announced yet. This tracker lists only what parties and candidates have announced or what the press has reported, each with its source. It makes no predictions. Last updated <b id="trUpd"></b>. <a href="#tracker" onclick="document.getElementById('mood').scrollIntoView();return false">See the mood of Goans</a>.</p>
+ <div class="figs" style="margin:6px 0 18px">
+  <div class="fig"><b id="trDays" style="color:var(--lat)"></b><span style="color:var(--mut)">days until the term ends</span></div>
+  <div class="fig"><b style="color:var(--lat)">33</b><span style="color:var(--mut)">seats with the ruling side today</span></div>
+  <div class="fig"><b style="color:var(--lat)">8</b><span style="color:var(--mut)">MLAs who switched party since 2022</span></div>
+  <div class="fig"><b id="trClose" style="color:var(--lat)"></b><span style="color:var(--mut)">seats won by under 2,000 votes in 2022</span></div>
+ </div>
+ <h3>The Assembly today</h3>
+ <div class="t" id="trStr" style="display:flex;height:34px;border-radius:6px;overflow:hidden"></div>
+ <div class="legend" id="trStrL"></div>
+ <div class="grid" style="margin-top:26px">
+  <div><h3>Alliances so far</h3><div class="cols" id="trAll" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div></div>
+  <div><h3>Key dates</h3><div id="trDates" class="bars"></div></div>
+ </div>
+ <h3 style="margin-top:28px">All 40 seats</h3>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+  <div class="seg" role="group" aria-label="Filter seats" id="trF"></div>
+  <input id="trQ" type="search" placeholder="Search seat, MLA or party" style="width:min(300px,100%)" aria-label="Search seats">
+ </div>
+ <div class="cols" id="trSeats" style="margin-top:10px"></div>
+ <div class="grid" style="margin-top:28px">
+  <div><h3>Latest news</h3><div id="trNews" class="hist"></div>
+   <h3 style="margin-top:22px">From across the web</h3><p class="note" style="margin-top:-4px">Headlines found automatically on Google News in the last 30 days, refreshed every 30 minutes. They are not checked by us; follow the link to the publisher.</p><div id="trWeb" class="hist"></div></div>
+  <div class="card" id="tipBox">
+   <h3>Send a tip</h3>
+   <p style="font-size:15px">Heard about a candidate, a defection or an alliance? Send it in. Every tip is checked before it appears, so please add a news link if you have one. Personal attacks, unverified allegations and campaign material are not published.</p>
+   <form id="tipForm" novalidate>
+    <label for="tSeat" class="note">Seat</label><br><select id="tSeat" style="width:100%"></select>
+    <div style="margin-top:8px"><label for="tKind" class="note">Type</label><br><select id="tKind" style="width:100%"><option value="candidate">Candidate news</option><option value="alliance">Alliance or party news</option><option value="correction">Correction to this page</option><option value="other">Other</option></select></div>
+    <div style="margin-top:8px"><label for="tBody" class="note">Your tip (max 600 characters)</label><br><textarea id="tBody" maxlength="600" rows="4" style="width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)" required></textarea></div>
+    <div style="margin-top:8px"><label for="tSrc" class="note">Source link (optional)</label><br><input id="tSrc" type="url" placeholder="https://" style="width:100%"></div>
+    <div style="margin-top:8px"><label for="tName" class="note">Your name (optional, shown if published)</label><br><input id="tName" maxlength="60" style="width:100%"></div>
+    <input id="tHp" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <button type="submit" class="zb" style="width:auto;padding:0 18px;margin-top:12px;background:var(--sea);color:#fff;font-size:16px">Send tip</button>
+    <p id="tMsg" class="note" role="status" style="margin-top:8px"></p>
+   </form>
+  </div>
+ </div>
+ <h3 style="margin-top:24px">Reader tips (approved)</h3>
+ <div id="trTips" class="hist"><p class="note">Loading…</p></div>
+ <h2 style="margin-top:40px" id="mood">The mood of Goans</h2>
+ <p>Three published surveys so far, and they disagree a lot: satisfaction with the government ranges from 43% to 62%. None publishes its full method, so treat each as one reading, not the answer.</p>
+ <div id="blackout" class="warn" hidden>Survey results and reader poll results are hidden during the 48 hours before polling, as election law requires.</div>
+ <div class="cols" id="mSurv"></div>
+ <div class="grid" style="margin-top:22px">
+  <div><h3>What voters say matters most</h3><p class="note">VoteVibe survey, September 2026, share naming each as the top issue.</p><div class="bars" id="mIss"></div></div>
+  <div class="card">
+   <h3>Your view: the Goa Pulse</h3>
+   <p style="font-size:15px">A quick reader poll on issues, not parties. It is not a scientific survey: anyone can answer and results reflect only the people who did. One response per device; you can change it later.</p>
+   <form id="pForm">
+    <label for="pIssue" class="note">Which issue matters most to you in 2027?</label><br><select id="pIssue" style="width:100%" required></select>
+    <div style="margin-top:8px"><label for="pDir" class="note">Is Goa heading in the right direction?</label><br><select id="pDir" style="width:100%"><option value="">Choose</option><option value="yes">Right direction</option><option value="no">Wrong direction</option><option value="unsure">Not sure</option></select></div>
+    <div style="margin-top:8px"><label for="pTal" class="note">Your taluka (optional)</label><br><select id="pTal" style="width:100%"></select></div>
+    <button type="submit" class="zb" style="width:auto;padding:0 18px;margin-top:12px;background:var(--sea);color:#fff;font-size:16px">Add my view</button>
+    <p id="pMsg" class="note" role="status" style="margin-top:8px"></p>
+   </form>
+  </div>
+ </div>
+ <h3 style="margin-top:20px">Goa Pulse results <span class="note" id="pN"></span></h3>
+ <div class="grid"><div class="bars" id="pResI"></div><div><div class="bars" id="pResD"></div><div style="margin-top:12px"><label for="pTalF" class="note">Show results for</label> <select id="pTalF"></select></div></div></div>
+
+</div></section>
+
+<section class="band" id="proj27"><div class="wrap">
+ <p class="note" style="margin:0">Unofficial model · not a poll · not a forecast by any official body</p>
+ <h2>2027: who could win each of the 40 seats</h2>
+ <p>This model starts from each seat's 2022 Assembly result, regroups the parties into the 2027 alliances, moves the votes of MLAs who changed party, and mixes in how each seat voted in the 2024 Lok Sabha election. It then reruns the election 2,000 times with random swings to show a range, not one number. Move the sliders to test your own assumptions.</p>
+ <p class="warn" id="pjWarn">This is a simple model built from past results. It knows nothing about candidates who have not been named yet, local feuds, or turnout. Treat it as a way to see which seats are close, not as a prediction.</p>
+ <div class="cols" style="margin-top:14px">
+  <div class="card">
+   <h3>Your assumptions</h3>
+   <div id="pjCtl" style="display:grid;gap:12px"></div>
+   <div class="seg" style="margin-top:12px"><button id="pjReset">Reset to defaults</button></div>
+  </div>
+  <div class="card">
+   <h3>Projected seats</h3>
+   <div id="pjSeats"></div>
+   <p class="note" id="pjMaj" style="margin-top:8px"></p>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:22px">
+  <div>
+   <svg id="pjMap" class="map" style="background:var(--card);border-radius:12px;max-height:80vh" role="img" aria-label="Map of 40 seats coloured by projected leader"></svg>
+   <div id="pjLeg" class="legend"></div>
+  </div>
+  <div class="card" id="pjDet" aria-live="polite"></div>
+ </div>
+ <h3 style="margin-top:26px">Seat by seat</h3>
+ <div class="scroll"><table class="stack" id="pjTab"></table></div>
+ <h3 style="margin-top:26px">How the model works</h3>
+ <ol class="steps" id="pjHow"></ol>
+</div></section>
+<section class="band" id="booths"><div class="wrap">
+ <h2>Booth-wise results</h2>
+ <p>Results for every polling station, read from the Returning Officers' Form 20 result sheets published by the Chief Electoral Officer, Goa. The sheets are scanned images, so we read them with OCR and checked each booth row: the candidates' votes must add up to the booth's total of valid votes.</p>
+ <div class="seg" role="group" aria-label="Election" id="bYear"><button data-y="2022" aria-pressed="true">Assembly 2022</button><button data-y="2024" aria-pressed="false">Lok Sabha 2024</button></div>
+ <label style="display:inline-grid;gap:2px;font-size:15px">Seat <select id="bSel"></select></label>
+ <p class="warn" id="bNote" style="margin-top:12px"></p>
+ <div id="bSum" style="margin-top:12px"></div>
+ <div class="scroll" style="margin-top:14px"><table id="bTab"></table></div>
+ <p class="note" style="margin-top:10px">Booth figures are EVM votes only; postal ballots are counted separately for the whole seat, so booth totals add up to a little less than the seat totals. Rows marked "auto-fixed" had one unreadable number that we filled in from the booth total. Source: <a href="https://ceo.goa.gov.in/form-20/" target="_blank" rel="noopener">CEO Goa, Form 20</a>.</p>
+</div></section>
+<section class="band" id="map"><div class="wrap">
+ <h2>Goa's 40 constituencies on the map</h2>
+ <p>Today's seats, drawn from 2008 boundaries. Click a seat to read its profile and results. Drag to move, use the buttons or scroll to zoom into small town seats like Panaji, Margao and Vasco.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+  <label for="gm">Colour by</label><select id="gm"></select>
+  <label for="gs">Find a seat</label><select id="gs"></select>
+  <label style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="gv" style="min-height:auto;width:20px;height:20px"> Show all village boundaries</label>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div style="position:relative">
+   <svg id="gmap" class="map" style="background:light-dark(#d8eef3,#0d2c35);border-radius:12px;touch-action:none;cursor:grab;max-height:82vh" role="img" aria-label="Map of Goa's 40 assembly constituencies"></svg>
+   <div style="position:absolute;right:10px;top:10px;display:grid;gap:6px"><button class="zb" id="zin" aria-label="Zoom in">+</button><button class="zb" id="zout" aria-label="Zoom out">−</button><button class="zb" id="zre" aria-label="Reset view">⟲</button></div>
+   <div id="gleg"></div>
+  </div>
+  <div class="card" id="gdet" aria-live="polite"></div>
+ </div>
+ <p class="note">Boundaries: DataMeet assembly constituency outlines (from ECI polling station maps) refined with DataMeet's Census 2011 village and town boundaries, so most seat edges follow real village lines. Where a village or town is split between seats, the edge is approximate. Area figures are computed from these shapes. Demographic rates are taluka averages (Census 2011).</p>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+ <h2>How the 60 seats were drawn</h2>
+ <p>We followed the rules the Delimitation Commission normally uses, as far as public data allows. Each step is a modelling choice, listed so you can judge it.</p>
+ <div class="grid">
+  <ol class="steps">
+   <li><b>Equal population per seat</b>Goa's 2011 population of <span id="mTot"></span> divided by 60 gives a target of <span id="mQ"></span> people per seat.</li>
+   <li><b>Talukas kept whole</b>Each of the 11 Census 2011 talukas gets seats in proportion to its population, rounded by the largest-remainder method. No seat crosses a taluka line.</li>
+   <li><b>Drawn from villages</b>Each taluka's 2011 villages and towns are split again and again into two halves of equal estimated population, along the taluka's long axis, until it has its number of seats. Every seat is one connected piece. A village's population is estimated by spreading its present constituency's population (from its share of 2022 electors) evenly over that constituency's area; large towns are cut along straight lines where they must be split.</li>
+   <li><b>Reservation follows the Census share</b>ST share of Goa's population (10.2%) × 60 = 6.1, so 6 ST seats. SC share (1.7%) × 60 = 1.05, so 1 SC seat. Seats with the highest ST share are reserved first; the SC seat goes to the taluka with the highest SC share (Pernem, where today's only SC seat is).</li>
+  </ol>
+  <div class="card">
+   <h3>Seats per taluka, today and projected</h3>
+   <div class="bars" id="talSeats"></div>
+   <p class="note" style="margin-top:10px">Bar length is seats. The figure on the right is the exact population quota before rounding. Seats range from <span id="dLo"></span>% to +<span id="dHi"></span>% of the target. The extremes are in Sattari and Sanguem (fewer people) and Quepem (more), because talukas are kept whole.</p>
+  </div>
+ </div>
+ <h3 style="margin-top:24px">Assumptions and limits</h3>
+ <div class="cols">
+  <div class="card"><b>Not the real map.</b> The Delimitation Commission has not been formed (as of December 2026). It will use village and ward data, hold public hearings, and may cross taluka lines.</div>
+  <div class="card"><b>ST seats are the most uncertain.</b> Because every seat shows its taluka's average, our ST picks favour Quepem, Canacona and Sanguem. Real ST communities (Gawda, Kunbi, Velip) are concentrated in particular villages, so seats in Ponda, Salcete or Sattari could qualify. Press reports on the 40-seat ST plan name Priol, Quepem, Sanguem and Canacona or Nuvem.</div>
+  <div class="card"><b>Lines are illustrative.</b> Village populations were estimated, not taken from the Census, so a seat line could move by a few villages once real village figures are used. Inside towns the lines are straight cuts, not ward boundaries.</div>
+  <div class="card"><b>Curchorem is a weak pick.</b> It is an urban centre inside high-ST Quepem taluka; its own ST share is probably lower than the taluka's 31%. The next seats in line are listed in each seat's panel.</div>
+  <div class="card"><b>Sattari SC/ST share is estimated.</b> It is North Goa's published total minus the other North Goa talukas. Dharbandora (2015) and Kushavati district (2025) did not exist in 2011, so we use the 2011 taluka set and show today's district.</div>
+  <div class="card"><b>Women's reservation</b> (one-third of seats) is part of the new law, but which seats rotate is not decided, so it is not modelled.</div>
+ </div>
+</div></section>
+
+<section class="band" id="talukas" style="background:var(--card)"><div class="wrap">
+ <h2>Goa by taluka, Census 2011</h2>
+ <p>Pick a measure to compare the 11 talukas. ST share is the measure that decides reserved seats.</p>
+ <div class="seg" role="group" aria-label="Measure" id="tmetric"></div>
+ <div class="bars" id="talBars" style="max-width:820px"></div>
+ <div class="scroll" style="margin-top:22px"><table class="stack" id="talTable"></table></div>
+ <p class="note">Population, literacy (age 7+) and urban share: DPSE Goa, Goa at a Glance 2024 (Census 2011 tables). SC and ST shares: Census 2011 via taluka pages. Sattari SC/ST share is our estimate.</p>
+</div></section>
+
+<section class="band" id="history"><div class="wrap">
+ <h2>Every Assembly election since 1963</h2>
+ <p>Goa voted as part of the Union Territory of Goa, Daman and Diu (30 seats) from 1963 to 1984, and as a state with 40 seats from 1989. Click a year.</p>
+ <div class="grid">
+  <div>
+   <div class="yrs" id="yrs"></div>
+   <div class="legend" id="pleg"></div>
+  </div>
+  <div class="card" id="yinfo"></div>
+ </div>
+ <div id="map40wrap" style="margin-top:22px">
+  <h3 id="m40h"></h3>
+  <p class="note">Current (2008) constituencies, grouped by taluka in the same layout as the 60-seat map. Click a tile for its result.</p>
+  <svg class="map" id="map40" style="max-width:760px" role="img" aria-label="Tile map of 40 current seats coloured by winning party"></svg>
+ </div>
+ <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px">
+  <h3 style="margin:0;margin-right:auto" id="tblH"></h3>
+  <label for="q" class="note">Search</label><input id="q" type="search" placeholder="Seat, candidate or party" style="width:min(320px,100%)">
+ </div>
+ <div class="scroll"><table class="stack" id="res"></table></div>
+ <p class="note">Seat-level results as listed on each election's Wikipedia page (from ECI statistical reports). Older names are often abbreviated in the source. Party vote shares for 1999, 2002 and 2007 were not in the source we could reach.</p>
+</div></section>
+
+<section class="band" id="lookup" style="background:var(--card)"><div class="wrap">
+ <h2>Look up a constituency</h2>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label for="acSel">Constituency</label><select id="acSel"></select></div>
+ <div class="cols" style="margin-top:16px">
+  <div><h3>Winners by year</h3><div class="hist" id="acHist"></div><p class="note" style="margin-top:8px">Matched by seat name. Boundaries were redrawn for 1989 and 2008, so a name may cover a different area in earlier years.</p></div>
+  <div><h3>Profile (taluka proxy)</h3><div id="acProf"></div><h3 style="margin-top:16px">In the 60-seat model</h3><div id="acNew"></div></div>
+ </div>
+</div></section>
+
+<footer class="band" id="sources"><div class="wrap">
+ <h2 style="color:#fff">Sources and status</h2>
+ <p>Census 2011 taluka tables: <a href="https://www.dpse.goa.gov.in/Goa-at-Glance-2024.pdf">DPSE Goa, Goa at a Glance 2024</a>. Electors 2022 and seat list: <a href="https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Goa_Legislative_Assembly">list of Goa constituencies</a>. Results: Wikipedia pages for each election from <a href="https://en.wikipedia.org/wiki/1963_Goa,_Daman_and_Diu_Legislative_Assembly_election">1963</a> to <a href="https://en.wikipedia.org/wiki/2022_Goa_Legislative_Assembly_election">2022</a>, which draw on Election Commission of India reports. Official results: <a href="https://ceogoa.nic.in">CEO Goa</a> and <a href="https://eci.gov.in">ECI</a>.</p>
+ <p>Delimitation status (December 2026): the 2008 map with 40 seats is in force. The Goa ST seat readjustment law took effect in August 2026, but the Bombay High Court at Goa stayed the ST population estimate in October 2026. The national delimitation law passed in December 2026 points to 60 Assembly and 3 Lok Sabha seats for Goa.</p>
+ <p style="font-size:16px;color:#fff;font-weight:600">Created by Ajay Manerkar</p>
+ <p>Version 1, 13 December 2026. A model for public discussion, not an official or predictive map. Next step: rebuild seats from village-level Census data.</p>
+</div></footer>
+
+<script>
+{
+const D=__DATA__;
+const PC={BJP:'#f58220',INC:'#1f77d0','INC-U':'#5aa6e8',MGP:'#d6336c',UGP:'#2f9e44',UGDP:'#2f9e44','UGP-F':'#69db7c',IND:'#8a9499',PSP:'#a61e4d',SSP:'#c2255c',JP:'#5c940d',JD:'#2b8a3e',GLP:'#94d82d',SHS:'#e8590c',GRCP:'#74c0fc',NCP:'#1c3f95',SGF:'#9c6644',GVP:'#b08900',GFP:'#0ca678',AAP:'#0b7285',RGP:'#7048e8',AITC:'#20c997',BSP:'#364fc7',JDS:'#40c057',GSM:'#e67700',GSRP:'#868e96',FP:'#adb5bd',NOTA:'#ced4da'};
+const PN={BJP:'Bharatiya Janata Party',INC:'Indian National Congress','INC-U':'Congress (Urs)',MGP:'Maharashtrawadi Gomantak Party',UGP:'United Goans Party',UGDP:'United Goans Democratic Party','UGP-F':'UGP (Furtado group)',IND:'Independent',PSP:'Praja Socialist Party',SSP:'Samyukta Socialist Party',JP:'Janata Party',JD:'Janata Dal',GLP:'Gomantak Lok Pox',SHS:'Shiv Sena',GRCP:'Goa Rajiv Congress',NCP:'Nationalist Congress Party',SGF:'Save Goa Front',GVP:'Goa Vikas Party',GFP:'Goa Forward Party',AAP:'Aam Aadmi Party',RGP:'Revolutionary Goans Party',AITC:'Trinamool Congress',BSP:'Bahujan Samaj Party',JDS:'Janata Dal (Secular)',GSM:'Goa Suraksha Manch',GSRP:'Goa Su-Raj Party',FP:'Frente Popular',NOTA:'None of the above'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc=p=>PC[p]||'#999', fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-IN'), pct=(x,d=1)=>x==null?'–':(x*100).toFixed(d)+'%';
+const $=id=>document.getElementById(id);
+const TABS=['projection','tracker','proj27','booths','map','history','lookup','talukas','method'];
+function show(id){if(!TABS.includes(id))id='projection';for(const x of TABS)$(x).classList.toggle('on',x===id);document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-selected',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+
+// tile layout: taluka -> [row, col, width]
+const LAY={Pernem:[0,2,3],Bardez:[1,0,5],Bicholim:[1,5,2],Sattari:[1,7,1],Tiswadi:[3,1,4],Ponda:[3,5,2],Mormugao:[5,0,3],Salcete:[7,0,4],Quepem:[7,4,2],Sanguem:[7,6,2],Canacona:[9,4,2]};
+const TORDER={Salcete:[28,29,30,31,33,32,35,34],Bardez:[6,4,5,10,7,8,9],Tiswadi:[14,15,13,12,11],Mormugao:[27,26,25,24],Ponda:[20,21,23,22],Bicholim:[3,17,16],Sattari:[19,18],Pernem:[1,2],Quepem:[37,36],Sanguem:[38,39],Canacona:[40]};
+function cells(groups){ // groups: {taluka:[items]}
+ const out=[];for(const [t,items] of Object.entries(groups)){const [r,c,w]=LAY[t];items.forEach((it,i)=>out.push({it,t,r:r+Math.floor(i/w),c:c+i%w}))}return out}
+function drawMap(svg,groups,fill,label,onClick,selId,dark){
+ const cs=cells(groups),S=60,P=76,G=4,W=8*S,H=11*P;svg.setAttribute('viewBox',`-2 -2 ${W+4} ${H}`);
+ const labs=Object.keys(groups).map(t=>{const [r,c]=LAY[t];return `<text class="tlab" x="${c*S+3}" y="${r*P+12}">${t}</text>`}).join('');
+ svg.innerHTML=labs+cs.map(({it,r,c})=>{const f=fill(it),[l1,l2]=label(it);const txt=lum(f)>.55?'#10232a':'#fff';const y=r*P+16;
+  return `<g class="tile${it.key===selId?' sel':''}" tabindex="0" role="button" data-k="${esc(it.key)}" aria-label="${esc(l1)}"><rect x="${c*S+G/2}" y="${y}" width="${S-G}" height="${P-20}" rx="7" fill="${f}"/><text x="${c*S+S/2}" y="${y+24}" text-anchor="middle" fill="${txt}">${esc(l1.length>12?l1.slice(0,11)+'…':l1)}</text><text x="${c*S+S/2}" y="${y+39}" text-anchor="middle" fill="${txt}" opacity=".85">${esc(l2||'')}</text></g>`}).join('');
+ svg.querySelectorAll('.tile').forEach(g=>{const go=()=>onClick(g.dataset.k);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+function lum(h){if(!h||h[0]!=='#')return .5;const n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255}
+function ramp(t,a='#e6f2f3',b='#0b4f5c'){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);const m=(s)=>Math.round(((A>>s)&255)+(((B>>s)&255)-((A>>s)&255))*t);return '#'+[16,8,0].map(s=>m(s).toString(16).padStart(2,'0')).join('')}
+// ---- 60-seat projection ----
+const M=D.M,S60=D.S.map(s=>({...s,key:'s'+s.id})),GEOT=__TAL__;
+$('dLo').textContent=M.devRange[0];$('dHi').textContent=M.devRange[1];
+$('fQuota').textContent=fmt(M.quota);$('fRes').textContent=M.nST+' + '+M.nSC;$('mTot').textContent=fmt(M.total);$('mQ').textContent=fmt(M.quota);
+const MET=[['res','Reservation'],['st','ST share'],['sc','SC share'],['lit','Literacy'],['urb','Urban share'],['sr','Sex ratio'],['dev','Size vs target']];
+const GEO=__GEO__;const VIL=GEO.vils;
+const V40={},V60={};VIL.forEach((v,i)=>{for(const [k] of v.a)(V40[k]??=[]).push(i);for(const [k] of v.s)(V60[k]??=[]).push(i)});
+for(const o of [V40,V60])for(const k in o)o[k].sort((a,b)=>VIL[a].n.localeCompare(VIL[b].n));
+const vkind=v=>v.ty==='T'?'town':'village';
+function vchips(list,key,cur,share){return `<div class="vchips">${list.map(i=>{const v=VIL[i],p=share(v);return `<button data-v="${i}" aria-pressed="${i===cur}" class="${v.ty==='T'?'tn':''}" title="${esc(v.n)}, ${vkind(v)}${p<90?', about '+p+'% of its area in this seat':''}">${esc(v.n)}${p<90?'*':''}</button>`}).join('')}</div>`}
+function vbox(i){if(i==null)return'';const v=VIL[i];const ac=v.a.map(([k,p])=>esc(D.AC.find(a=>a.no===k).name)+(v.a.length>1?` (${p}%)`:'')).join(', ');const s6=v.s.map(([k,p])=>esc(S60.find(x=>x.id===k).name)+(v.s.length>1?` (${p}%)`:'')).join(', ');
+ return `<div style="border:2px solid #f2b705;border-radius:10px;padding:10px 12px;margin:0 0 12px"><p class="note" style="margin:0">Selected ${vkind(v)} · ${esc(v.t)} taluka · ${v.km2} km²</p><b style="font-size:19px">${esc(v.n)}</b><p style="margin:4px 0 0;font-size:15px">Today's seat: ${ac}<br>60-seat model: ${s6}</p></div>`}
+function vlayer(list,all,cur,z,col){const inn=new Set(list);let h='',lb='';VIL.forEach((v,i)=>{const n=inn.has(i);if(!all&&!n)return;h+=`<path class="vl${n?' in':''}${i===cur?' vs':''}" data-v="${i}" d="${v.d}"><title>${esc(v.n)} (${vkind(v)}, ${esc(v.t)})</title></path>`;if(n&&z>=2&&v.km2*z*z>=6||i===cur)lb+=`<text x="${v.cx}" y="${v.cy}" font-size="${(8/Math.sqrt(z)).toFixed(1)}">${esc(v.n)}</text>`});
+ return `<g style="color:${col}">${h}</g><g pointer-events="none" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle" fill="${col}" stroke="${col==='#fff'?'#0a3b45':'light-dark(#fff,#0d2c35)'}" stroke-width="2.5" paint-order="stroke" stroke-opacity=".8" data-lb>${lb}</g>`}
+function pinch(svg,get,set,done,maxW){const P=new Map();let L=0;
+ svg.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){const [a,b]=[...P.values()];L=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ svg.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size!==2||!L)return;const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!d)return;const vb=get(),r=svg.getBoundingClientRect(),s=vb[2]/r.width,cx=vb[0]+((a[0]+b[0])/2-r.left)*s,cy=vb[1]+((a[1]+b[1])/2-r.top)*s,w=Math.min(maxW,Math.max(60,vb[2]*L/d)),h=w*vb[3]/vb[2];L=d;set([cx-(cx-vb[0])*w/vb[2],cy-(cy-vb[1])*h/vb[3],w,h]);svg.setAttribute('viewBox',get().join(' '))});
+ const up=e=>{if(P.delete(e.pointerId)&&L&&P.size<2){L=0;done()}};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);return P}
+let met='res',sel='s56',vs6=null;
+const rng=k=>{const v=S60.map(s=>s[k]);return [Math.min(...v),Math.max(...v)]};
+function f60(s){if(met==='res')return s.res==='ST'?'#c0502a':s.res==='SC'?'#f2b705':'#9fc7cd';if(met==='dev'){const t=Math.min(1,Math.abs(s.dev)/14);return s.dev<0?ramp(t,'#e6f2f3','#1f77d0'):ramp(t,'#fdf3e1','#c0502a')}const [a,b]=rng(met);return ramp((s[met]-a)/(b-a||1))}
+function lab60(s){const v=met==='res'?(s.res==='GEN'?'':s.res):met==='sr'?s.sr:met==='dev'?(s.dev>0?'+':'')+s.dev+'%':(s[met]*100).toFixed(met==='sc'?1:0)+'%';return [s.name,v]}
+function leg60(){const L=$('leg60');if(met==='res'){L.innerHTML=`<div class="legend"><span><i style="background:#c0502a"></i>ST reserved (${M.nST})</span><span><i style="background:#f2b705"></i>SC reserved (${M.nSC})</span><span><i style="background:#9fc7cd"></i>General (${60-M.nST-M.nSC})</span></div>`;return}
+ if(met==='dev'){L.innerHTML=`<div class="legend"><span><i style="background:#1f77d0"></i>Smaller than ${fmt(M.quota)}</span><span><i style="background:#c0502a"></i>Larger</span></div>`;return}
+ const [a,b]=rng(met),f=v=>met==='sr'?v:(v*100).toFixed(1)+'%';L.innerHTML=`<div class="legend"><span>${f(a)}</span><span style="flex:1;min-width:120px"><div class="ramp" style="background:linear-gradient(90deg,#e6f2f3,#0b4f5c)"></div></span><span>${f(b)}</span></div>`}
+function grp60(){const g={};for(const s of S60)(g[s.taluka]??=[]).push(s);return g}
+function detail(){const s=S60.find(x=>x.key===sel);const tag=s.res==='ST'?['#c0502a','#fff','ST reserved']:s.res==='SC'?['#f2b705','#10232a','SC reserved']:['#9fc7cd','#10232a','General'];
+ const next=S60.filter(x=>x.res!=='ST').sort((a,b)=>a.strank-b.strank).slice(0,3).map(x=>x.name).join(', ');
+ $('detail').innerHTML=`<p class="note" style="margin:0">Projected seat ${s.id} of 60 · ${esc(s.taluka)} taluka · ${esc(s.dist)} district</p><h3>${esc(s.name)}</h3><span class="tag" style="background:${tag[0]};color:${tag[1]}">${tag[2]}</span>
+ <div class="kv"><span>Population (2011, est.)</span><span>${fmt(s.pop)}</span><span>Difference from target</span><span>${s.dev>0?'+':''}${s.dev}%</span><span>ST share*</span><span>${pct(s.st)}</span><span>SC share*</span><span>${pct(s.sc)}</span><span>Literacy*</span><span>${pct(s.lit)}</span><span>Sex ratio* (women per 1,000 men)</span><span>${s.sr}</span><span>Urban share*</span><span>${pct(s.urb,0)}</span><span>Area</span><span>${s.km2} km²</span><span>Rank by ST share</span><span>${s.strank} of 60</span></div>
+ <p style="margin:0 0 4px;font-weight:600">Takes in people from today's seats</p><p style="margin:0">${s.parts.map(p=>`${esc(p[0])} <span class="note">(about ${p[1]}% of it)</span>`).join(', ')}</p>
+ <p class="note" style="margin-top:10px">* Taluka rate, Census 2011.${s.res==='ST'&&s.main==='Curchorem'?' Low-confidence ST pick: Curchorem town likely has a lower ST share than the taluka.':''} Next in line for ST reservation: ${esc(next)}.</p>
+ <p style="margin:14px 0 2px;font-weight:600">Villages and towns in this seat (${(V60[s.id]||[]).length})</p>${vchips(V60[s.id]||[],'s',vs6,v=>(v.s.find(x=>x[0]===s.id)||[0,0])[1])}<p class="note" style="margin-top:6px">Towns in bold. * Only part of it falls in this seat. Tap a name to find it on the map.</p>`;
+ $('detail').insertAdjacentHTML('afterbegin',vbox(vs6))}
+$('detail').addEventListener('click',e=>{const b=e.target.closest('.vchips button');if(!b)return;vs6=+b.dataset.v;g6draw();detail()});
+
+let VB6=[0,0,1000,__H__];const g6=$('g60');let view='geo';
+function g6draw(){g6.setAttribute('viewBox',VB6.join(' '));const z=1000/VB6[2];
+ g6.innerHTML=S60.map(s=>`<path class="ac${s.key===sel?' sel':''}" style="stroke:#0a3b45" data-k="${s.key}" d="${s.d}" fill="${f60(s)}"><title>${esc(s.name)}</title></path>`).join('')+
+ vlayer(V60[+sel.slice(1)]||[],$('gv6').checked,vs6,z,'#fff')+
+ `<g pointer-events="none">${GEOT.map(t=>`<path d="${t.d}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`).join('')}</g>`+
+ `<g pointer-events="none" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">${S60.map(s=>{if(s.km2*z*z<20)return'';const [l1,l2]=lab60(s);const fs=(11/Math.sqrt(z)).toFixed(1),c=lum(f60(s))>.55?'#10232a':'#fff';return `<text x="${s.cx}" y="${s.cy}" font-size="${fs}" fill="${c}">${esc(l1)}</text>${l2?`<text x="${s.cx}" y="${s.cy+12/Math.sqrt(z)}" font-size="${fs}" fill="${c}" opacity=".85">${esc(l2)}</text>`:''}`}).join('')}</g>`;
+ const q=g6.querySelector('.ac.sel');if(q)q.parentNode.insertBefore(q,q.parentNode.querySelector('g'));const lb=g6.querySelector('[data-lb]');if(lb)g6.appendChild(lb)}
+let d6=null,m6=false;
+g6.addEventListener('click',e=>{if(m6)return;const v=e.target.closest('.vl');if(v){const i=+v.dataset.v;vs6=i;if(!VIL[i].s.some(x=>'s'+x[0]===sel))sel='s'+VIL[i].s[0][0];render60();return}const p=e.target.closest('.ac');if(p){if(p.dataset.k!==sel)vs6=null;sel=p.dataset.k;render60()}});
+$('gv6').onchange=g6draw;
+const P6=pinch(g6,()=>VB6,v=>VB6=v,()=>{d6=null;g6draw()},1050);
+function z6(f,cx,cy){cx??=VB6[0]+VB6[2]/2;cy??=VB6[1]+VB6[3]/2;const w=Math.min(1050,Math.max(60,VB6[2]*f)),h=w*VB6[3]/VB6[2];VB6=[cx-(cx-VB6[0])*w/VB6[2],cy-(cy-VB6[1])*h/VB6[3],w,h];g6draw()}
+$('z6in').onclick=()=>z6(.6);$('z6out').onclick=()=>z6(1/.6);$('z6re').onclick=()=>{VB6=[0,0,1000,__H__];g6draw()};
+g6.addEventListener('wheel',e=>{e.preventDefault();const r=g6.getBoundingClientRect(),s=VB6[2]/r.width;z6(e.deltaY<0?.8:1.25,VB6[0]+(e.clientX-r.left)*s,VB6[1]+(e.clientY-r.top)*s)},{passive:false});
+g6.addEventListener('pointerdown',e=>{d6={x:e.clientX,y:e.clientY,vb:[...VB6]};m6=false});
+window.addEventListener('pointermove',e=>{if(!d6)return;if(P6.size>1){m6=true;return}const r=g6.getBoundingClientRect(),s=VB6[2]/r.width,dx=e.clientX-d6.x,dy=e.clientY-d6.y;if(Math.abs(dx)+Math.abs(dy)>4)m6=true;if(m6){VB6=[d6.vb[0]-dx*s,d6.vb[1]-dy*s,VB6[2],VB6[3]];g6.setAttribute('viewBox',VB6.join(' '))}});
+window.addEventListener('pointerup',()=>{if(d6&&m6)g6draw();d6=null;setTimeout(()=>m6=false,0)});
+$('view60').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;$('view60').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('geo60wrap').style.display=view==='geo'?'':'none';$('map60').style.display=view==='tile'?'':'none'};
+function render60(){drawMap($('map60'),grp60(),f60,lab60,k=>{if(k!==sel)vs6=null;sel=k;render60()},sel);g6draw();leg60();detail()}
+$('metric').innerHTML=MET.map(([k,l])=>`<button id="m-${k}" aria-pressed="${k===met}" data-k="${k}">${l}</button>`).join('');
+$('metric').onclick=e=>{const b=e.target.closest('button');if(!b)return;met=b.dataset.k;$('metric').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render60()};
+render60();
+// taluka seats bars
+const maxS=Math.max(...D.T.map(t=>t.seats60));
+$('talSeats').innerHTML=D.T.map(t=>`<div class="bar"><span>${t.name}</span><div style="display:grid;gap:2px"><div class="t" style="height:9px"><i style="width:${t.seats40/maxS*100}%;background:#9fc7cd"></i></div><div class="t" style="height:13px"><i style="width:${t.seats60/maxS*100}%;background:#0b4f5c"></i></div></div><b>${t.seats40}→${t.seats60} <span class="note">${M.quotaExact[t.name]}</span></b></div>`).join('')+`<div class="legend"><span><i style="background:#9fc7cd"></i>40 seats (2008, by main taluka)</span><span><i style="background:#0b4f5c"></i>60 seats (model)</span></div>`;
+// ---- talukas ----
+const TM=[['st','ST share',v=>pct(v)],['sc','SC share',v=>pct(v)],['lit','Literacy',v=>pct(v)],['urb','Urban share',v=>pct(v,0)],['sr','Sex ratio',v=>v],['pop','Population',fmt]];let tm='st';
+function renderT(){const [k,,f]=TM.find(x=>x[0]===tm);const T=[...D.T].sort((a,b)=>b[k]-a[k]);const mx=Math.max(...T.map(t=>t[k])),mn=k==='sr'?850:0;
+ $('talBars').innerHTML=T.map(t=>`<div class="bar"><span>${t.name}${t.est&&(k==='st'||k==='sc')?'*':''}</span><div class="t"><i style="width:${(t[k]-mn)/(mx-mn)*100}%;background:${k==='st'?'#c0502a':'#0b4f5c'}"></i></div><b>${f(t[k])}</b></div>`).join('')+(k==='sr'?'<p class="note">Bars start at 850.</p>':'')+(k==='st'||k==='sc'?'<p class="note">* Estimated.</p>':'')}
+$('tmetric').innerHTML=TM.map(([k,l])=>`<button id="t-${k}" aria-pressed="${k===tm}" data-k="${k}">${l}</button>`).join('');
+$('tmetric').onclick=e=>{const b=e.target.closest('button');if(!b)return;tm=b.dataset.k;$('tmetric').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderT()};renderT();
+$('talTable').innerHTML=`<thead><tr><th>Taluka</th><th>District (2026)</th><th>Population</th><th>Sex ratio</th><th>Literacy</th><th>Urban</th><th>SC</th><th>ST</th><th>Seats 40→60</th></tr></thead><tbody>`+D.T.map(t=>`<tr><td><b>${t.name}</b></td><td>${t.dist}</td><td class="n">${fmt(t.pop)}</td><td class="n">${t.sr}</td><td class="n">${pct(t.lit)}</td><td class="n">${pct(t.urb,0)}</td><td class="n">${pct(t.sc)}${t.est?'*':''}</td><td class="n">${pct(t.st)}${t.est?'*':''}</td><td class="n">${t.seats40}→${t.seats60}</td></tr>`).join('')+`<tr><td><b>Goa</b></td><td></td><td class="n"><b>${fmt(M.total)}</b></td><td></td><td></td><td></td><td class="n">${pct(M.scShare)}</td><td class="n">${pct(M.stShare)}</td><td class="n">40→60</td></tr></tbody>`;
+// ---- history ----
+const E=D.E;let yi=E.length-1;
+$('yrs').innerHTML=E.map((e,i)=>{const tot=Object.values(e.tally).reduce((a,b)=>a+b,0);return `<button class="yr" id="y${e.y}" data-i="${i}" aria-pressed="${i===yi}" aria-label="${e.y} election"><span>${e.y}</span><div class="t">${Object.entries(e.tally).map(([p,n])=>`<i title="${p} ${n}" style="width:${n/tot*100}%;background:${pc(p)}"></i>`).join('')}</div></button>`}).join('');
+const used=[...new Set(E.flatMap(e=>Object.keys(e.tally)))].filter(p=>p!=='NOTA');
+$('pleg').innerHTML=used.map(p=>`<span title="${esc(PN[p]||p)}"><i style="background:${pc(p)}"></i>${p}</span>`).join('');
+$('yrs').onclick=e=>{const b=e.target.closest('.yr');if(!b)return;yi=+b.dataset.i;$('yrs').querySelectorAll('.yr').forEach(x=>x.setAttribute('aria-pressed',x===b));renderY()};
+let sel40=null;
+function renderY(){const e=E[yi];const maj=Math.floor(e.seats/2)+1;const top=Object.entries(e.tally)[0];
+ $('yinfo').innerHTML=`<h3 style="font-size:28px">${e.y} · ${e.seats} seats</h3><p class="note" style="margin:0 0 8px">${esc(e.era)} · majority ${maj}${e.turnout?` · turnout ${e.turnout}%`:''}</p>
+ <p style="margin:0 0 10px"><b>Chief Minister after the vote:</b> ${esc(e.cm)}</p>
+ <div class="bars">${Object.entries(e.tally).map(([p,n])=>`<div class="bar"><span title="${esc(PN[p]||p)}">${p}</span><div class="t"><i style="width:${n/e.seats*100}%;background:${pc(p)}"></i></div><b>${n}</b></div>`).join('')}</div>
+ ${e.vote?`<p style="margin:14px 0 6px;font-weight:600">Vote share</p><div class="bars">${Object.entries(e.vote).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<div class="bar"><span>${p}</span><div class="t"><i style="width:${v/50*100}%;background:${pc(p)};opacity:.75"></i></div><b>${v}%</b></div>`).join('')}</div>`:'<p class="note" style="margin-top:12px">Vote shares not available in our source for this year.</p>'}
+ ${e.note?`<p class="note" style="margin-top:12px">${esc(e.note)}</p>`:''}`;
+ const cur=e.y>=2012;$('map40wrap').style.display=cur?'':'none';
+ if(cur){$('m40h').textContent=`${e.y} winners on today's map`;const g={};const acs=D.AC;for(const [t,ids] of Object.entries(TORDER))g[t]=ids.map(no=>{const r=e.rows.find(x=>x[0]===no);return {key:'a'+no,no,r}});
+  drawMap($('map40'),g,it=>pc(it.r[3]),it=>[it.r[1],it.r[3]],k=>{sel40=k;$('q').value=E[yi].rows.find(x=>'a'+x[0]===k)[1];renderTbl();renderY();$('res').scrollIntoView({block:'nearest'})},sel40)}
+ renderTbl()}
+function renderTbl(){const e=E[yi],q=$('q').value.trim().toLowerCase();$('tblH').textContent=`${e.y} results by seat`;
+ const rows=e.rows.filter(r=>!q||r.slice(1,6).join(' ').toLowerCase().includes(q));
+ $('res').innerHTML=`<thead><tr><th>No</th><th>Seat</th><th>Winner</th><th>Party</th><th>Runner-up</th><th>Margin</th></tr></thead><tbody>`+rows.map(r=>`<tr><td class="n">${r[0]}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td><span class="pd" style="background:${pc(r[3])}"></span>${esc(r[3])}</td><td>${esc(r[4])}${r[5]?` <span class="note">(${esc(r[5])})</span>`:''}</td><td class="n">${fmt(r[6])}</td></tr>`).join('')+(rows.length?'':'<tr><td colspan="6">No match.</td></tr>')+'</tbody>'}
+$('q').oninput=renderTbl;renderY();
+// ---- lookup ----
+const norm=s=>s.toLowerCase().replace(/^st\.? ?/,'saint ').replace('santa cruz','saint cruz').replace('santo andre','saint andre').replace('marmagoa','mormugao').replace(/[^a-z]/g,'');
+$('acSel').innerHTML=D.AC.map(a=>`<option value="${a.no}">${a.no}. ${esc(a.name)}</option>`).join('');
+function renderAC(){const a=D.AC.find(x=>x.no==$('acSel').value);const n=norm(a.name);const t=D.T.find(x=>x.name===a.taluka);
+ const h=E.map(e=>{const r=e.rows.find(x=>norm(x[1])===n);return r?`<div><b>${e.y}</b><span><span class="pd" style="background:${pc(r[3])}"></span>${esc(r[3])}</span><span>${esc(r[2])}${r[6]!=null?` <span class="note">by ${fmt(r[6])}</span>`:''}</span></div>`:''}).filter(Boolean);
+ $('acHist').innerHTML=h.join('')||'<p>No earlier seat with this name.</p>';
+ $('acProf').innerHTML=`<div class="kv" style="max-width:420px"><span>Main taluka (approx.)</span><span>${esc(a.taluka)}</span><span>Electors, 2022</span><span>${fmt(a.el)}</span><span>Est. population, 2011</span><span>${fmt(a.pop)}</span><span>Taluka ST / SC share</span><span>${pct(t.st)} / ${pct(t.sc)}</span><span>Taluka literacy</span><span>${pct(t.lit)}</span><span>Taluka sex ratio</span><span>${t.sr}</span><span>Taluka urban share</span><span>${pct(t.urb,0)}</span></div>`;
+ const ns=S60.filter(s=>s.parts.some(p=>p[0]===a.name));
+ $('acNew').innerHTML=ns.map(s=>{const p=s.parts.find(p=>p[0]===a.name);return `<p style="margin:0 0 6px"><button class="seg" style="all:unset;cursor:pointer;text-decoration:underline" data-k="${s.key}">${esc(s.name)}</button> takes about ${p[1]}% of it${s.res!=='GEN'?` · <b>${s.res} reserved</b>`:''}</p>`}).join('');
+ $('acNew').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=b.dataset.k;render60();location.hash='projection'})}
+$('acSel').onchange=renderAC;
+// ---- 2027 tracker ----
+const TR=__TRACKER__;const PCX={...PC,VACANT:'#c9d3d6'};
+const dd=s=>{const [y,m,d]=s.split('-').map(Number);return d?new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})};
+$('trUpd').textContent=dd(TR.updated);
+{const [y,m,d]=TR.termEnd.split('-').map(Number);const n=new Date();$('trDays').textContent=Math.max(0,Math.ceil((new Date(y,m-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5))}
+$('trClose').textContent=TR.seats.filter(s=>s.margin<2000).length;
+$('trStr').innerHTML=TR.strength.map(([p,n,s])=>`<i title="${p} ${n}" style="width:${n/40*100}%;background:${PCX[p]};${s==='gov'?'':'opacity:.85'}"></i>`).join('');
+$('trStrL').innerHTML=TR.strength.map(([p,n,s])=>`<span><i style="background:${PCX[p]}"></i>${p==='VACANT'?'Vacant':p} ${n}${s==='gov'?' (ruling side)':''}</span>`).join('')+'<span class="note">Majority is 21.</span>';
+$('trAll').innerHTML=TR.alliances.map(a=>`<div class="card" style="background:var(--bg);border:1px solid var(--line)"><b style="font-family:Mukta,sans-serif;font-size:19px">${a.parties.map(p=>`<span class="pd" style="background:${pc(p)}"></span>`).join('')}${esc(a.name)}</b><br><span class="tag" style="background:var(--tile);margin:4px 0">${esc(a.status)}</span><p style="font-size:14.5px;margin:4px 0">${esc(a.text)}</p><a class="note" href="${esc(a.src)}">Source, ${dd(a.date)}</a></div>`).join('');
+$('trDates').innerHTML=TR.dates.map(x=>`<div style="display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;font-size:15px;opacity:${x.done?.7:1}"><b>${dd(x.d)}</b><span>${x.src?`<a href="${esc(x.src)}">${esc(x.t)}</a>`:esc(x.t)}${x.done?'':' <span class="tag" style="background:#f2b705;color:#10232a">upcoming</span>'}</span></div>`).join('');
+let trf='all',TIPS=[];
+const TF=[['all','All seats'],['close','Close in 2022'],['switch','MLA switched party'],['asp','Candidate news'],['vacant','Vacant']];
+$('trF').innerHTML=TF.map(([k,l])=>`<button id="tf-${k}" data-k="${k}" aria-pressed="${k===trf}">${l}</button>`).join('');
+$('trF').onclick=e=>{const b=e.target.closest('button');if(!b)return;trf=b.dataset.k;$('trF').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));trDraw()};$('trQ').oninput=()=>trDraw();
+function trDraw(){const q=$('trQ').value.trim().toLowerCase();
+ const L=TR.seats.filter(s=>(trf==='all'||trf==='close'&&s.margin<2000||trf==='switch'&&s.note&&s.party!=='VACANT'||trf==='asp'&&(s.asp.length||TIPS.some(t=>t.seat_no===s.no))||trf==='vacant'&&s.party==='VACANT')&&(!q||[s.name,s.mla,s.party,s.p22,...s.asp.map(a=>a.name)].join(' ').toLowerCase().includes(q)));
+ $('trSeats').innerHTML=L.map(s=>{const nt=TIPS.filter(t=>t.seat_no===s.no).length;return `<div class="card" style="border-top:5px solid ${PCX[s.party]}"><p class="note" style="margin:0">Seat ${s.no}${s.no===2?' · SC':''}</p><h3 style="margin:2px 0 4px">${esc(s.name)}</h3>
+ <p style="margin:0 0 4px"><span class="pd" style="background:${PCX[s.party]}"></span><b>${esc(s.mla)}</b> ${s.party==='VACANT'?'':`(${esc(s.party)})`}</p>
+ ${s.note?`<p class="note" style="margin:0 0 4px">${esc(s.note)}</p>`:''}
+ <p class="note" style="margin:0 0 6px">2022: ${esc(s.w22)} (${esc(s.p22)}) won by ${fmt(s.margin)} over ${esc(s.rp)}${s.margin<2000?' · <b style="color:var(--lat)">close seat</b>':''}</p>
+ ${s.asp.map(a=>`<p style="margin:6px 0 0;font-size:14.5px"><span class="tag" style="background:${pc(a.party)};color:#fff">${esc(a.party)}</span> <span class="tag" style="background:var(--tile)">${esc(a.status)}</span><br><b>${esc(a.name)}</b>. ${esc(a.text)} <a class="note" href="${esc(a.src)}">Source, ${dd(a.date)}</a></p>`).join('')}
+ ${nt?`<p class="note" style="margin:6px 0 0">${nt} reader tip${nt>1?'s':''} below</p>`:''}
+ <button class="tipbtn" data-no="${s.no}" style="all:unset;cursor:pointer;color:var(--sea);text-decoration:underline;font-size:14px;margin-top:8px;display:inline-block;color:light-dark(#0b4f5c,#9fc7cd)">Send a tip about ${esc(s.name)}</button></div>`}).join('')||'<p>No seats match.</p>';
+ $('trSeats').querySelectorAll('.tipbtn').forEach(b=>b.onclick=()=>{$('tSeat').value=b.dataset.no;$('tipBox').scrollIntoView({behavior:'smooth',block:'start'});$('tBody').focus({preventScroll:true})})}
+trDraw();
+$('trNews').innerHTML=TR.news.map(n=>`<div style="grid-template-columns:6.8em minmax(0,1fr)"><b>${dd(n.d)}</b><span><a href="${esc(n.src)}">${esc(n.t)}</a> <span class="note">${esc(n.pub)}</span></span></div>`).join('');
+$('tSeat').innerHTML='<option value="0">Whole state</option>'+TR.seats.map(s=>`<option value="${s.no}">${s.no}. ${esc(s.name)}</option>`).join('');
+const live=location.protocol.startsWith('http')&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname);
+function tipsDraw(){const sn=n=>n?TR.seats[n-1].name:'Whole state';$('trTips').innerHTML=TIPS.length?TIPS.map(t=>`<div style="grid-template-columns:6.8em minmax(0,1fr)"><b>${esc(dd(String(t.created_at).slice(0,10)))}</b><span><b>${esc(sn(t.seat_no))}</b> · ${esc(t.body)}${t.source_url?` <a class="note" href="${esc(t.source_url)}">source</a>`:''} <span class="note">${t.name?'from '+esc(t.name):''}</span></span></div>`).join(''):'<p class="note">No approved tips yet.</p>'}
+if(live){fetch('/api/tips').then(r=>r.ok?r.json():[]).then(j=>{TIPS=Array.isArray(j)?j:[];tipsDraw();trDraw()}).catch(()=>{$('trTips').innerHTML='<p class="note">Tips could not be loaded right now.</p>'})}
+else $('trTips').innerHTML='<p class="note">Reader tips show on the live website.</p>';
+/*TIPFORM*/$('tipForm').onsubmit=async e=>{e.preventDefault();const m=$('tMsg');const body=$('tBody').value.trim();
+ if(body.length<15){m.textContent='Please write at least a sentence.';return}
+ if(!live){m.textContent='Tips can be sent from the live website. This preview cannot send them.';return}
+ m.textContent='Sending…';
+ try{const r=await fetch('/api/tip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seat_no:+$('tSeat').value,kind:$('tKind').value,body,source_url:$('tSrc').value.trim(),name:$('tName').value.trim(),website:$('tHp').value})});
+  const j=await r.json().catch(()=>({}));if(r.ok){m.textContent='Thank you. Your tip will be checked before it appears.';$('tBody').value='';$('tSrc').value=''}else m.textContent=j.error||'Sorry, that did not go through. Please try again later.'}
+ catch{m.textContent='Sorry, that did not go through. Please try again later.'}};
+
+
+if(live)fetch('/api/news').then(r=>r.ok?r.json():[]).then(j=>{$('trWeb').innerHTML=(Array.isArray(j)&&j.length)?j.slice(0,25).map(n=>`<div style="grid-template-columns:6.8em minmax(0,1fr)"><b>${esc(new Date(n.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))}</b><span><a href="${esc(n.link)}" rel="noopener nofollow">${esc(n.title)}</a> <span class="note">${esc(n.source)}</span></span></div>`).join(''):'<p class="note">No headlines right now.</p>'}).catch(()=>{$('trWeb').innerHTML='<p class="note">Headlines could not be loaded right now.</p>'});
+else $('trWeb').innerHTML='<p class="note">The live headline feed shows on the Vercel website.</p>';
+// ---- mood ----
+const ISS=['Jobs and migration','Environment and land conversion','Prices and cost of living','Water and power supply','Roads and traffic','Corruption','Tourism and its impact','Goan identity and demography','Mining','Health and education','Garbage and sanitation','Other'];
+const blk=(TR.pollDays||[]).some(d=>{const [y,m,dd2]=d.split('-').map(Number);const p=new Date(y,m-1,dd2,18);const n=Date.now();return n>p-48*36e5&&n<p});
+$('blackout').hidden=!blk;
+$('mSurv').innerHTML=blk?'':TR.surveys.map(s=>`<div class="card"><p class="note" style="margin:0">${dd(s.date)} · sample ${esc(s.sample)} · ${esc(s.method)}</p><h3 style="margin:2px 0 8px">${esc(s.by)}</h3>${s.find.map(([k,v])=>`<p style="margin:0 0 6px;font-size:15px"><b>${esc(k)}:</b> ${esc(v)}</p>`).join('')}<a class="note" href="${esc(s.src)}">Reported by ${esc(s.pub)}</a></div>`).join('');
+$('mIss').innerHTML=TR.issues.map(([k,v])=>`<div class="bar" style="grid-template-columns:10em minmax(0,1fr) 3.6em"><span>${esc(k)}</span><div class="t"><i style="width:${v/35*100}%;background:#c0502a"></i></div><b>${v}%</b></div>`).join('');
+$('pIssue').innerHTML='<option value="">Choose one</option>'+ISS.map(i=>`<option>${i}</option>`).join('');
+const TALS=D.T.map(t=>t.name);$('pTal').innerHTML='<option value="">Prefer not to say</option>'+TALS.map(t=>`<option>${t}</option>`).join('');
+$('pTalF').innerHTML='<option value="">All of Goa</option>'+TALS.map(t=>`<option>${t}</option>`).join('');
+let PULSE=null;
+function vid(){let v;try{v=localStorage.getItem('gp_vid');if(!v){v=crypto.randomUUID();localStorage.setItem('gp_vid',v)}}catch{v=null}return v}
+try{const m=JSON.parse(localStorage.getItem('gp_mine')||'null');if(m){$('pIssue').value=m.issue;$('pDir').value=m.direction;$('pTal').value=m.taluka||'';$('pMsg').textContent='You have already answered. You can change your view and send again.'}}catch{}
+function pDraw(){if(!PULSE||blk){$('pResI').innerHTML=`<p class="note">${blk?'Results are hidden for now.':live?'Loading…':'Pulse results show on the live website.'}</p>`;$('pResD').innerHTML='';return}
+ const f=$('pTalF').value,R=PULSE.filter(r=>!f||r.taluka===f),n=R.length;$('pN').textContent=`(${n.toLocaleString('en-IN')} response${n===1?'':'s'}${f?' from '+f:''})`;
+ if(n<20){$('pResI').innerHTML='<p class="note">Results appear once at least 20 people have answered here.</p>';$('pResD').innerHTML='';return}
+ const cnt=(k)=>{const c={};for(const r of R)if(r[k])c[r[k]]=(c[r[k]]||0)+1;return Object.entries(c).sort((a,b)=>b[1]-a[1])};
+ $('pResI').innerHTML=cnt('issue').map(([k,v])=>`<div class="bar" style="grid-template-columns:11em minmax(0,1fr) 3.6em"><span>${esc(k)}</span><div class="t"><i style="width:${v/n*100}%;background:#0b4f5c"></i></div><b>${Math.round(v/n*100)}%</b></div>`).join('');
+ const DL={yes:'Right direction',no:'Wrong direction',unsure:'Not sure'};const dn=R.filter(r=>r.direction).length||1;
+ $('pResD').innerHTML=cnt('direction').map(([k,v])=>`<div class="bar" style="grid-template-columns:9em minmax(0,1fr) 3.6em"><span>${DL[k]||esc(k)}</span><div class="t"><i style="width:${v/dn*100}%;background:${k==='yes'?'#0ca678':k==='no'?'#c0502a':'#8a9499'}"></i></div><b>${Math.round(v/dn*100)}%</b></div>`).join('')}
+$('pTalF').onchange=pDraw;
+if(live&&!blk)fetch('/api/pulse').then(r=>r.ok?r.json():[]).then(j=>{PULSE=Array.isArray(j)?j:[];pDraw()}).catch(()=>{$('pResI').innerHTML='<p class="note">Results could not be loaded right now.</p>'});else pDraw();
+$('pForm').onsubmit=async e=>{e.preventDefault();const m=$('pMsg');const b={issue:$('pIssue').value,direction:$('pDir').value,taluka:$('pTal').value,voter:vid()};
+ if(!b.issue){m.textContent='Please choose an issue.';return}
+ if(blk){m.textContent='The poll is closed during the 48 hours before polling.';return}
+ if(!live){m.textContent='The poll works on the live website. This preview cannot send answers.';return}
+ if(!b.voter){m.textContent='Your browser blocks storage, so we cannot count your answer once only.';return}
+ m.textContent='Sending…';
+ try{const r=await fetch('/api/pulse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));
+  if(r.ok){m.textContent='Thank you. Your view is counted.';try{localStorage.setItem('gp_mine',JSON.stringify(b))}catch{};const i=PULSE?PULSE.findIndex(x=>x.mine):-1;if(PULSE){if(i>=0)PULSE.splice(i,1);PULSE.push({...b,mine:true});pDraw()}}else m.textContent=j.error||'Sorry, that did not go through.'}catch{m.textContent='Sorry, that did not go through.'}};
+
+// ---- geographic map ----
+const gsv=$('gmap');let VB=[0,0,GEO.W,GEO.H],gsel=11,gvs=null;
+const LS=no=>no<=20?'North Goa':'South Goa';
+const acInfo=no=>D.AC.find(a=>a.no===no);
+const GM=[['w2022','Winner 2022'],['w2017','Winner 2017'],['w2012','Winner 2012'],['st','ST share (taluka)'],['sc','SC share (taluka)'],['lit','Literacy (taluka)'],['urb','Urban share (taluka)'],['sr','Sex ratio (taluka)'],['el','Electors 2022'],['dens','People per km² (est.)'],['margin','Winning margin 2022']];let gm='w2022';
+$('gm').innerHTML=GM.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+$('gs').innerHTML=D.AC.map(a=>`<option value="${a.no}">${a.no}. ${esc(a.name)}</option>`).join('');
+const Ey=y=>E.find(e=>e.y===y);
+const gval=(no,k)=>{const a=acInfo(no),t=D.T.find(x=>x.name===a.taluka),g=GEO.acs.find(x=>x.no===no);if(k==='el')return a.el;if(k==='dens')return a.pop/g.km2;if(k==='margin')return Ey(2022).rows.find(r=>r[0]===no)[6];return t[k]};
+function gfill(no){if(gm[0]==='w'){const r=Ey(+gm.slice(1)).rows.find(r=>r[0]===no);return pc(r[3])}
+ const vs=D.AC.map(a=>gval(a.no,gm));let a=Math.min(...vs),b=Math.max(...vs),v=gval(no,gm);if(gm==='dens'||gm==='margin'){a=Math.log(a);b=Math.log(b);v=Math.log(v)}return ramp((v-a)/(b-a||1))}
+function gleg(){if(gm[0]==='w'){const e=Ey(+gm.slice(1));$('gleg').innerHTML=`<div class="legend">${Object.entries(e.tally).map(([p,n])=>`<span><i style="background:${pc(p)}"></i>${p} ${n}</span>`).join('')}</div>`;return}
+ const vs=D.AC.map(a=>gval(a.no,gm)),f=v=>gm==='el'||gm==='dens'||gm==='margin'?fmt(v):gm==='sr'?v:pct(v);$('gleg').innerHTML=`<div class="legend"><span>${f(Math.min(...vs))}</span><span style="flex:1;min-width:120px"><div class="ramp" style="background:linear-gradient(90deg,#e6f2f3,#0b4f5c)"></div></span><span>${f(Math.max(...vs))}</span></div>${gm==='dens'||gm==='margin'?'<p class="note">Log scale.</p>':''}`}
+function gdraw(){gsv.setAttribute('viewBox',VB.join(' '));const z=GEO.W/VB[2];
+ gsv.innerHTML=`<g>${GEO.acs.map(g=>`<path class="ac${g.no===gsel?' sel':''}" data-no="${g.no}" d="${g.d}" fill="${gfill(g.no)}"><title>${esc(acInfo(g.no).name)}</title></path>`).join('')}</g>`+
+ vlayer(V40[gsel]||[],$('gv').checked,gvs,z,'light-dark(#10232a,#e6f0f2)')+
+ `<g pointer-events="none">${GEO.tal.map(t=>`<path d="${t.d}" fill="none" stroke="light-dark(#10232a,#e6f0f2)" stroke-opacity=".55" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`).join('')}</g>`+
+ `<g pointer-events="none" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">${GEO.acs.map(g=>{const k=GEO.acs.find(x=>x.no===g.no).km2;if(k*z*z<30&&z<6)return'';const fs=Math.max(9,13/z*Math.min(1.6,z));return `<text x="${g.cx}" y="${g.cy}" font-size="${(12/Math.sqrt(z)).toFixed(1)}" fill="${lum(gfill(g.no))>.55?'#10232a':'#fff'}">${esc(acInfo(g.no).name)}</text>`}).join('')}</g>`;
+ const s=gsv.querySelector('.ac.sel');if(s)s.parentNode.appendChild(s);const lb=gsv.querySelector('[data-lb]');if(lb)gsv.appendChild(lb);gleg()}
+function gdet(){const no=gsel,a=acInfo(no),t=D.T.find(x=>x.name===a.taluka),g=GEO.acs.find(x=>x.no===no);
+ const res=[2022,2017,2012].map(y=>{const r=Ey(y).rows.find(r=>r[0]===no);return `<div><b>${y}</b><span><span class="pd" style="background:${pc(r[3])}"></span>${esc(r[3])}</span><span>${esc(r[2])} <span class="note">beat ${esc(r[4])} (${esc(r[5])}) by ${fmt(r[6])}</span></span></div>`}).join('');
+ const ns=S60.filter(s=>s.parts.some(p=>p[0]===a.name));
+ $('gdet').innerHTML=`<p class="note" style="margin:0">Seat ${no} · ${esc(a.taluka)} taluka · ${LS(no)} Lok Sabha seat</p><h3 style="font-size:28px">${esc(a.name)}</h3>${no===2?'<span class="tag" style="background:#f2b705;color:#10232a">SC reserved</span>':'<span class="tag" style="background:var(--tile)">General</span>'}
+ <div class="kv"><span>Electors, 2022</span><span>${fmt(a.el)}</span><span>Population 2011 (est.)</span><span>${fmt(a.pop)}</span><span>Area</span><span>${g.km2} km²</span><span>People per km² (est.)</span><span>${fmt(a.pop/g.km2)}</span><span>ST share*</span><span>${pct(t.st)}</span><span>SC share*</span><span>${pct(t.sc)}</span><span>Literacy*</span><span>${pct(t.lit)}</span><span>Sex ratio* (women per 1,000 men)</span><span>${t.sr}</span><span>Urban share*</span><span>${pct(t.urb,0)}</span></div>
+ <p style="margin:12px 0 4px;font-weight:600">Recent results</p><div class="hist">${res}</div>
+ <p style="margin:12px 0 4px;font-weight:600">In the 60-seat model</p><p style="margin:0">${ns.map(s=>`${esc(s.name)}${s.res!=='GEN'?' ('+s.res+')':''}`).join(', ')}</p>
+ <p class="note" style="margin-top:10px">* ${esc(a.taluka)} taluka rate, Census 2011. Population is estimated from the seat's share of its taluka's 2022 electors.</p>
+ <p style="margin:14px 0 2px;font-weight:600">Villages and towns in this seat (${(V40[no]||[]).length})</p>${vchips(V40[no]||[],'a',gvs,v=>(v.a.find(x=>x[0]===no)||[0,0])[1])}<p class="note" style="margin-top:6px">Towns in bold. * Only part of it falls in this seat. Tap a name to find it on the map. Matched from Census 2011 village maps to the 2008 seat outlines, so villages on a seat edge may be off.</p>`;
+ $('gdet').insertAdjacentHTML('afterbegin',vbox(gvs))}
+$('gdet').addEventListener('click',e=>{const b=e.target.closest('.vchips button');if(!b)return;gvs=+b.dataset.v;gdraw();gdet()});
+function gpick(no,zoom){gsel=no;$('gs').value=no;if(zoom){const g=GEO.acs.find(x=>x.no===no);const w=Math.max(240,Math.sqrt(g.km2)*90);VB=[g.cx-w/2,g.cy-w/2*GEO.H/GEO.W*0.75,w,w*GEO.H/GEO.W*0.75]}gdraw();gdet()}
+gsv.addEventListener('click',e=>{if(moved)return;const v=e.target.closest('.vl');if(v){const i=+v.dataset.v;gvs=i;gpick(VIL[i].a.some(x=>x[0]===gsel)?gsel:VIL[i].a[0][0]);return}const p=e.target.closest('.ac');if(p){if(+p.dataset.no!==gsel)gvs=null;gpick(+p.dataset.no)}});
+$('gm').onchange=()=>{gm=$('gm').value;gdraw()};$('gs').onchange=()=>{gvs=null;gpick(+$('gs').value,true)};$('gv').onchange=gdraw;
+function zoomBy(f,cx,cy){cx??=VB[0]+VB[2]/2;cy??=VB[1]+VB[3]/2;const w=Math.min(GEO.W*1.05,Math.max(60,VB[2]*f));const h=w*VB[3]/VB[2];VB=[cx-(cx-VB[0])*w/VB[2],cy-(cy-VB[1])*h/VB[3],w,h];gdraw()}
+$('zin').onclick=()=>zoomBy(.6);$('zout').onclick=()=>zoomBy(1/.6);$('zre').onclick=()=>{VB=[0,0,GEO.W,GEO.H];gdraw()};
+gsv.addEventListener('wheel',e=>{e.preventDefault();const r=gsv.getBoundingClientRect();const s=VB[2]/r.width;zoomBy(e.deltaY<0?.8:1.25,VB[0]+(e.clientX-r.left)*s,VB[1]+(e.clientY-r.top)*s)},{passive:false});
+let drag=null,moved=false;const P40=pinch(gsv,()=>VB,v=>VB=v,()=>{drag=null;gdraw()},GEO.W*1.05);
+gsv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vb:[...VB]};moved=false});
+window.addEventListener('pointermove',e=>{if(!drag)return;if(P40.size>1){moved=true;return}const r=gsv.getBoundingClientRect(),s=VB[2]/r.width,dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved){VB=[drag.vb[0]-dx*s,drag.vb[1]-dy*s,VB[2],VB[3]];gsv.setAttribute('viewBox',VB.join(' '))}});
+window.addEventListener('pointerup',()=>{if(drag&&moved)gdraw();drag=null;setTimeout(()=>moved=false,0)});
+window.__ATLAS={GEO,esc,fmt,PC};
+gpick(11);
+$('acSel').value=11;renderAC();
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);let P=null;const A=window.__ATLAS;const {GEO,esc,fmt}=A;
+const BL={NDA:{n:'BJP + MGP',c:'#f58220'},OPP:{n:'Congress + GFP + RGP',c:'#1f77d0'},AAP:{n:'AAP',c:'#0b7285'},OTH:{n:'Others / independents',c:'#8a9499'}};
+const BLOC={BJP:'NDA',MGP:'NDA',INC:'OPP',GFP:'OPP',RGP:'OPP',AAP:'AAP'};
+const DEF={sw:0,w:35,d:50,ka:60,ko:60,n:2000};
+const CTL=[['sw','Statewide swing to BJP + MGP (points)',-10,10,0.5],['w','Weight given to 2024 Lok Sabha vote (%)',0,100,5],['d','Share of a party-switching MLA\'s 2022 vote that follows them (%)',0,100,5],['ka','Share of 2022 AAP vote AAP keeps (%)',0,100,5],['ko','Share of the top independent\'s 2022 vote they keep (%)',0,100,5]];
+let S={...DEF};
+$('pjCtl').innerHTML=CTL.map(([k,l,a,b,st])=>`<label style="display:grid;gap:2px;font-size:15px">${l} <span style="display:flex;gap:10px;align-items:center"><input type="range" id="pj_${k}" min="${a}" max="${b}" step="${st}" value="${S[k]}" style="flex:1;min-height:30px"><b id="pjv_${k}" style="min-width:3.2em;text-align:right"></b></span></label>`).join('');
+// deterministic RNG so the page shows the same numbers for the same settings
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function base(s){const t=s.tot22,b={NDA:0,OPP:0,AAP:0},oth=[];
+ for(const [c,p,v] of s.c22){const bl=BLOC[p];if(bl)b[bl]+=v/t;else oth.push(v/t)}
+ // MLA who switched party: move part of their 2022 vote to the new bloc
+ let mv=0;if(s.party&&s.p22&&s.party!==s.p22&&BLOC[s.party]&&BLOC[s.p22]){const w=s.c22.find(x=>x[0]===s.w22)||s.c22[0];mv=w[2]/t*S.d/100;b[BLOC[s.p22]]-=mv;b[BLOC[s.party]]+=mv}
+ const top=oth.length?Math.max(...oth):0,pool=oth.reduce((a,x)=>a+x,0);
+ return {b,top,pool,mv}}
+function seatShares(s,sw,noise,am,om){const {b,top,pool}=base(s);
+ const lsN=s.ls.BJP/100,lsO=s.ls.INC/100;const fa=b.NDA/(b.NDA+b.OPP||1),fl=lsN/(lsN+lsO||1);
+ let f=(1-S.w/100)*fa+S.w/100*fl+sw+noise;f=Math.min(.98,Math.max(.02,f));
+ const aap=b.AAP*S.ka/100*am, oth=top*S.ko/100*om;
+ const free=Math.max(0,1-aap-oth-0.012); // ~1.2% NOTA and minor candidates
+ return {NDA:free*f,OPP:free*(1-f),AAP:aap,OTH:oth}}
+function lead(sh){return Object.entries(sh).sort((a,b)=>b[1]-a[1])}
+let R=null,sel=11;
+function run(){const r=rng(20270101+S.sw*100+S.w*7+S.d*13+S.ka*17+S.ko*19),n=S.n,seats=P.seats;
+ const win=seats.map(()=>({NDA:0,OPP:0,AAP:0,OTH:0})),tot={NDA:[],OPP:[],AAP:[],OTH:[]};
+ for(let i=0;i<n;i++){const sw=S.sw/100+gauss(r)*0.035,c={NDA:0,OPP:0,AAP:0,OTH:0};
+  seats.forEach((s,j)=>{const sh=seatShares(s,sw,gauss(r)*0.05,Math.exp(gauss(r)*0.25),Math.exp(gauss(r)*0.3));const w=lead(sh)[0][0];win[j][w]++;c[w]++});
+  for(const k in c)tot[k].push(c[k])}
+ const q=(a,p)=>{const x=[...a].sort((u,v)=>u-v);return x[Math.floor(p*(x.length-1))]};
+ R={win:win.map(w=>{const o={};for(const k in w)o[k]=w[k]/n;return o}),sum:Object.fromEntries(Object.entries(tot).map(([k,a])=>[k,{med:q(a,.5),lo:q(a,.1),hi:q(a,.9)}])),maj:tot.NDA.filter(x=>x>=21).length/n,majO:tot.OPP.filter(x=>x>=21).length/n,
+  pt:seats.map(s=>seatShares(s,S.sw/100,0,1,1))}}
+const pctx=x=>(x*100).toFixed(0)+'%';
+function render(){for(const [k] of CTL){$('pjv_'+k).textContent=(k==='sw'&&S[k]>0?'+':'')+S[k]+(k==='sw'?'':'%')}
+ run();
+ $('pjSeats').innerHTML=['NDA','OPP','AAP','OTH'].map(k=>{const s=R.sum[k];return `<div class="bar" style="grid-template-columns:11em minmax(0,1fr) 6.5em"><span><span class="pd" style="background:${BL[k].c}"></span>${BL[k].n}</span><span class="t" style="position:relative"><i style="width:${s.med/40*100}%;background:${BL[k].c}"></i><i style="position:absolute;left:${s.lo/40*100}%;width:${(s.hi-s.lo)/40*100}%;top:16px;height:4px;background:currentColor;opacity:.5"></i></span><b>${s.med} <span class="note" style="font-weight:400">${s.lo}–${s.hi}</span></b></div>`}).join('')+`<p class="note" style="margin:8px 0 0">Middle value of 2,000 simulated elections; the small line and range show the middle 80%. 21 seats is a majority.</p>`;
+ $('pjMaj').textContent=`BJP + MGP reach 21 seats in ${pctx(R.maj)} of simulations; Congress + GFP + RGP in ${pctx(R.majO)}.`;
+ const col=j=>{const e=lead(R.win[j])[0];return [BL[e[0]].c,e[1]]};
+ $('pjMap').setAttribute('viewBox',`0 0 ${GEO.W} ${GEO.H}`);
+ $('pjMap').innerHTML=GEO.acs.map(g=>{const j=P.seats.findIndex(s=>s.no===g.no),[c,p]=col(j);return `<path class="ac${g.no===sel?' sel':''}" data-no="${g.no}" d="${g.d}" fill="${c}" fill-opacity="${(0.25+0.75*Math.max(0,(p-.4)/.6)).toFixed(2)}"><title>${esc(P.seats[j].name)}: ${BL[lead(R.win[j])[0][0]].n} ${pctx(p)}</title></path>`}).join('');
+ const s=$('pjMap').querySelector('.ac.sel');if(s)s.parentNode.appendChild(s);
+ $('pjLeg').innerHTML=Object.values(BL).map(b=>`<span><i style="background:${b.c}"></i>${b.n}</span>`).join('')+'<span class="note">Paler = less certain</span>';
+ $('pjTab').innerHTML=`<thead><tr><th>Seat</th><th>Won in 2022</th><th>Lok Sabha 2024 lead</th><th>Projected leader</th><th class="n">Chance</th><th class="n">BJP+MGP</th><th class="n">Cong+GFP+RGP</th><th class="n">AAP</th><th class="n">Others</th></tr></thead><tbody>`+P.seats.map((s,j)=>{const l=lead(R.win[j])[0],pt=R.pt[j],ll=s.ls.BJP>=s.ls.INC?'BJP':'INC';
+  return `<tr data-no="${s.no}" style="cursor:pointer"><td>${s.no}. ${esc(s.name)}</td><td>${esc(s.p22)}${s.party!==s.p22?` <span class="note">(MLA now ${esc(s.party)})</span>`:''}</td><td>${ll} by ${Math.abs(s.ls.BJP-s.ls.INC).toFixed(1)} pts</td><td><span class="pd" style="background:${BL[l[0]].c}"></span>${BL[l[0]].n}</td><td class="n">${pctx(l[1])}</td><td class="n">${pctx(pt.NDA)}</td><td class="n">${pctx(pt.OPP)}</td><td class="n">${pctx(pt.AAP)}</td><td class="n">${pctx(pt.OTH)}</td></tr>`}).join('')+'</tbody>';
+ det()}
+function det(){const j=P.seats.findIndex(s=>s.no===sel),s=P.seats[j],w=R.win[j],pt=R.pt[j],bs=base(s);
+ const c22=s.c22.slice().sort((a,b)=>b[2]-a[2]).slice(0,5).map(([c,p,v])=>`<span>${esc(c)} (${esc(p)})</span><span>${fmt(v)}</span>`).join('');
+ $('pjDet').innerHTML=`<p class="note" style="margin:0">Seat ${s.no}</p><h3 style="font-size:26px">${esc(s.name)}</h3>
+ <p style="margin:6px 0 4px;font-weight:600">Chance of winning (model)</p>${['NDA','OPP','AAP','OTH'].map(k=>`<div class="bar" style="grid-template-columns:11em minmax(0,1fr) 3.5em"><span>${BL[k].n}</span><span class="t"><i style="width:${w[k]*100}%;background:${BL[k].c}"></i></span><b>${pctx(w[k])}</b></div>`).join('')}
+ <p style="margin:12px 0 4px;font-weight:600">Projected vote share (no random swing)</p><div class="kv">${['NDA','OPP','AAP','OTH'].map(k=>`<span>${BL[k].n}</span><span>${pctx(pt[k])}</span>`).join('')}</div>
+ <p style="margin:12px 0 4px;font-weight:600">2022 Assembly, top candidates</p><div class="kv">${c22}</div>
+ <p style="margin:12px 0 4px;font-weight:600">2024 Lok Sabha in this seat</p><div class="kv"><span>BJP</span><span>${s.ls.BJP.toFixed(1)}%</span><span>Congress</span><span>${s.ls.INC.toFixed(1)}%</span><span>Others</span><span>${s.ls.OTH.toFixed(1)}%</span></div>
+ ${bs.mv?`<p class="note">${esc(s.w22)} won in 2022 for ${esc(s.p22)} and is now with ${esc(s.party)}. The model moves ${pctx(bs.mv)} of the vote with them.</p>`:''}
+ ${s.party==='VACANT'?'<p class="note">The seat is vacant: the by-election was cancelled.</p>':''}`}
+function init(){
+for(const [k] of CTL)$('pj_'+k).oninput=e=>{S[k]=+e.target.value;render()};
+$('pjReset').onclick=()=>{S={...DEF};for(const [k] of CTL)$('pj_'+k).value=S[k];render()};
+$('pjMap').addEventListener('click',e=>{const p=e.target.closest('.ac');if(p){sel=+p.dataset.no;render()}});
+$('pjTab').addEventListener('click',e=>{const t=e.target.closest('tr[data-no]');if(t){sel=+t.dataset.no;render();$('pjDet').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('pjHow').innerHTML=[
+ ['Start from 2022','Each seat\'s 2022 Assembly vote, candidate by candidate (Election Commission figures as published on Wikipedia constituency pages).'],
+ ['Group into 2027 alliances','BJP + MGP; Congress + Goa Forward + RGP; AAP alone; everyone else as "others". Alliances follow the 2027 tracker and are not final.'],
+ ['Move party-switchers','Eight MLAs elected for Congress in 2022 joined the BJP. A share of their 2022 vote (slider) moves with them.'],
+ ['Mix in 2024','The 2024 Lok Sabha result in each Assembly segment shows how the seat leans in a straight BJP-vs-Congress fight. The slider sets how much weight that gets against the 2022 Assembly pattern.'],
+ ['Third forces','AAP keeps part of its 2022 vote (slider). The strongest independent or small-party candidate keeps part of theirs; the rest of the small-party vote splits between the two alliances in proportion to the seat\'s lean.'],
+ ['Add uncertainty','Each run adds a random statewide swing (about ±3.5 points) and a random seat swing (about ±5 points), and varies AAP and independent strength. 2,000 runs give the chances and ranges.'],
+ ['Booth-level data','Booth-wise Form 20 results are being added seat by seat (see the Booth results tab). The next version will use booth-level 2022-to-2024 swings instead of seat totals.']
+].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
+
+render()}
+let started=false;window.__pj=()=>{if(started)return;started=true;fetch('data/proj27.json').then(r=>r.json()).then(j=>{P=j;init()}).catch(()=>{$('pjWarn').textContent='Could not load the projection data.'})};if(location.hash==='#proj27')window.__pj();window.addEventListener('hashchange',()=>{if(location.hash==='#proj27')window.__pj()});
+}
+{
+const $=id=>document.getElementById(id);const A=window.__ATLAS;const {esc,fmt,PC}=A;const pc=p=>PC[p]||'#999';
+let IDX=null,year=2022,cur=null;
+const NM=['Mandrem','Pernem','Bicholim','Tivim','Mapusa','Siolim','Saligao','Calangute','Porvorim','Aldona','Panaji','Taleigao','Santa Cruz','St. Andre','Cumbarjua','Maem','Sanquelim','Poriem','Valpoi','Priol','Ponda','Siroda','Marcaim','Mormugao','Vasco da Gama','Dabolim','Cortalim','Nuvem','Curtorim','Fatorda','Margao','Benaulim','Navelim','Cuncolim','Velim','Quepem','Curchorem','Sanvordem','Sanguem','Canacona'];
+function opts(){const have=new Set((IDX[year]||[]));$('bSel').innerHTML=NM.map((n,i)=>`<option value="${i+1}"${have.has(i+1)?'':' disabled'}>${i+1}. ${esc(n)}${have.has(i+1)?'':' (coming soon)'}</option>`).join('');
+ const first=[...have][0];if(cur&&have.has(cur))$('bSel').value=cur;else if(first){$('bSel').value=first;cur=first}else cur=null}
+function load(){if(!cur){$('bNote').textContent='Booth data for this election is still being processed.';$('bSum').innerHTML='';$('bTab').innerHTML='';return}
+ fetch(`data/booths/${year}/${String(cur).padStart(2,'0')}.json`).then(r=>r.json()).then(draw)}
+function draw(d){const c=d.cands,rows=d.rows,q=d.quality;
+ const won=c.map(()=>0);rows.forEach(r=>{let m=-1,mi=-1;r[1].forEach((v,i)=>{if(v>m){m=v;mi=i}});won[mi]++});
+ const top=c.map((x,i)=>i).filter(i=>c[i].evm>0).slice(0,6);
+ $('bNote').innerHTML=`${rows.length} polling stations. ${q.rows.ok||0} rows read cleanly, ${q.rows.fixed||0} auto-fixed${q.rows.bad?`, ${q.rows.bad} could not be checked`:''}. Booth totals for each candidate match the official seat totals to within ${(q.colDev*100).toFixed(1)}% (the gap is mostly postal votes).`;
+ $('bSum').innerHTML=`<div class="cols">${top.map(i=>`<div class="card" style="padding:12px 14px"><span class="pd" style="background:${pc(c[i].party)}"></span><b>${esc(c[i].name)}</b> <span class="note">${esc(c[i].party)}</span><div class="kv" style="margin:6px 0 0"><span>Booth (EVM) votes</span><span>${fmt(c[i].evm)}</span><span>Official total</span><span>${fmt(c[i].total)}</span><span>Booths led</span><span>${won[i]}</span></div></div>`).join('')}</div>`;
+ const sh=top.slice(0,5);
+ $('bTab').className='stack';
+ $('bTab').innerHTML=`<thead><tr><th>Booth</th><th>Leader</th>${sh.map(i=>`<th class="n">${esc(c[i].name.split(' ').slice(-1)[0])} (${esc(c[i].party)})</th>`).join('')}<th class="n">Others</th><th class="n">Valid votes</th><th class="n">NOTA</th><th>Check</th></tr></thead><tbody>`+rows.map(r=>{let mi=0;r[1].forEach((v,i)=>{if(v>r[1][mi])mi=i});const oth=r[2]-sh.reduce((a,i)=>a+r[1][i],0);
+  return `<tr><td>${r[0]}</td><td><span class="pd" style="background:${pc(c[mi].party)}"></span>${esc(c[mi].party)}</td>${sh.map(i=>`<td class="n">${fmt(r[1][i])} <span class="note">${r[2]?Math.round(r[1][i]/r[2]*100):0}%</span></td>`).join('')}<td class="n">${fmt(oth)}</td><td class="n">${fmt(r[2])}</td><td class="n">${fmt(r[3])}</td><td>${r[4]==='ok'?'✓':r[4]==='fixed'?'auto-fixed':'unchecked'}</td></tr>`}).join('')+'</tbody>'}
+document.querySelectorAll('#bYear button').forEach(b=>b.onclick=()=>{year=+b.dataset.y;document.querySelectorAll('#bYear button').forEach(x=>x.setAttribute('aria-pressed',x===b));opts();load()});
+$('bSel').onchange=()=>{cur=+$('bSel').value;load()};
+let started=false;const go=()=>{if(started||location.hash!=='#booths')return;started=true;fetch('data/booths/index.json').then(r=>r.json()).then(j=>{IDX=j;opts();load()})};go();window.addEventListener('hashchange',go);
+}
+
+</script>
+</body>
+</html>
