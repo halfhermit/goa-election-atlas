@@ -100,15 +100,50 @@ footer a{color:#fff}
 .hist div{display:grid;grid-template-columns:3.4em 4.6em minmax(0,1fr);gap:8px;font-size:14.5px;align-items:baseline}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.tile rect{transition:fill .25s}}
+
+.hm h1{font:800 clamp(34px,6vw,64px)/1.02 Mukta,sans-serif;margin:6px 0 10px;max-width:16ch}
+.hm .kick{font:700 14px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0}
+.cd{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;margin:18px 0 8px}
+.cd b{font:800 clamp(64px,12vw,128px)/.9 Mukta,sans-serif;color:var(--acc)}
+.cd span{font-size:17px;color:#cfe3e6;max-width:22ch}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:22px 0 0}
+.big a{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 16px 14px}
+.big a:hover{background:rgba(255,255,255,.12)}
+.big b{display:block;font:800 clamp(34px,4.6vw,48px)/1 Mukta,sans-serif;color:#fff}
+.big i{font-style:normal;font-weight:700;color:var(--acc)}
+.big span{display:block;margin-top:6px;font-size:15px;color:#cfe3e6;line-height:1.35}
+.big small{display:block;margin-top:6px;font-size:12.5px;color:#9fbec3}
+@media(max-width:600px){.big{grid-template-columns:1fr 1fr;gap:8px}.big a{padding:12px 11px}.big b{font-size:27px}.big span{font-size:13.5px}.big small{font-size:11.5px}.cd span{font-size:15px}}
+.hstrip{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:520px;margin:10px 0 6px}
+.hstrip i{aspect-ratio:1;border-radius:50%}
+.tbar{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:10px}
+.tbar div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11.5px;color:#cfe3e6;height:100%}
+.tbar div i{display:block;width:100%;background:#5fa8b4;border-radius:4px 4px 0 0}
+.tbar div.last i{background:var(--acc)}
+.hm2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:34px}
+.hm2 h2{font-size:22px;margin:0 0 4px;color:#fff}
+.hnews{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}.hnews li{font-size:15.5px;color:#e6f0f2}.hnews small{color:#9fbec3}.hnews a{color:inherit}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="wrap" role="tablist" aria-label="Sections"><b>Goa election atlas</b><a href="#projection" role="tab">60-seat model</a><a href="#tracker" role="tab">2027 tracker</a><a href="#proj27" role="tab">2027 projection</a><a href="#booths" role="tab">Booth results</a><a href="#map" role="tab">Today's 40 seats</a><a href="#history" role="tab">Results 1963–2022</a><a href="#lookup" role="tab">Seat lookup</a><a href="#talukas" role="tab">Demographics</a><a href="#method" role="tab">Method</a></div></nav>
+<nav><div class="wrap" role="tablist" aria-label="Sections"><b>Goa election atlas</b><a href="#home" role="tab">Home</a><a href="#projection" role="tab">60-seat model</a><a href="#tracker" role="tab">2027 tracker</a><a href="#proj27" role="tab">2027 projection</a><a href="#booths" role="tab">Booth results</a><a href="#map" role="tab">Today's 40 seats</a><a href="#history" role="tab">Results 1963–2022</a><a href="#lookup" role="tab">Seat lookup</a><a href="#talukas" role="tab">Demographics</a><a href="#method" role="tab">Method</a></div></nav>
+
+<section class="hero band hm" id="home"><div class="wrap">
+ <p class="kick">Goa Assembly election 2027</p>
+ <h1>Goa picks its next government in early 2027</h1>
+ <div class="cd"><b id="hDays"></b><span id="hDaysL"></span></div>
+ <div class="big" id="hBig"></div>
+ <div class="hm2">
+  <div><h2>Who holds the 40 seats today</h2><p class="note" style="margin:0" id="hStrN"></p><div class="hstrip" id="hStrip"></div><div class="legend" id="hStrL" style="color:#e6f0f2"></div></div>
+  <div><h2>Goans vote in big numbers</h2><p class="note" style="margin:0">Turnout at every Assembly election with a published figure.</p><div class="tbar" id="hTurn"></div></div>
+  <div><h2>Latest from the campaign</h2><ul class="hnews" id="hNews"></ul><p style="margin-top:10px"><a href="#tracker" style="color:var(--acc)">Open the 2027 tracker</a></p></div>
+ </div>
+</div></section>
 
 <header class="hero band" id="projection"><div class="wrap grid">
  <div>
-  <h1>A 60-seat Goa Assembly would likely carry 6 ST seats and 1 SC seat</h1>
+  <h1>What a 60-seat Goa Assembly could look like</h1>
   <p>Goa elects 40 MLAs today on a map drawn in 2008. India's new delimitation law points to 60 Assembly seats for Goa, based on Census 2011. This is our model of how those 60 seats could fall. It is not an official map. <a href="#method" style="color:#f2b705">How it was drawn</a>.</p>
   <div class="figs">
    <div class="fig"><b>60</b><span>seats, up from 40</span></div>
@@ -350,8 +385,8 @@ const PN={BJP:'Bharatiya Janata Party',INC:'Indian National Congress','INC-U':'C
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pc=p=>PC[p]||'#999', fmt=n=>n==null?'–':Math.round(n).toLocaleString('en-IN'), pct=(x,d=1)=>x==null?'–':(x*100).toFixed(d)+'%';
 const $=id=>document.getElementById(id);
-const TABS=['projection','tracker','proj27','booths','map','history','lookup','talukas','method'];
-function show(id){if(!TABS.includes(id))id='projection';for(const x of TABS)$(x).classList.toggle('on',x===id);document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-selected',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});window.scrollTo(0,0)}
+const TABS=['home','projection','tracker','proj27','booths','map','history','lookup','talukas','method'];
+function show(id){if(!TABS.includes(id))id='home';for(const x of TABS)$(x).classList.toggle('on',x===id);document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.setAttribute('aria-selected',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
 
 // tile layout: taluka -> [row, col, width]
@@ -490,7 +525,33 @@ function renderAC(){const a=D.AC.find(x=>x.no==$('acSel').value);const n=norm(a.
 $('acSel').onchange=renderAC;
 // ---- 2027 tracker ----
 const TR=__TRACKER__;const PCX={...PC,VACANT:'#c9d3d6'};
+const homeRender=()=>{const day=864e5,today=new Date(new Date().toDateString());
+ const poll=(TR.pollDays||[]).map(d=>new Date(d)).filter(d=>d>=today).sort((a,b)=>a-b)[0];
+ const end=new Date(TR.termEnd);const tgt=poll||end;const n=Math.max(0,Math.round((tgt-today)/day));
+ $('hDays').textContent=n;$('hDaysL').innerHTML=poll?`days to polling day, ${esc(dd(poll.toISOString().slice(0,10)))}`:`days left in this Assembly's term, which ends ${esc(dd(TR.termEnd))}. Poll dates are not announced yet.`;
+ const e22=E.find(e=>e.y===2022),gov=TR.strength.filter(s=>s[2]==='gov').reduce((a,s)=>a+s[1],0),opp=TR.strength.filter(s=>s[2]==='opp').reduce((a,s)=>a+s[1],0);
+ const mo=MOSPI,inr=v=>'₹'+fmt(v),ur=mo.ur.goa['2025'].p,uri=mo.ur.india['2025'].p;
+ const turn=E.filter(e=>e.turnout),peak=turn.reduce((a,e)=>e.turnout>a.turnout?e:a);
+ const C=[
+  ['#tracker','10,57,566','voters on the final electoral roll after the 2026 special revision','CEO Goa, Feb 2026'],
+  ['#tracker',`${gov}<i> v </i>${opp}`,`ruling side against the opposition in the 40-seat House today. 21 seats make a majority.`,'Current party strength'],
+  ['#history',`${e22.tally.BJP}<i>/40</i>`,`seats BJP won in 2022 with ${e22.vote.BJP}% of the vote. Congress won ${e22.tally.INC}, then 8 of its MLAs switched to BJP in September 2022.`,'2022 result'],
+  ['#history',`${e22.turnout}%`,`turnout in 2022. The record is ${peak.turnout}% in ${peak.y}.`,'Election Commission'],
+  ['#talukas',`${ur}%`,`unemployment in Goa in 2025, against ${uri}% for India. For ages 15 to 29 it is ${mo.youth_ur.goa.total}% (India ${mo.youth_ur.india.total}%).`,'MoSPI, PLFS 2025'],
+  ['#talukas',`₹${(mo.nsdp_pc.goa['2024-25']/1e5).toFixed(2)}<i> lakh</i>`,`income per person in 2024-25 (net state domestic product, current prices).`,'MoSPI, National Accounts'],
+  ['#talukas',inr(mo.mpce.goa['2023-24'].urban),`a month spent per person in urban Goa, against ${inr(mo.mpce.india['2023-24'].urban)} across urban India.`,'MoSPI, consumption survey 2023-24'],
+  ['#talukas',`${mo.lfpr.goa.f}%`,`of Goan women aged 15+ are working or looking for work, against ${mo.lfpr.india.f}% across India.`,'MoSPI, PLFS 2025'],
+  ['#projection','40<i> → </i>60',`seats if the new delimitation law is applied. Our model puts ${M.nST} of them as ST-reserved and ${M.nSC} as SC-reserved.`,'Our 60-seat model'],
+  ['#history',`${E.length}`,`Assembly elections since 1963. Browse every result, seat by seat.`,'Results 1963–2022']];
+ $('hBig').innerHTML=C.map(([h,b,s,src])=>`<a href="${h}"><b>${b}</b><span>${s}</span><small>${esc(src)}</small></a>`).join('');
+ const seats=TR.strength.flatMap(s=>Array(s[1]).fill(s));$('hStrip').innerHTML=seats.map(s=>`<i style="background:${PCX[s[0]]||'#999'}" title="${esc(s[0])}"></i>`).join('');
+ $('hStrN').textContent=`Ruling side ${gov}, opposition ${opp}${seats.length-gov-opp?`, ${seats.length-gov-opp} vacant`:''}.`;
+ $('hStrL').innerHTML=TR.strength.map(s=>`<span><i style="background:${PCX[s[0]]||'#999'}"></i>${esc(s[0]==='VACANT'?'Vacant':s[0])} ${s[1]}</span>`).join('');
+ const mx=Math.max(...turn.map(e=>e.turnout));$('hTurn').innerHTML=turn.map((e,i)=>`<div class="${i===turn.length-1?'last':''}"><span>${Math.round(e.turnout)}</span><i style="height:${(e.turnout-40)/(mx-40)*80}%"></i><span>'${String(e.y).slice(2)}</span></div>`).join('');
+ $('hNews').innerHTML=(TR.news||[]).slice(0,4).map(x=>`<li><a href="${esc(x.src)}" target="_blank" rel="noopener">${esc(x.t)}</a><br><small>${esc(x.pub||'')} · ${esc(dd(x.d))}</small></li>`).join('');
+};
 const dd=s=>{const [y,m,d]=s.split('-').map(Number);return d?new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):new Date(y,m-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})};
+homeRender();
 $('trUpd').textContent=dd(TR.updated);
 {const [y,m,d]=TR.termEnd.split('-').map(Number);const n=new Date();$('trDays').textContent=Math.max(0,Math.ceil((new Date(y,m-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5))}
 $('trClose').textContent=TR.seats.filter(s=>s.margin<2000).length;
