@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Tips admin</title>
+<style>
+:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:light-dark(#fff,#0a1b20);color:light-dark(#10232a,#e6f0f2)}
+header{background:#0b4f5c;color:#fff;padding:14px 20px}main{max-width:900px;margin:0 auto;padding:16px}
+input,button,select,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid #9fb3b8;padding:6px 10px;background:inherit;color:inherit}
+button{cursor:pointer;background:#0b4f5c;color:#fff;border:0;padding:6px 14px}button.no{background:#c0502a}button.alt{background:transparent;color:inherit;border:1px solid #9fb3b8}
+.tip{border:1px solid #9fb3b8;border-radius:10px;padding:12px;margin:12px 0}.m{color:#6b8188;font-size:14px}textarea{width:100%}
+</style></head><body>
+<header><b>Goa election atlas · reader tips</b></header>
+<main>
+<form id="login" style="display:flex;gap:8px;flex-wrap:wrap"><label for="pw" style="align-self:center">Admin password</label><input id="pw" type="password" autocomplete="current-password"><button>Open</button></form>
+<div id="app" hidden>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><select id="st"><option value="pending">Waiting for review</option><option value="approved">Published</option><option value="rejected">Rejected</option></select><button class="alt" id="rl">Refresh</button></div>
+ <p class="m">Publish only tips that are factual and sourced. Do not publish personal attacks, unverified allegations, or campaign material. You can edit the text before publishing.</p>
+ <div id="list"></div>
+</div>
+</main>
+<script>
+{
+let tok='';try{tok=sessionStorage.getItem('t')||''}catch{}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(method,q,body){const r=await fetch('/api/admin'+(q||''),{method,headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(r.status===401)throw new Error('auth');return r.json()}
+async function load(){let rows;try{rows=await api('GET','?status='+$('st').value)}catch(e){if(e.message==='auth'){$('app').hidden=true;$('login').hidden=false;alertMsg('Wrong password');}return}
+ $('login').hidden=true;$('app').hidden=false;
+ $('list').innerHTML=rows.length?rows.map(t=>`<div class="tip" data-id="${t.id}"><div class="m">#${t.id} · ${esc(new Date(t.created_at).toLocaleString('en-IN'))} · seat ${t.seat_no||'state'} · ${esc(t.kind)}${t.name?' · from '+esc(t.name):''}</div><textarea rows="3" maxlength="600">${esc(t.body)}</textarea>${t.source_url?`<div><a href="${esc(t.source_url)}" rel="noopener">${esc(t.source_url)}</a></div>`:'<div class="m">No source given</div>'}<div style="display:flex;gap:8px;margin-top:8px">${t.status!=='approved'?'<button data-s="approved">Publish</button>':''}${t.status!=='rejected'?'<button class="no" data-s="rejected">Reject</button>':''}${t.status!=='pending'?'<button class="alt" data-s="pending">Back to review</button>':''}</div></div>`).join(''):'<p>Nothing here.</p>'}
+function alertMsg(m){let p=$('lm');if(!p){p=document.createElement('p');p.id='lm';$('login').after(p)}p.textContent=m}
+$('login').onsubmit=e=>{e.preventDefault();tok=$('pw').value;try{sessionStorage.setItem('t',tok)}catch{}load()};
+$('st').onchange=load;$('rl').onclick=load;
+$('list').onclick=async e=>{const b=e.target.closest('button[data-s]');if(!b)return;const d=b.closest('.tip');b.disabled=true;await api('POST','',{id:+d.dataset.id,status:b.dataset.s,body:d.querySelector('textarea').value});load()};
+if(tok)load();
+}
+</script></body></html>

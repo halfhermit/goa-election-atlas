@@ -10,6 +10,8 @@ Created by **Ajay Manerkar**.
 - **Results 1963–2022**: party tallies, vote shares and seat-by-seat winners for all 14 elections.
 - **Seat lookup** and **taluka demographics** (Census 2011).
 
+- **2027 tracker**: sitting MLAs, alliances, key dates, candidate news with sources, and moderated reader tips.
+
 ## Deploy
 `index.html` is a single self-contained static page. On Vercel, import this repository with framework preset "Other". No build command is needed and the output directory is the root.
 
@@ -21,3 +23,18 @@ Created by **Ajay Manerkar**.
 - `scripts/`: Python scripts that build the model and the shapes.
 
 Village populations were estimated rather than taken from the Census, and seat demographics are taluka averages. See the Method tab on the site.
+
+## Reader tips (moderated)
+Readers send tips from the 2027 tracker tab. Tips are stored in Supabase as `pending` and appear on the site only after approval at `/admin.html`.
+
+One-time setup:
+1. Create a free project at supabase.com. In **SQL Editor**, run `supabase/schema.sql`.
+2. In Supabase **Project Settings → API**, copy the Project URL and the `service_role` key.
+3. In Vercel **Project → Settings → Environment Variables**, add:
+   - `SUPABASE_URL`: the Project URL
+   - `SUPABASE_SERVICE_KEY`: the service_role key (keep it secret; it is only used on the server)
+   - `ADMIN_TOKEN`: a long password of your choice (16+ characters) for `/admin.html`
+   - `TIP_SALT`: any random text (used to hash IP addresses for rate limiting; raw IPs are never stored)
+4. Redeploy. Open `https://<your-site>/admin.html` and sign in with `ADMIN_TOKEN`.
+
+The tracker data itself lives in `data/tracker.json` (built by `scripts/build_tracker.py`).
