@@ -1,0 +1,29 @@
+<section class="band" id="proj27"><div class="wrap">
+ <p class="note" style="margin:0">Unofficial model · not a poll · not a forecast by any official body</p>
+ <h2>2027: who could win each of the 40 seats</h2>
+ <p>This model starts from each seat's 2022 Assembly result, regroups the parties into the 2027 alliances, moves the votes of MLAs who changed party, and mixes in how each seat voted in the 2024 Lok Sabha election. It then reruns the election 2,000 times with random swings to show a range, not one number. Move the sliders to test your own assumptions.</p>
+ <p class="warn" id="pjWarn">This is a simple model built from past results. It knows nothing about candidates who have not been named yet, local feuds, or turnout. Treat it as a way to see which seats are close, not as a prediction.</p>
+ <div class="cols" style="margin-top:14px">
+  <div class="card">
+   <h3>Your assumptions</h3>
+   <div id="pjCtl" style="display:grid;gap:12px"></div>
+   <div class="seg" style="margin-top:12px"><button id="pjReset">Reset to defaults</button></div>
+  </div>
+  <div class="card">
+   <h3>Projected seats</h3>
+   <div id="pjSeats"></div>
+   <p class="note" id="pjMaj" style="margin-top:8px"></p>
+  </div>
+ </div>
+ <div class="grid" style="margin-top:22px">
+  <div>
+   <svg id="pjMap" class="map" style="background:var(--card);border-radius:12px;max-height:80vh" role="img" aria-label="Map of 40 seats coloured by projected leader"></svg>
+   <div id="pjLeg" class="legend"></div>
+  </div>
+  <div class="card" id="pjDet" aria-live="polite"></div>
+ </div>
+ <h3 style="margin-top:26px">Seat by seat</h3>
+ <div class="scroll"><table class="stack" id="pjTab"></table></div>
+ <h3 style="margin-top:26px">How the model works</h3>
+ <ol class="steps" id="pjHow"></ol>
+</div></section>

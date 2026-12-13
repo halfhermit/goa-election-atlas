@@ -11,6 +11,8 @@ Created by **Ajay Manerkar**.
 - **Seat lookup** and **taluka demographics** (Census 2011).
 
 - **2027 tracker**: sitting MLAs, alliances, key dates, candidate news with sources, and moderated reader tips.
+- **2027 projection** (unofficial model): 2022 seat results regrouped into 2027 alliances, party-switching MLAs, a blend with the 2024 Lok Sabha segment results, and 2,000 random-swing simulations. Sliders let readers change the assumptions.
+- **Booth results**: polling-station results from the Form 20 sheets (CEO Goa), read by OCR and checked row by row. Seats are added as they pass the checks.
 
 ## Deploy
 `index.html` is a single self-contained static page. On Vercel, import this repository with framework preset "Other". No build command is needed and the output directory is the root.
@@ -21,6 +23,10 @@ Created by **Ajay Manerkar**.
 - `data/geo.json`: constituency and taluka shapes, from [DataMeet maps](https://github.com/datameet/maps) and [DataMeet village boundaries](https://github.com/datameet/indian_village_boundaries) (CC BY).
 - Census 2011 taluka figures: DPSE Goa, *Goa at a Glance 2024*.
 - `scripts/`: Python scripts that build the model and the shapes.
+- `data/sources/ac2022_src.json`: 2022 votes for every candidate in every seat (Wikipedia constituency pages, citing ECI). `data/sources/ls2024_segments.csv`: 2024 Lok Sabha results by Assembly segment (Wikipedia, citing ECI).
+- `data/proj27.json`: projection inputs, built by `scripts/build_proj.py` from the two files above and `data/tracker.json`.
+- `data/booths/<year>/NN.json`: booth results per seat; `data/booths/index.json` lists the seats that are published. Built by `scripts/booths/` from the Form 20 PDFs at ceo.goa.gov.in/form-20 (`extract2.py` OCRs a PDF, `build_booths.py` checks rows and matches columns to candidates).
+- The projection and booth tabs are added to the page by `scripts/patch_site.py` (sources in `scripts/site/`); run it on the template before building, or on `index.html`.
 
 Village populations were estimated rather than taken from the Census, and seat demographics are taluka averages. See the Method tab on the site.
 
