@@ -35,6 +35,7 @@ One-time setup:
    - `SUPABASE_SERVICE_KEY`: the service_role key (keep it secret; it is only used on the server)
    - `ADMIN_TOKEN`: a long password of your choice (16+ characters) for `/admin.html`
    - `TIP_SALT`: any random text (used to hash IP addresses for rate limiting; raw IPs are never stored)
+   - Optional instead of the service_role key: put the anon key in `SUPABASE_SERVICE_KEY`, run the commented policy block at the end of `supabase/schema.sql` with your own secret, and set that secret as `SUPABASE_DB_SECRET`.
 4. Redeploy. Open `https://<your-site>/admin.html` and sign in with `ADMIN_TOKEN`.
 
 Run the whole `supabase/schema.sql` (it creates both the `tips` table and the `pulse` reader-poll table). The Goa Pulse poll uses the same environment variables. When the Election Commission announces polling dates, add them to `pollDays` in `data/tracker.json` and rebuild: survey and poll results then hide automatically in the 48 hours before polling.
