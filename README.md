@@ -26,6 +26,7 @@ Created by **Ajay Manerkar**.
 - `data/sources/ac2022_src.json`: 2022 votes for every candidate in every seat (Wikipedia constituency pages, citing ECI). `data/sources/ls2024_segments.csv`: 2024 Lok Sabha results by Assembly segment (Wikipedia, citing ECI).
 - `data/proj27.json`: projection inputs, built by `scripts/build_proj.py` from the two files above and `data/tracker.json`.
 - `data/booths/<year>/NN.json`: booth results per seat; `data/booths/index.json` lists the seats that are published. Built by `scripts/booths/` from the Form 20 PDFs at ceo.goa.gov.in/form-20 (`extract2.py` OCRs a PDF, `build_booths.py` checks rows and matches columns to candidates).
+- `data/mospi.json`: Goa jobs, income and spending figures from the MoSPI eSankhyiki API (PLFS, HCES, National Accounts, Sixth Economic Census by district). `scripts/add_mospi.py` adds them to the Demographics tab and seat profiles in the template; `scripts/build_site.py` builds `index.html` from the template.
 - The projection and booth tabs are added to the page by `scripts/patch_site.py` (sources in `scripts/site/`); run it on the template before building, or on `index.html`.
 
 Village populations were estimated rather than taken from the Census, and seat demographics are taluka averages. See the Method tab on the site.
