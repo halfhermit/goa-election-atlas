@@ -1,0 +1,514 @@
+#1963
+1|Pernem|Kashinath Shetgaonkar|MGP|||
+2|Mandrem|Vijay Kamulkar|MGP|||
+3|Siolim|Pandurang Purushottam Shirodkar|MGP|||
+4|Calangute|John D'Souza|UGP|||
+5|Aldona|Orlando Sequeira Lobo|UGP|||
+6|Mapusa|Raghunath Tople|MGP|||
+7|Tivim|Shambu Palienkar|MGP|||
+8|Bicholim|Kusmakar Kadkade|MGP|||
+9|Pale|A. K. S. Usgaonkar|MGP|||
+10|Sattari|Jaisingrao Rane|PSP|||
+11|Panaji|Jack Sequeira|UGP|||
+12|Santa Cruz|Joaquim L. Araujo|UGP|||
+13|St. Andre|Teotonio Pereira|UGP|||
+14|Cumbarjua|Dattaram Chopdekar|MGP|||
+15|Marcaim|Vasant Velingkar|MGP|||
+16|Ponda|Gajanan Raikar|PSP|||
+17|Siroda|Pundalik Naik|MGP|||
+18|Sanguem|Tony Fernandes|MGP|||
+19|Canacona|Ganba Desai|MGP|||
+20|Quepem|Dattaram Desai|MGP|||
+21|Curchorem|Vittal Karmali|UGP|||
+22|Cuncolim|Sebastiao Mazarelo|UGP|||
+23|Benaulim|Maurilio Furtado|UGP|||
+24|Navelim|Alvaro de Loyola Furtado|UGP|||
+25|Margao|Vasudeo Narayan Sarmalkar|UGP|||
+26|Curtorim|Enio Pimenta|UGP|||
+27|Cortalim|Luis Proto Barbosa|UGP|||
+28|Mormugao|Urminda Mascarenhas|UGP|||
+29|Daman|Kalidas Patel|INC|||
+30|Diu|Mamdali Jiwani|IND|||
+#1967
+1|Pernem|K. B. Laxman|MGP|B. Desprabhu|IND|2318
+2|Mandrem|Anthony D'Souza|MGP|K. M. Vinayak|UGP|5367
+3|Siolim|Punaji Achrekar|MGP|D. Zeferino|UGP|619
+4|Calangute|S. Valente|UGP|M. R. Dharma|MGP|1696
+5|Aldona|Orlando Lobo Sequeira|UGP|M. N. Pandharinath|MGP|2115
+6|Mapusa|Gopal Mayekar|MGP|K. T. Mangesh|UGP|1436
+7|Tivim|Jaisingrao Rane|MGP|N. Narayananant|UGP|2967
+8|Bicholim|C. D. Keshav|MGP|S. S. Sakharam|IND|4416
+9|Pale|A. K. S. Usgaonkar|MGP|S. U. P. Krishna|IND|3710
+10|Sattari|Gopal Kamat|MGP|D. B. Hirojirao|IND|1894
+11|Panaji|Y. S. Desai|UGP|T. M. Upendra|MGP|70
+12|Santa Cruz|Jack de Sequeira|UGP|J. L. C. Araujo|UGP-F|3042
+13|St. Andre|Teotonio Pereira|UGP|Agostinho Santana Melo|MGP|2190
+14|Cumbarjua|B. P. Shrinivas|MGP|J. T. Timotio|UGP|1941
+15|Marcaim|Dayanand Bandodkar|MGP|K. T. Pundlik|UGP|7377
+16|Ponda|Shashikala Kakodkar|MGP|K. S. Dattatray|UGP|5577
+17|Siroda|Vittal Karmali|MGP|J. F. S. Fernandes|UGP|3277
+18|Sanguem|M. V. Datta|MGP|S. H. A. Lathif|UGP|1861
+19|Canacona|N. G. M. Balkrishna|MGP|M. R. Desai|UGP|2985
+20|Quepem|Shaba Desai|MGP|D. S. Yeshvant|UGP|1221
+21|Curchorem|Abdul Razak|UGP|N. X. G. Desai|MGP|138
+22|Cuncolim|Roque Santana Fernandes|UGP|K. M. Jaiwant|MGP|2054
+23|Benaulim|M. E. Jose|UGP|C. F. Clodomiro|IND|5520
+24|Navelim|Mauricio Leo Velho|UGP|D. P. Santano|MGP|3715
+25|Margao|N. A. Narcinva|UGP|S. V. Purshotam|MGP|2073
+26|Curtorim|Roque Joaquim Barretto|UGP|C. A. M. Jose|IND|8222
+27|Cortalim|L. P. Barbosa|UGP|L. C. Carvalho|IND|5315
+28|Mormugao|Gajanan Patil|MGP|M. R. Manuel|UGP|1638
+29|Daman|M. M. Bhathala|IND|B. O. Pandya|UGP|231
+30|Diu|F. N. Srinivassa|IND|A. R. Hadmat|IND|51
+#1972
+1|Pernem|Jaisingrao Abasaheb Rane|MGP|Raghunathrao Deshprabhu|INC|2649
+2|Mandrem|Dayanand Bandodkar|MGP|Vijay Maruti Kamulkar|INC|6248
+3|Siolim|Chandrakant Chodankar|MGP|Tito Fermina Souza|UGP|849
+4|Calangute|Jagdish Bhujang Rao|UGP|Anthony Manuel D'Cruz|MGP|607
+5|Aldona|José Silveiro Sousa|UGP|Anacleto Mariano Silva|IND|3780
+6|Mapusa|Raghuvir Shanu Pankar|MGP|N. S. Pandurang|UGP|2186
+7|Tivim|Punaji Pandurang Achrekar|MGP|Gopal Govind Mayekar|INC|3029
+8|Bicholim|Shashikala Kakodkar|MGP|Ramesh Narayan S.|INC|4196
+9|Pale|A. K. S. Usgaonkar|MGP|S. U. Prabhakar Krishna|INC|2179
+10|Sattari|Pratapsingh Rane|MGP|Jaisingrao Rane|SSP|2683
+11|Panaji|Baban Naik|MGP|Yeshwant Sitaram Desai|UGP|225
+12|Santa Cruz|Jack de Sequeira|UGP|Manuel Francisco Xavier Diogo Fernandes|IND|2103
+13|St. Andre|Teotonio Pereira|UGP|Agostinho Santana Melo|MGP|1366
+14|Cumbarjua|Vinayak Dharma Chodankar|MGP|Shrikant Govind Desai|UGP|2426
+15|Marcaim|Krishna Raghu Bandodkar|MGP|Chandrakant Vijaya Kerkar|MGP|5162
+16|Ponda|Rohidas Naik|MGP|Vishwanath Yeshwant Naik|MGP|3793
+17|Siroda|Jayakrishna Putu Naik|MGP|Narahari Tendolkar|UGP|4483
+18|Sanguem|Vassudeu Datta Morajker|MGP|Devidas Pandurang K.|INC|2591
+19|Canacona|Ganaba Bhagdu Desai|MGP|Shrirang Padmanabh P. D.|UGP|2433
+20|Quepem|Dhulo Kuttikar|MGP|Molu Ganba Dessai|UGP|591
+21|Curchorem|Anil Prabhu Dessai|MGP|Gopinath B. Karmali|UGP|1090
+22|Cuncolim|Roque Santana Fernandes|UGP|A. J. Guilman Fernandes|MGP|2204
+23|Benaulim|Vasudeo Narayan Sarmalkar|UGP|Felicio Cardoso|IND|4808
+24|Navelim|Mauricio Leo Velho|UGP|Jose Elu Miranda|MGP|4841
+25|Margao|Ananta Narcinva Naik|UGP|Gopal Narayan Virginkar|MGP|2390
+26|Curtorim|Martinho F. E. S. Silveira|UGP|Luis Piedade Cardozo|IND|5081
+27|Cortalim|Luis Aleixo Barbosa|UGP|Telo Mascarenhas|INC|6413
+28|Mormugao|Vasant Subraya Joshi|MGP|Antonio de Graca|UGP|1040
+29|Daman|H. Vallabhbhai Tandel|INC|Lallubhai Jogibhai Patel|IND|379
+30|Diu|Narayan Shrinivas Fugro|IND|Balubhai Dharsi Modasia|INC|1280
+#1977
+1|Pernem|Deu Mandrekar|MGP|Ramdas Shankar Morajkar|INC|1988
+2|Mandrem|Ramakant Khalap|MGP|Gopal Atmaram Parab|INC|2019
+3|Siolim|Chandrakant Chodankar|MGP|Punaji Achrekar|JP|2877
+4|Calangute|Rual Ilario Fernandes|MGP|Mark Anselmo Fernandes|JP|286
+5|Mapusa|Surendra Sirsat|MGP|Gangadhar Yeshwant Bhandare|JP|1666
+6|Tivim|Dayanand Narvekar|MGP|Malvina Pinto Rangel|JP|463
+7|Bicholim|Shashikala Kakodkar|MGP|Vinayak Vasudev Naik|INC|3120
+8|Pale|Laxmikant Santaram Shenvi Surlikar|INC|Atchut Kashinath Sinai Usgaonkar|MGP|356
+9|Sattari|Pratapsingh Rane|INC|Jaisingrao Rane|MGP|1111
+10|Panaji|Madhav R. Bir|JP|Kashinath Venkatesh Sardessai|MGP|1006
+11|Santa Cruz|Jack de Sequeira|JP|Manuel Francisco Xavier Diogo Fernandes|MGP|1806
+12|Cumbarjua|Vinayak Dharma Chodankar|MGP|Shrikant Govind Desai|JP|968
+13|St. Andre|Shripad Cuncolienkar|INC|Raghuvir Shanu Pankar|MGP|162
+14|Marcaim|Krishna Ragu Bandodkar|MGP|Shashi Govind Panjiker|IND|3846
+15|Ponda|Rohidas Naik|MGP|Joildo Souza Aguiar|INC|313
+16|Siroda|Jayakrishna Putu Naik|MGP|Vassanta Shankar Shirodkar|INC|2976
+17|Sanguem|Sadashiv Vaman Marathe|MGP|Gurudas Vassudev Naik Tari|INC|848
+18|Rivona|Dilkush Fettu Dessai|MGP|Molu Ganaba Desai|INC|1071
+19|Canacona|Vasu Paik Gaonkar|MGP|Gopal Venkatesh Prabhu|JP|2531
+20|Quepem|Vaikunth Desai|INC|Satish Nilu Gaunso Dessai|MGP|571
+21|Cuncolim|Ferdino Rebello|JP|Roque Santana Fernandes|INC|40
+22|Benaulim|Pedro Santano Lourence Cota|INC|Jesmina Barreto|JP|1079
+23|Navelim|Mauricio Leo Velho|INC|Shantaram Bicaji Kadam|MGP|2009
+24|Margao|Ananta Narcinva Naik|INC|Gopal Pandurang Vaidya|MGP|1787
+25|Curtorim|Francisco Sardinha|INC|Manuel Sebastiao Aguiar|JP|1128
+26|Cortalim|Froilano Machado|INC|Pedro Anastacio Colaco|MGP|2223
+27|Dabolim|Shankar Vishveswar Laad|MGP|Herculano Teodoro Dourado|INC|612
+28|Mormugao|Hassan Haroon Sheikh|INC|Vasant Subray Joshi|MGP|641
+29|Daman|Makanbhai Morarji Bhathela|IND|Dajibhai Kanjibhai Bhathela|JP|22
+30|Diu|Narayan Shrinivas Fugro|IND|Balubhai Dharsi Modasia|MGP|1957
+#1980
+1|Pernem|Deu Mandrekar|MGP|Ramdas Shankar Morajkar|INC|2411
+2|Mandrem|Ramakant Khalap|MGP|Gopal Atmaram Parab|INC|402
+3|Siolim|Chandrakant Chodankar|IND|Ladu Buthi Salgaukar|MGP|1757
+4|Calangute|Wilfred de Souza|INC-U|Francisco Agusta D'Souza|MGP|1414
+5|Mapusa|Shamsunder Jairam Nevagi|INC-U|Surendra Sirsat|MGP|1081
+6|Tivim|Dayanand Narvekar|INC-U|Madan Varnan Chodankar|MGP|3805
+7|Bicholim|Harish Zantye|IND|Shashikala Kakodkar|MGP|2373
+8|Pale|Vishnu Rama Naik|MGP|Ramesh Narayan Suryarao Sardessai|INC-U|895
+9|Sattari|Pratapsingh Rane|INC-U|Sadanand Sonu Prabhu Tendulkar|MGP|2072
+10|Panaji|Vishnu Naik|IND|Baban Naik|MGP|829
+11|Santa Cruz|Michael Antonio Carminho Fernandes|INC-U|Francisco Afonso Branco|MGP|1464
+12|Cumbarjua|Vinayak Dharma Chodankar|MGP|Mukund Narayan Mayenkar|IND|1733
+13|St. Andre|Teotonio Pereira|INC-U|Shripad Laxman Cuncolienkar|MGP|771
+14|Marcaim|Babuso Saulo Gaunkar|MGP|Shashi Govind Panjikar|IND|3222
+15|Ponda|Joildo Souza Aguiar|INC-U|Ravi Naik|MGP|691
+16|Siroda|Ramchandra Tukaram Prabhu|INC-U|Jaykrishna Putu Naik|MGP|424
+17|Sanguem|Gurudas Vasudev Naik Tari|INC-U|Vinayak Dharmu Karmalkar|MGP|1803
+18|Rivona|Dilkush Fettu Dessai|INC-U|Jiva Kusta Velip|MGP|476
+19|Canacona|Vassu Paik Gaonkar|INC-U|Eknath Tukaram Namshikar|MGP|5103
+20|Quepem|Vaikunth Desai|INC-U|Vithal Sonu Naik|MGP|2599
+21|Cuncolim|Jose Vaz|INC-U|Afronio Joaquim Piedade Vaz|MGP|4773
+22|Benaulim|Francisco Monte Piedade Cruz|INC-U|Raul Joaquim Cardozo|MGP|6084
+23|Navelim|Luizinho Faleiro|INC-U|Benedito Francisco Temudo|MGP|5428
+24|Margao|Anant Narcinva Naik|INC-U|Gokuldas Shanu Shirodkar|MGP|3874
+25|Curtorim|Francisco Sardinha|INC-U|Sebastiao Vicente Costa|MGP|4857
+26|Cortalim|Froilano Machado|INC-U|Caetano Barreto|MGP|3219
+27|Dabolim|Herculano Luis Dourado|INC-U|Shankar Vishnu Bandekar|MGP|3270
+28|Mormugao|Hassan Haroon Sheikh|INC-U|Jagannath Keshav Arolkar|MGP|679
+29|Daman|Narsinhbhai Lallubhai Tandel|MGP|Gulamhusein Ramzan Mhawla|IND|2645
+30|Diu|Somji Bhikha Solanki|MGP|Narayan Shrinivas Fugro|IND|1399
+#1984
+1|Pernem|Shambhu Bhau Bandekar|INC|Manohar Pednekar|MGP|16
+2|Mandrem|Ramakant Khalap|MGP|Gopal Atmaram Parab|INC|1985
+3|Siolim|Ashok Salgaonkar|MGP|Chandrakant Chodankar|INC|766
+4|Calangute|Shrikant Keshav Malik|MGP|Wilfred de Souza|IND|230
+5|Mapusa|Chandrashekhar Shivram Diukar|MGP|Ulhas Bhiku Dhuri|INC|392
+6|Tivim|Dayanand Narvekar|INC|Gabriel Felix Alvares|IND|3456
+7|Bicholim|Harish Zantye|INC|Vinayak Vasudeo Naik|MGP|3825
+8|Pale|Chandrakant Vishwanath Verenkar|INC|Dasharath Kashinath Parab|MGP|1713
+9|Sattari|Pratapsingh Rane|INC|Vasudeo Janardhan Sadekar|MGP|3130
+10|Panaji|Joan Gonsalves|INC|Baban Naik|MGP|2977
+11|Santa Cruz|Francisco Afonso Branco|IND|Antonio Agnelo Marcos Castilho Monteiro|INC|2598
+12|Cumbarjua|Kashinath Jalmi|MGP|Premanand Parshuram Mahambre|INC|454
+13|St. Andre|Shripad Cuncolienkar|INC|Teotonio Francisco Paulo Pereira|IND|1279
+14|Marcaim|Babusso Sanvlo Gaunkar|MGP|Shama Mahanandu Naik|INC|1999
+15|Ponda|Ravi Naik|MGP|Anil Norsu Naik Gaunekar|INC|2622
+16|Siroda|Subhash Shirodkar|INC|Jaikrishna Putu Shirodkar|IND|3620
+17|Sanguem|Pandu Vassu Naik|INC|Madavarao Shivajirao Dessai|IND|2043
+18|Rivona|Prakash Velip|MGP|Shankar Phal Dessai|INC|959
+19|Canacona|Vassu Paik Gaonkar|INC|Shashikala Kakodkar|IND|3058
+20|Quepem|Vaikunth Desai|INC|Domnic Joaquim Fernandes|IND|585
+21|Cuncolim|Manu Fernandes|INC|Motilal Rogunata Naique Dessai|IND|2642
+22|Benaulim|Francisco Monte Piedade Cruz|INC|Churchill Alemao|IND|1725
+23|Navelim|Luizinho Faleiro|IND|Benedito Francis Temudo|INC|5654
+24|Margao|Uday Laxmikant Bhembre|IND|Ananta Narcinva Naik|INC|1357
+25|Curtorim|Francisco Sardinha|INC|Inacio Caetano Marcelino Dias|IND|5665
+26|Cortalim|Luis Proto Barbosa|INC|Antonio Francisco Paulo Fernandes|IND|1623
+27|Dabolim|Simon Peter D'Souza|INC|Herculano Teodoro Dourado|IND|2694
+28|Mormugao|Hassan Haroon Sheikh|INC|Padmanabh Hari Amonkar|MGP|3552
+29|Daman|Jivanbhai Somabhai Prabhakar|IND|Dahyabhai Vallabhbhai Patel|IND|1865
+30|Diu|Shamjibhai Bhikha Solanki|INC|Narayan Shrinivas Fugro|IND|382
+#1989
+1|Mandrem|Ramakant Khalap|MGP|Sangeeta Gopal Parab|INC|1281
+2|Pernem|Shankar Kashinath Salgaonkar|MGP|Raju Bapu Talevnekar|INC|3529
+3|Dargalim|Deu Mandrekar|MGP|Shambhu Bhau Bandekar|INC|5425
+4|Tivim|Vinayak Vitthal Naik|MGP|Premnath Arjun Maulingkar|INC|2033
+5|Mapusa|Surendra Sirsat|MGP|Francis D'Souza|IND|2157
+6|Siolim|Ashok Salgaonkar|MGP|Chandrakant Chodankar|INC|13
+7|Calangute|Suresh Vishwanath Parulekar|INC|Shrikant Keshav Malik|MGP|236
+8|Saligao|Wilfred de Souza|INC|Punaji Pandurang Achrekar|MGP|427
+9|Aldona|Ratnakar Chopdekar|MGP|Dayanand Narvekar|INC|333
+10|Panaji|Joan Gonsalves|INC|Pushpashil Krishna Kerkar|MGP|1068
+11|Taleigao|Somnath Datta Zuwarkar|INC|Ramesh Raghuvir Silimkhan|MGP|1379
+12|Santa Cruz|Victor Benjamin Gonsalves|INC|Victoria Fernandes|GLP|1297
+13|St. Andre|Carmo Rafael Pegado|IND|Amilkar Adelino Alvares|INC|1370
+14|Cumbarjua|Dharma Vassudeo Chodankar|MGP|Nirmala P. Sawant|INC|456
+15|Bicholim|Pandurang Raut|MGP|Harish Zantye|INC|1568
+16|Maem|Shashikala Kakodkar|MGP|Manohar Gangaram Parab Gaonkar|INC|4612
+17|Pale|Vinay Kumar Pundlik Usgaonkar|MGP|Chandrakant Vishwanath Verenkar|INC|5188
+18|Poriem|Pratapsingh Rane|INC|Krishnarao Appasaheb Rane|MGP|2105
+19|Valpoi|Balkrishna Prabhu|INC|Baburao Harijirao Desai|MGP|1130
+20|Ponda|Shivdas Verekar|MGP|Mohan Govind Naik|INC|1945
+21|Priol|Kashinath Jalmi|MGP|Babal Babuso Satkar|INC|7753
+22|Marcaim|Ravi Naik|MGP|Sham Mahanandu Naik|INC|1651
+23|Siroda|Subhash Shirodkar|INC|Ramdas Topyo Naik|MGP|285
+24|Mormugao|Hassan Haroon Sheikh|INC|John Manuel Vaz|MGP|212
+25|Vasco da Gama|Simon Peter D'Souza|INC|Wilfred Mesquita Menezes|MGP|325
+26|Cortalim|Mauvin Godinho|INC|Francisco Valadares|IND|836
+27|Loutolim|Luis Proto Barbosa|INC|Sedy Antonio Fernandes|IND|115
+28|Benaulim|Churchill Alemao|INC|Nazario Jose Pinto|IND|5554
+29|Fatorda|Luis Alex Cardozo|INC|Suryakant Datta Lotlikar|MGP|1865
+30|Margao|Ananta Narcinva Naik|IND|Digambar Vasant Kamat|INC|452
+31|Curtorim|Francisco Sardinha|INC|Agostinho Sebastiao Barbosa|JD|4940
+32|Navelim|Luizinho Faleiro|INC|(unopposed)||
+33|Velim|Farrel Furtado|INC|Gabriel Minguel Rodrigues|JD|6706
+34|Cuncolim|Manu Fernandes|INC|Shebu Babali Dessai|MGP|1051
+35|Sanvordem|Mohan Amshekar|MGP|Madhavrao Shivajirao Desai|INC|3349
+36|Sanguem|Ranu Anant Prabhu Desai|MGP|Pandu Vasu Naik|INC|2583
+37|Curchorem|Domnic Fernandes|INC|Anil Hari Prabhu Desai|MGP|1376
+38|Quepem|Prakash Velip|MGP|Voikunt Govind Gauns Desai|INC|4310
+39|Canacona|Sanjay Vimal Bandekar|MGP|Joao Jose Joaquim S. Fernandes|IND|3330
+40|Poinguinim|Vasu Paik Gaonkar|INC|Govind Raghuchandra Acharya|SHS|85
+#1994
+1|Mandrem|Sangeeta Gopal Parab|INC|Ramakant Khalap|MGP|633
+2|Pernem|Parshuram Nagesh Kotkar|MGP|Shankar Kashinath Salgaonkar|INC|4279
+3|Dargalim|Deu Mandrekar|MGP|Shambhu Bhau Bandekar|INC|3346
+4|Tivim|Dayanand Narvekar|INC|Vinayak Vithal Naik|MGP|7627
+5|Mapusa|Surendra Sirsat|MGP|Gurudas Bhalchandra Natekar|INC|484
+6|Siolim|Chandrakant Chodankar|MGP|Ashok Salgaonkar|INC|2046
+7|Calangute|Tomazinho Cardozo|INC|Suresh Vishwanath Parulekar|IND|3970
+8|Saligao|Wilfred de Souza|INC|Dilip Sonu Kalangutkar|SHS|1295
+9|Aldona|Fatima D'Sa|INC|Ulhas Asnodkar|BJP|511
+10|Panaji|Manohar Parrikar|BJP|Keshav Laxmidhar Prabhu|INC|1066
+11|Taleigao|Somnath Datta Zuwarkar|INC|Nicholas Pedro Fernandes|MGP|72
+12|Santa Cruz|Victoria Fernandes|IND|Victor Benjamin Gonsalves|INC|1306
+13|St. Andre|Carmo Rafael Pegado|INC|Govind Bhikaji Parvatkar|BJP|2377
+14|Cumbarjua|Krishna Saju Kuttikar|INC|Dharma Vassudev Chodankar|MGP|310
+15|Bicholim|Pandurang Bhatale|INC|Pandurang Raut|IND|318
+16|Maem|Shashikala Kakodkar|MGP|Murari Sambha Chopdekar|IND|3264
+17|Pale|Sadanand Uttam Malik|MGP|Vinaykumar Pundalik Usgaonkar|INC|4774
+18|Poriem|Pratapsingh Rane|INC|Krishnarao Appasaheb Rane|MGP|1428
+19|Valpoi|Narahari Haldankar|BJP|Balkrishna Prabhu|INC|958
+20|Ponda|Shivdas Verekar|MGP|Joildo Joao Aguiar|IND|1978
+21|Priol|Kashinath Jalmi|MGP|Mohan Mahadev Verenkar|IND|1342
+22|Marcaim|Shripad Yesso Naik|BJP|Ravi Naik|INC|2700
+23|Siroda|Subhash Shirodkar|INC|Manohar Gopal Naik|BJP|103
+24|Mormugao|John Manuel Vaz|IND|Hassan Haroon Sheikh|INC|2321
+25|Vasco da Gama|Wilfred Mesquita Menezes|MGP|Simon Peter D'Souza|INC|1593
+26|Cortalim|Mauvin Godinho|INC|Luis Proto Barbosa|UGDP|3059
+27|Loutolim|Aleixo Sequeira|INC|Radharao Gracias|UGDP|1669
+28|Benaulim|Churchill Alemao|UGDP|Monte Cruz|INC|4022
+29|Fatorda|Luis Alex Cardozo|INC|Ramakant Soiru Angle|IND|350
+30|Margao|Digambar Kamat|BJP|Raju Damodar Naik|INC|2312
+31|Curtorim|Antonio Damiao Gaonkar|UGDP|Cosme Francisco Caetano Sardinha|INC|94
+32|Navelim|Luizinho Faleiro|INC|Nazario Jose Pinto|UGDP|2882
+33|Velim|Manu Fernandes|IND|Farrel Elvis Gracias|INC|2477
+34|Cuncolim|Arecio D'Souza|UGDP|Shantaram Laxman Naik|INC|2385
+35|Sanvordem|Vishnu Prabhu|MGP|Sadashiv Vaman Marathe|INC|1676
+36|Sanguem|Pandu Vasu Naik|INC|Vivek Krishnanath Prabhu Desai|IND|2656
+37|Curchorem|Domnic Fernandes|INC|Narayan Mahadev Dessai|SHS|4826
+38|Quepem|Prakash Velip|MGP|Raul Roque Pereira|IND|3244
+39|Canacona|Sanjay Vimal Bandekar|INC|Chandrakant (Shaba) Naik Gaonkar|MGP|1297
+40|Poinguinim|Govind Raghuchandra Acharya|MGP|Vasu Paik Gaonkar|INC|1116
+#1999
+1|Mandrem|Ramakant Khalap|MGP|Sangeeta Gopal Parab|INC|1182
+2|Pernem|Jitendra Raghuraj Deshprabhu|INC|Parshuram Nagesh Kotkar|MGP|1166
+3|Dargalim|Manohar Ajgaonkar|INC|Balkrishna Atmaram Dhargalkar|BJP|1096
+4|Tivim|Dayanand Narvekar|INC|Nilkanth Ramnath Halarnkar|GRCP|2656
+5|Mapusa|Francis D'Souza|GRCP|Gurudas Bhalchandra Natekar|INC|1575
+6|Siolim|Dayanand Mandrekar|BJP|Milton Olympio Marques|INC|792
+7|Calangute|Suresh Vishwanath Parulekar|UGDP|Tomazinho Cardozo|INC|749
+8|Saligao|Wilfred de Souza|GRCP|Deelip Sonu Kalangutkar|MGP|464
+9|Aldona|Ulhas Asnodkar|BJP|Vishwanath Rohidas Halankar|INC|3849
+10|Panaji|Manohar Parrikar|BJP|Keshav Laxmidhar Prabhu|INC|2749
+11|Taleigao|Somnath Datta Zuwarkar|INC|Subhash Tukaram Salkar|BJP|1827
+12|Santa Cruz|Victoria Fernandes|INC|Anil Raghuvir Hoble|MGP|5387
+13|St. Andre|Francisco Silveira|INC|Avinash Govind Kamat Dhakankar|BJP|2704
+14|Cumbarjua|Nirmala Prabhakar Sawant|INC|Govind Bhikaji Parvatkar|BJP|850
+15|Bicholim|Pandurang Raut|MGP|Rajesh Patnekar|BJP|90
+16|Maem|Prakash Fadte|BJP|Murari Sambha Chopdekar|INC|838
+17|Pale|Suresh Amonkar|BJP|Gurudas Prabhakar Gawas|INC|2351
+18|Poriem|Pratapsingh Rane|INC|Santoba Krishnarao Dessai|MGP|4458
+19|Valpoi|Venkatesh Desai|INC|Narahari Haldankar|BJP|854
+20|Ponda|Ravi Naik|INC|Yeshwant Uttam Khedekar|BJP|4036
+21|Priol|Vishwas Satarkar|BJP|Kashinath Jalmi|MGP|1970
+22|Marcaim|Sudin Dhavalikar|MGP|Shripad Yesso Naik|BJP|694
+23|Siroda|Subhash Shirodkar|INC|Manohar Gopal Naik|BJP|3209
+24|Mormugao|Hassan Haroon Sheikh|INC|Archana Kishor Kocharekar|BJP|1023
+25|Vasco da Gama|Jose Philip D'Souza|UGDP|Rajendra Arlekar|BJP|1508
+26|Cortalim|Mauvin Godinho|INC|Herculano T. Dourado|UGDP|1101
+27|Loutolim|Aleixo Sequeira|INC|(unopposed)||
+28|Benaulim|Churchill Alemao|INC|Radharao Gracias|UGDP|4837
+29|Fatorda|Luis Alex Cardozo|INC|Ashok Tukaram Korgaonkar|BJP|2743
+30|Margao|Digambar Kamat|BJP|M. K. Shaikh|INC|3277
+31|Curtorim|Francisco Sardinha|INC|Antonio Damiao Gaonkar|IND|9550
+32|Navelim|Luizinho Faleiro|INC|Jina Nabi Sheikh|BJP|9761
+33|Velim|Filipe Nery Rodrigues|INC|Manu Fernandes|GRCP|5272
+34|Cuncolim|Arecio D'Souza|INC|Julio Teodomiro D'Silva|BJP|2214
+35|Sanvordem|Vinay Dinu Tendulkar|BJP|Ganesh Chandru Gaonkar|INC|676
+36|Sanguem|Prabhakar Gaonkar|BJP|Satyavan Bhadru Dessai|INC|787
+37|Curchorem|Ramrao Dessai|BJP|Domnick Fernandes|INC|369
+38|Quepem|Prakash Velip|MGP|Raul Rocky Pereira|INC|139
+39|Canacona|Sanjay Vimal Bandekar|INC|Vijay Pai Khot|BJP|171
+40|Poinguinim|Isidore Fernandes|IND|Govind Raghuchandra Acharya|MGP|1659
+#2002
+1|Mandrem|Laxmikant Parsekar|BJP|Ramakant Khalap|INC|908
+2|Pernem|Jitendra Raghuraj Deshprabhu|INC|Dayanand Sopte|BJP|2329
+3|Dargalim|Manohar Ajgaonkar|BJP|Balkrishna Atmaram Dhargalkar|INC|5762
+4|Tivim|Sadanand Shet Tanavade|BJP|Nilkanth Halarnkar|NCP|521
+5|Mapusa|Francis D'Souza|BJP|Armindo Jose Braganza|INC|2107
+6|Siolim|Dayanand Mandrekar|BJP|Francis Gregorio Fernandes|INC|1907
+7|Calangute|Agnelo Fernandes|INC|Suresh Vishwanath Parulekar|BJP|2070
+8|Saligao|Wilfred de Souza|NCP|Trejano Agricio D'Mello|INC|726
+9|Aldona|Dayanand Narvekar|INC|Ulhas Asnodkar|BJP|2013
+10|Panaji|Manohar Parrikar|BJP|Ramesh Silimkhan|INC|1292
+11|Taleigao|Atanasio Monserrate|UGDP|Somnath Datta Zuwarkar|INC|2261
+12|Santa Cruz|Victoria Fernandes|INC|Anil Raghuvir Hoble|BJP|40
+13|St. Andre|Francisco Silveira|INC|Carmo Rafael Pegado|NCP|2786
+14|Cumbarjua|Pandurang Madkaikar|MGP|Nirmala P. Sawant|INC|608
+15|Bicholim|Rajesh Patnekar|BJP|Pandurang Raut|MGP|2560
+16|Maem|Harish Zantye|INC|Prakash Fadte|BJP|1956
+17|Pale|Suresh Amonkar|BJP|Gurudas Prabhakar Gawas|INC|1554
+18|Poriem|Pratapsingh Rane|INC|Santoba Krishnarao Dessai|BJP|2569
+19|Valpoi|Narahari Haldankar|BJP|Venkatesh Desai|INC|352
+20|Ponda|Ravi Naik|INC|Shripad Yasso Naik|BJP|1320
+21|Priol|Vishwas Satarkar|BJP|Shrikant Sagun Amonkar|INC|1662
+22|Marcaim|Sudin Dhavalikar|MGP|Santosh Mahanandu Naik|BJP|7850
+23|Siroda|Subhash Shirodkar|INC|Vishwanath Tukaram Prabhu|BJP|1135
+24|Mormugao|Karl Giovanni Vaz|INC|Hassan Haroon Sheikh|BJP|443
+25|Vasco da Gama|Rajendra Arlekar|BJP|Jose Philip D'Souza|NCP|1096
+26|Cortalim|Matanhy Saldanha|UGDP|Mauvin Godinho|INC|850
+27|Loutolim|Aleixo Sequeira|INC|Radharao Gracias|UGDP|4754
+28|Benaulim|Mickky Pacheco|UGDP|Churchill Alemao|INC|1049
+29|Fatorda|Damodar (Damu) Naik|BJP|Luis Alex Cardozo|INC|588
+30|Margao|Digambar Kamat|BJP|Girish Chodankar|INC|4744
+31|Curtorim|Francisco Sardinha|INC|Bruno Santos Lourenco|IND|2851
+32|Navelim|Luizinho Faleiro|INC|John Lourence Raikar|IND|4577
+33|Velim|Filipe Nery Rodrigues|IND|Marcus Sebastiano D'Silva|INC|5516
+34|Cuncolim|Joaquim Alemao|INC|Arecio D'Souza|NCP|2388
+35|Sanvordem|Vinay Dinu Tendulkar|BJP|Anil Salgaocar|IND|3111
+36|Sanguem|Vasudev Gaonkar|BJP|Satyawan Bhadru Dessai|INC|837
+37|Curchorem|Ramrao Dessai|BJP|Domnick Fernandes|INC|1779
+38|Quepem|Babu Kavlekar|INC|Prakash Velip|BJP|1855
+39|Canacona|Vijay Pai Khot|BJP|Sanjay Bandekar|INC|2883
+40|Poinguinim|Isidore Fernandes|INC|Ramesh Tawadkar|BJP|1868
+#2007
+1|Mandrem|Laxmikant Parsekar|BJP|Ramakant Khalap|INC|1710
+2|Pernem|Dayanand Sopte|BJP|Jitendra Raghuraj Deshprabhu|INC|2445
+3|Dargalim|Manohar Ajgaonkar|INC|Vithu Morajkar|BJP|774
+4|Tivim|Nilkanth Halarnkar|NCP|Sadanand Shet Tanavade|BJP|324
+5|Mapusa|Francis D'Souza|BJP|Subhash G. Narvekar|JDS|6846
+6|Siolim|Dayanand Mandrekar|BJP|Uday Paliemkar|IND|2002
+7|Calangute|Agnelo Fernandes|INC|Joseph Sequeira|UGDP|2761
+8|Saligao|Dilip Parulekar|BJP|Wilfred de Souza|NCP|1957
+9|Aldona|Dayanand Narvekar|INC|Kunda Chodankar|BJP|3034
+10|Panaji|Manohar Parrikar|BJP|Dinar Tarcar|INC|1444
+11|Taleigao|Atanasio Monserrate|UGDP|Agnelo Mariano Silveira|BJP|4022
+12|Santa Cruz|Victoria Fernandes|INC|Anil Raghuvir Hoble|BJP|1345
+13|St. Andre|Francisco Silveira|INC|Antonio Joao Caiado|BJP|2519
+14|Cumbarjua|Pandurang Madkaikar|INC|Nirmala P. Sawant|IND|571
+15|Bicholim|Rajesh Patnekar|BJP|Naresh Sawal|INC|2695
+16|Maem|Anant Shet|BJP|Pravin Zantye|INC|480
+17|Pale|Gurudas Gauns|INC|Suresh Amonkar|BJP|1591
+18|Poriem|Pratapsingh Rane|INC|Vassudeo Ramnath Parab|BJP|3736
+19|Valpoi|Vishwajit Rane|IND|Puti Gaonkar|BJP|3549
+20|Ponda|Ravi Naik|INC|Lavoo Mamledar|MGP|1656
+21|Priol|Deepak Dhavalikar|MGP|Vishwas Satarkar|BJP|4325
+22|Marcaim|Sudin Dhavalikar|MGP|Govind Gaude|INC|7609
+23|Siroda|Mahadev Naik|BJP|Subhash Shirodkar|INC|249
+24|Mormugao|Milind Naik|BJP|Karl Giovanni Vaz|INC|2406
+25|Vasco da Gama|Jose Philip D'Souza|NCP|Rajendra Arlekar|BJP|612
+26|Cortalim|Mauvin Godinho|INC|Matanhy Saldanha|UGDP|1682
+27|Loutolim|Aleixo Sequeira|INC|Remy Fernandes|SGF|1541
+28|Benaulim|Mickky Pacheco|NCP|John Fernandes|SGF|756
+29|Fatorda|Damodar (Damu) Naik|BJP|Vijai Sardesai|INC|1771
+30|Margao|Digambar Kamat|INC|Sharmad Raiturkar|BJP|2028
+31|Curtorim|Reginaldo Lourenco|SGF|Cosme Francisco Caetano Sardinha|INC|1827
+32|Navelim|Churchill Alemao|SGF|Luizinho Faleiro|INC|4504
+33|Velim|Filipe Nery Rodrigues|INC|Benjamin Silva|SGF|2754
+34|Cuncolim|Joaquim Alemao|INC|Jorson Piedade Fernandes|UGDP|5501
+35|Sanvordem|Anil Salgaocar|IND|Vinay D. Tendulkar|BJP|6923
+36|Sanguem|Vasudev Gaonkar|BJP|Minguelino D'Costa|INC|2305
+37|Curchorem|Shyam Satardekar|INC|Ramrao Dessai|BJP|1899
+38|Quepem|Babu Kavlekar|INC|Prakash Velip|BJP|1163
+39|Canacona|Vijay Pai Khot|BJP|Sanjay Bandekar|INC|709
+40|Poinguinim|Ramesh Tawadkar|BJP|Isidore Fernandes|INC|200
+#2012
+1|Mandrem|Laxmikant Parsekar|BJP|Dayanand Sopte|INC|3435
+2|Pernem|Rajendra Arlekar|BJP|Manohar Ajgaonkar|INC|8353
+3|Bicholim|Naresh Sawal|IND|Rajesh Patnekar|INC|1799
+4|Tivim|Kiran Kandolkar|BJP|Nilkanth Halarnkar|NCP|1112
+5|Mapusa|Francis D'Souza|BJP|Ashish Shirodkar|NCP|10169
+6|Siolim|Dayanand Mandrekar|BJP|Uday Paliemkar|INC|2171
+7|Saligao|Dilip Parulekar|BJP|Tulio D'Souza|IND|5808
+8|Calangute|Michael Lobo|BJP|Agnelo Fernandes|INC|1869
+9|Porvorim|Rohan Khaunte|IND|Govind Parvatkar|BJP|901
+10|Aldona|Glenn Ticlo|BJP|Dayanand Narvekar|INC|3476
+11|Panaji|Manohar Parrikar|BJP|Yatin Parekh|INC|6068
+12|Taleigao|Jennifer Monserrate|INC|Dattaprasad Naik|BJP|1151
+13|Santa Cruz|Atanasio Monserrate|INC|Rodolfo Fernandes|IND|2336
+14|St. Andre|Vishnu Surya Naik Wagh|BJP|Francisco Silveira|INC|1219
+15|Cumbarjua|Pandurang Madkaikar|INC|Nirmala P. Sawant|IND|1575
+16|Maem|Anant Shet|BJP|Pravin Zantye|IND|5719
+17|Sanquelim|Pramod Sawant|BJP|Pratap Gauns|INC|6918
+18|Poriem|Pratapsingh Rane|INC|Vishwajit Krishnarao Rane|BJP|2547
+19|Valpoi|Vishwajit Rane|INC|Satyavijay Naik|BJP|2939
+20|Priol|Deepak Dhavalikar|MGP|Govind Gaude|IND|2100
+21|Ponda|Lavoo Mamledar|MGP|Ravi Naik|INC|3190
+22|Siroda|Mahadev Naik|BJP|Subhash Shirodkar|INC|2262
+23|Marcaim|Sudin Dhavalikar|MGP|Ritesh Naik|INC|7230
+24|Mormugao|Milind Naik|BJP|Sankalp Amonkar|INC|913
+25|Vasco da Gama|Carlos Almeida|BJP|Jose Philip D'Souza|NCP|4490
+26|Dabolim|Mauvin Godinho|INC|Premanand Nanoskar|MGP|944
+27|Cortalim|Matanhy Saldanha|BJP|Nelly Rodrigues|GVP|2269
+28|Nuvem|Mickky Pacheco|GVP|Aleixo Sequeira|INC|4196
+29|Curtorim|Aleixo Reginaldo Lourenco|INC|Domnic Gaonkar|IND|4069
+30|Fatorda|Vijai Sardesai|IND|Damodar (Damu) Naik|BJP|1939
+31|Margao|Digambar Kamat|INC|Rupesh Mahatme|BJP|4452
+32|Benaulim|Caetano Silva|GVP|Valanka Alemao|INC|2001
+33|Navelim|Avertano Furtado|IND|Churchill Alemao|INC|2145
+34|Cuncolim|Rajan Naik|BJP|Joaquim Alemao|INC|1313
+35|Velim|Benjamin Silva|IND|Filipe Nery Rodrigues|INC|4926
+36|Quepem|Chandrakant Kavlekar|INC|Prakash Velip|IND|6373
+37|Curchorem|Nilesh Cabral|BJP|Shyam Satardekar|INC|8792
+38|Sanvordem|Ganesh Gaonkar|BJP|Arjun Salgaocar|IND|2291
+39|Sanguem|Subhash Phal Desai|BJP|Yuri Alemao|NCP|483
+40|Canacona|Ramesh Tawadkar|BJP|Isidore Fernandes|INC|2704
+#2017
+1|Mandrem|Dayanand Sopte|INC|Laxmikant Parsekar|BJP|7119
+2|Pernem|Manohar Ajgaonkar|MGP|Rajendra Arlekar|BJP|6030
+3|Bicholim|Rajesh Patnekar|BJP|Naresh Sawal|MGP|666
+4|Tivim|Nilkanth Halarnkar|INC|Kiran Kandolkar|BJP|795
+5|Mapusa|Francis D'Souza|BJP|Vinod Fadke|MGP|6828
+6|Siolim|Vinoda Paliencar|GFP|Dayanand Mandrekar|BJP|1441
+7|Saligao|Jayesh Salgaonkar|GFP|Dilip Parulekar|BJP|2137
+8|Calangute|Michael Lobo|BJP|Joseph Sequeira|INC|3825
+9|Porvorim|Rohan Khaunte|IND|Guruprasad Pawaskar|BJP|4213
+10|Aldona|Glenn Ticlo|BJP|Amarnath Panjikar|INC|4456
+11|Panaji|Sidharth Kuncalienker|BJP|Atanasio Monserrate|UGP|1069
+12|Taleigao|Jennifer Monserrate|INC|Dattaprasad Naik|BJP|2855
+13|Santa Cruz|Antonio Fernandes|INC|Hemant Golatkar|BJP|642
+14|St. Andre|Francisco Silveira|INC|Ramrao Surya Naik Wagh|BJP|5070
+15|Cumbarjua|Pandurang Madkaikar|BJP|Xavier Fialho|INC|8434
+16|Maem|Pravin Zantye|BJP|Santosh Kumar Sawant|INC|4974
+17|Sanquelim|Pramod Sawant|BJP|Dharmesh Saglani|INC|2131
+18|Poriem|Pratapsingh Rane|INC|Vishwajit Krishnarao Rane|BJP|4066
+19|Valpoi|Vishwajit Rane|INC|Satyavijay Naik|BJP|5678
+20|Priol|Govind Gaude|IND|Deepak Dhavalikar|MGP|4686
+21|Ponda|Ravi Naik|INC|Sunil Desai|BJP|3010
+22|Siroda|Subhash Shirodkar|INC|Mahadev Naik|BJP|4870
+23|Marcaim|Sudin Dhavalikar|MGP|Pradeep Shet|BJP|13680
+24|Mormugao|Milind Naik|BJP|Sankalp Amonkar|INC|140
+25|Vasco da Gama|Carlos Almeida|BJP|Krishna Salkar|IND|1351
+26|Dabolim|Mauvin Godinho|BJP|Premanand Nanoskar|MGP|2494
+27|Cortalim|Alina Saldanha|BJP|Antonio Vas|IND|518
+28|Nuvem|Wilfred D'Sa|INC|Francisco Pacheco|GSRP|5660
+29|Curtorim|Aleixo Reginaldo Lourenco|INC|Arthur D'Silva|BJP|7697
+30|Fatorda|Vijai Sardesai|GFP|Damodar (Damu) Naik|BJP|1334
+31|Margao|Digambar Kamat|INC|Sharmad Raiturkar|BJP|4176
+32|Benaulim|Churchill Alemao|NCP|Royla Fernandes|AAP|5191
+33|Navelim|Luizinho Faleiro|INC|Avertano Furtado|IND|2478
+34|Cuncolim|Clafasio Dias|INC|Joaquim Alemao|IND|33
+35|Velim|Filipe Nery Rodrigues|INC|Benjamin Silva|IND|5253
+36|Quepem|Chandrakant Kavlekar|INC|Prakash Velip|BJP|2592
+37|Curchorem|Nilesh Cabral|BJP|Shyam Satardekar|GSM|9088
+38|Sanvordem|Deepak Pauskar|MGP|Ganesh Gaonkar|BJP|5221
+39|Sanguem|Prasad Gaonkar|IND|Subhash Phal Desai|BJP|937
+40|Canacona|Isidore Fernandes|INC|Vijay Pai Khot|BJP|2108
+#2022
+1|Mandrem|Jit Arolkar|MGP|Dayanand Sopte|BJP|715
+2|Pernem|Pravin Arlekar|BJP|Rajan Korgaonkar|MGP|3418
+3|Bicholim|Chandrakant Shetye|IND|Naresh Sawal|MGP|318
+4|Tivim|Nilkanth Halarnkar|BJP|Kavita Kandolkar|AITC|2051
+5|Mapusa|Joshua D'Souza|BJP|Sudhir Kandolkar|INC|1647
+6|Siolim|Delilah Lobo|INC|Dayanand Mandrekar|BJP|1727
+7|Saligao|Kedar Naik|INC|Jayesh Salgaonkar|BJP|1899
+8|Calangute|Michael Lobo|INC|Joseph Sequeira|BJP|4979
+9|Porvorim|Rohan Khaunte|BJP|Sandeep Vazarkar|AITC|7950
+10|Aldona|Carlos Alvares Ferreira|INC|Glenn Ticlo|BJP|1823
+11|Panaji|Atanasio Monserrate|BJP|Utpal Parrikar|IND|716
+12|Taleigao|Jennifer Monserrate|BJP|Tony Rodrigues|INC|2041
+13|Santa Cruz|Rodolfo Fernandes|INC|Antonio Fernandes|BJP|2464
+14|St. Andre|Viresh Borkar|RGP|Francisco Silveira|BJP|76
+15|Cumbarjua|Rajesh Faldessai|INC|Janita Madkaikar|BJP|2827
+16|Maem|Premendra Shet|BJP|Santosh Kumar Sawant|GFP|3136
+17|Sanquelim|Pramod Sawant|BJP|Dharmesh Saglani|INC|666
+18|Poriem|Deviya Rane|BJP|Vishwajit Krishnarao Rane|AAP|13943
+19|Valpoi|Vishwajit Rane|BJP|Manoj Parab|RGP|8085
+20|Priol|Govind Gaude|BJP|Deepak Dhavalikar|MGP|213
+21|Ponda|Ravi Naik|BJP|Ketan Bhatikar|MGP|77
+22|Siroda|Subhash Shirodkar|BJP|Mahadev Naik|AAP|2174
+23|Marcaim|Sudin Dhavalikar|MGP|Sudesh Bhingi|BJP|9963
+24|Mormugao|Sankalp Amonkar|INC|Milind Naik|BJP|1941
+25|Vasco da Gama|Krishna Salkar|BJP|Carlos Almeida|INC|3657
+26|Dabolim|Mauvin Godinho|BJP|Viriato Fernandes|INC|1570
+27|Cortalim|Antonio Vas|IND|Olencio Simoes|INC|1178
+28|Nuvem|Aleixo Sequeira|INC|Arvind D'Costa|RGP|4397
+29|Curtorim|Aleixo Reginaldo Lourenco|IND|Moreno Rebelo|INC|5055
+30|Fatorda|Vijai Sardesai|GFP|Damodar (Damu) Naik|BJP|1527
+31|Margao|Digambar Kamat|INC|Manohar Ajgaonkar|BJP|7794
+32|Benaulim|Venzy Viegas|AAP|Churchill Alemao|AITC|1271
+33|Navelim|Ulhas Tuenkar|BJP|Valanka Alemao|AITC|430
+34|Cuncolim|Yuri Alemao|INC|Clafasio Dias|BJP|3234
+35|Velim|Cruz Silva|AAP|Savio D'Silva|INC|169
+36|Quepem|Altone D'Costa|INC|Chandrakant Kavlekar|BJP|3601
+37|Curchorem|Nilesh Cabral|BJP|Amit Patkar|INC|672
+38|Sanvordem|Ganesh Gaonkar|BJP|Deepak Pauskar|IND|5190
+39|Sanguem|Subhash Phal Desai|BJP|Savitri Kavlekar|IND|1429
+40|Canacona|Ramesh Tawadkar|BJP|Isidore Fernandes|IND|3051
