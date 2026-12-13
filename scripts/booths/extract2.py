@@ -41,8 +41,9 @@ def ocr_cell(raw, gray=None):
         if im is None: outs.append(''); continue
         outs.append(tess(im, psm))
     return outs
-def page_grid(png):
+def page_grid(png, rot=None):
     g = cv2.imread(png, cv2.IMREAD_GRAYSCALE)
+    if rot is not None: g = cv2.rotate(g, rot)
     b = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)[1]
     a = skew_angle(b)
     g = rotate(g, a, 255)
@@ -61,7 +62,11 @@ def page_grid(png):
         hy = peaks(hz.sum(axis=1) / 255, cw * 0.5, 8)
         bands = [(hy[k], hy[k+1]) for k in range(len(hy)-1)]
         hi = next((k for k, (y0, y1) in enumerate(bands) if y1 - y0 > 140), None)
+        if hi is not None and bands[hi][0] > h * 0.5: hi = None
         data, tail = [], []
+        if hi is None:
+            k0 = next((k for k, (y0, y1) in enumerate(bands) if 30 < y1 - y0 <= 140), None)
+            if k0 is not None: hi = k0 - 1
         if hi is not None:
             k = hi + 1
             while k < len(bands) and 30 < bands[k][1] - bands[k][0] <= 140:
@@ -91,8 +96,25 @@ def page_grid(png):
         tails = [ocr_cell(clean[y0+3:y1-2], gs[y0+3:y1-2]) for (y0, y1) in c['tail']]
         cols.append({'x': [c['x0'], c['x1']], 'data': cells, 'tail': tails, 'yb': c['data'], 'yt': c['tail'], 'borrowed': c.get('borrowed')})
     return {'angle': float(a), 'vx': vx, 'cols': cols}
+def head_text(png, rot=None):
+    g = cv2.imread(png, cv2.IMREAD_GRAYSCALE)
+    if rot is not None: g = cv2.rotate(g, rot)
+    h = g.shape[0]
+    a = tesserocr.PyTessBaseAPI(path=os.environ.get('TESSDATA_PREFIX', '/usr/share/tesseract-ocr/5/tessdata/'), psm=tesserocr.PSM.SINGLE_BLOCK)
+    a.SetImage(Image.fromarray(g[:int(h*0.3)])); t = a.GetUTF8Text(); a.End(); return t
+def nrows(r):
+    if not r: return 0
+    return max((len(c['data']) for c in r['cols'] if c), default=0)
 def work(p):
-    r = page_grid(p); return r
+    r = page_grid(p)
+    if nrows(r) < 6:
+        for rot in (cv2.ROTATE_90_COUNTERCLOCKWISE, cv2.ROTATE_90_CLOCKWISE):
+            r2 = page_grid(p, rot)
+            if nrows(r2) > nrows(r): r = r2; r['rot'] = int(rot)
+    if r is not None:
+        try: r['head'] = head_text(p, r.get('rot'))
+        except Exception: r['head'] = ''
+    return r
 if __name__ == '__main__':
     pdf, out = sys.argv[1], sys.argv[2]
     tmp = '/tmp/pg_' + os.path.basename(pdf)[:-4]
