@@ -150,7 +150,8 @@ footer a{color:#fff}
  </div>
  <div class="cols" id="trSeats" style="margin-top:10px"></div>
  <div class="grid" style="margin-top:28px">
-  <div><h3>Latest news</h3><div id="trNews" class="hist"></div></div>
+  <div><h3>Latest news</h3><div id="trNews" class="hist"></div>
+   <h3 style="margin-top:22px">From across the web</h3><p class="note" style="margin-top:-4px">Headlines found automatically on Google News in the last 30 days, refreshed every 30 minutes. They are not checked by us; follow the link to the publisher.</p><div id="trWeb" class="hist"></div></div>
   <div class="card" id="tipBox">
    <h3>Send a tip</h3>
    <p style="font-size:15px">Heard about a candidate, a defection or an alliance? Send it in. Every tip is checked before it appears, so please add a news link if you have one. Personal attacks, unverified allegations and campaign material are not published.</p>
@@ -432,6 +433,9 @@ else $('trTips').innerHTML='<p class="note">Reader tips show on the live website
   const j=await r.json().catch(()=>({}));if(r.ok){m.textContent='Thank you. Your tip will be checked before it appears.';$('tBody').value='';$('tSrc').value=''}else m.textContent=j.error||'Sorry, that did not go through. Please try again later.'}
  catch{m.textContent='Sorry, that did not go through. Please try again later.'}};
 
+
+if(live)fetch('/api/news').then(r=>r.ok?r.json():[]).then(j=>{$('trWeb').innerHTML=(Array.isArray(j)&&j.length)?j.slice(0,25).map(n=>`<div style="grid-template-columns:6.8em minmax(0,1fr)"><b>${esc(new Date(n.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'}))}</b><span><a href="${esc(n.link)}" rel="noopener nofollow">${esc(n.title)}</a> <span class="note">${esc(n.source)}</span></span></div>`).join(''):'<p class="note">No headlines right now.</p>'}).catch(()=>{$('trWeb').innerHTML='<p class="note">Headlines could not be loaded right now.</p>'});
+else $('trWeb').innerHTML='<p class="note">The live headline feed shows on the Vercel website.</p>';
 // ---- mood ----
 const ISS=['Jobs and migration','Environment and land conversion','Prices and cost of living','Water and power supply','Roads and traffic','Corruption','Tourism and its impact','Goan identity and demography','Mining','Health and education','Garbage and sanitation','Other'];
 const blk=(TR.pollDays||[]).some(d=>{const [y,m,dd2]=d.split('-').map(Number);const p=new Date(y,m-1,dd2,18);const n=Date.now();return n>p-48*36e5&&n<p});
