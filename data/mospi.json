@@ -1,0 +1,11 @@
+{
+ "source": "MoSPI eSankhyiki API (mcp.mospi.gov.in), pulled 13 Dec 2026",
+ "nsdp_pc": {"title": "Per capita NSDP, current prices (Rs)", "dataset": "NAS base 2011-12, indicator 25", "goa": {"2022-23": 471088, "2023-24": 542341, "2024-25": 636703}, "goa_constant_2011_12": {"2022-23": 273940, "2023-24": 306149, "2024-25": 342404}},
+ "mpce": {"title": "Average monthly per capita consumption (Rs), without imputation", "dataset": "HCES indicator 1", "goa": {"2022-23": {"rural": 7367, "urban": 8734}, "2023-24": {"rural": 8048, "urban": 9726}}, "india": {"2022-23": {"rural": 3773, "urban": 6459}, "2023-24": {"rural": 4122, "urban": 6996}}},
+ "gini": {"title": "Gini coefficient of consumption, 2023-24", "dataset": "HCES indicator 9", "goa": {"rural": 0.19, "urban": 0.22}, "india": {"rural": 0.237, "urban": 0.284}},
+ "ur": {"title": "Unemployment rate, age 15+, current weekly status (%)", "dataset": "PLFS annual calendar year, indicator 3", "goa": {"2022": {"p": 14.7, "m": 12.0, "f": 23.3}, "2023": {"p": 8.9, "m": 5.5, "f": 18.7}, "2024": {"p": 10.4, "m": 8.2, "f": 15.6}, "2025": {"p": 9.8, "m": 10.0, "f": 9.3}}, "india": {"2022": {"p": 5.7}, "2023": {"p": 5.0}, "2024": {"p": 4.9}, "2025": {"p": 5.3}}},
+ "youth_ur": {"title": "Unemployment rate, age 15-29, usual status PS+SS (%), PLFS 2025", "dataset": "PLFS indicator 3", "goa": {"total": 14.8, "rural": 20.8, "urban": 11.1, "m": 14.5, "f": 15.8}, "india": {"total": 9.9, "rural": 8.3, "urban": 13.6}},
+ "lfpr": {"title": "Labour force participation, age 15+, CWS (%), PLFS 2025", "dataset": "PLFS indicator 1", "goa": {"p": 50.2, "m": 72.1, "f": 26.7}, "india": {"p": 55.7, "m": 77.7, "f": 34.3}},
+ "salary": {"title": "Average monthly earnings, regular salaried (Rs), PLFS 2025", "dataset": "PLFS indicator 6", "goa": {"total": 28859, "rural": 25290, "urban": 30852}, "india": {"total": 22699, "rural": 17841, "urban": 26247}},
+ "ec6": {"title": "Sixth Economic Census 2013-14: establishments and workers by district", "dataset": "EC indicator 1", "North Goa": {"est": 56724, "workers": 172847}, "South Goa": {"est": 39863, "workers": 115825}, "Goa": {"est": 96587, "workers": 288672}}
+}
