@@ -37,4 +37,6 @@ One-time setup:
    - `TIP_SALT`: any random text (used to hash IP addresses for rate limiting; raw IPs are never stored)
 4. Redeploy. Open `https://<your-site>/admin.html` and sign in with `ADMIN_TOKEN`.
 
+Run the whole `supabase/schema.sql` (it creates both the `tips` table and the `pulse` reader-poll table). The Goa Pulse poll uses the same environment variables. When the Election Commission announces polling dates, add them to `pollDays` in `data/tracker.json` and rebuild: survey and poll results then hide automatically in the 48 hours before polling.
+
 The tracker data itself lives in `data/tracker.json` (built by `scripts/build_tracker.py`).
