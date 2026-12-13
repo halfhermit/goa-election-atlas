@@ -1,436 +1,415 @@
-village_or_town,taluka,type,ac_no_2008,share_of_area
-Torxem,Pernem,Village,2,1.0
-Mopa,Pernem,Village,2,1.0
-Tamboxem,Pernem,Village,2,1.0
-Uguem,Pernem,Village,2,1.0
-Chandel,Pernem,Village,2,1.0
-Alorna,Pernem,Village,2,1.0
-Varconda,Pernem,Village,2,1.0
-Amberem,Pernem,Village,2,1.0
-Poroscodem,Pernem,Village,2,1.0
-Pernem(Rural),Pernem,Village,2,1.0
-Corgao,Pernem,Village,2,1.0
-Cansarvornem,Pernem,Village,2,1.0
-Casnem,Pernem,Village,2,1.0
-Tiracol,Pernem,Village,1,1.0
-Parcem,Pernem,Town,2,1.0
-Querim,Pernem,Village,1,1.0
-Paliem,Pernem,Village,1,1.0
-Ibrampur,Pernem,Village,2,1.0
-Ozorim,Pernem,Village,2,1.0
-Dargalim,Pernem,Village,2,1.0
-Mencurem,Bicholim,Village,3,1.0
-Salem,Bicholim,Village,3,1.0
-Virnora,Pernem,Village,1,1.0
-Arambol,Pernem,Village,1,1.0
-Dumacem,Bicholim,Village,3,1.0
-Tuem,Pernem,Village,1,1.0
-Mandrem,Pernem,Village,1,1.0
-Pernem,Pernem,Town,1,1.0
-Latambarcem,Bicholim,Village,3,1.0
-Pirna,Bardez,Village,4,1.0
-Nadora,Bardez,Village,4,1.0
-Surla,Satari,Village,18,1.0
-Revora,Bardez,Village,4,1.0
-Satrem,Satari,Village,19,1.0
-Adwalpale,Bicholim,Village,3,1.0
-Golauli,Satari,Village,18,1.0
-Colvale,Bardez,Town,4,1.0
-Tivim,Bardez,Village,4,1.0
-Camurlim,Bardez,Village,4,1.0
-Morgim,Pernem,Village,1,1.0
-Agarvado,Pernem,Village,1,1.0
-Choraundem,Satari,Village,18,1.0
-Ivrem-Curdo,Satari,Village,18,1.0
-Ivrem-Buzruco,Satari,Village,18,1.0
-Chopdem,Pernem,Village,1,1.0
-Quelaudem,Satari,Village,18,1.0
-Ponsuli,Satari,Village,18,1.0
-Oxel,Bardez,Village,6,1.0
-Anjunem,Satari,Village,18,1.0
-Sircaim,Bardez,Village,4,1.0
-Siolim,Bardez,Town,6,1.0
-Rivem,Satari,Village,18,1.0
-Moitem,Bardez,Village,3,1.0
-Assonora,Bardez,Village,4,1.0
-Siroli,Satari,Village,18,1.0
-Mulgao,Bicholim,Village,3,1.0
-Assagao,Bardez,Village,6,1.0
-Codal,Satari,Village,19,1.0
-Maulinguem North,Bicholim,Village,16,1.0
-Derodem,Satari,Village,19,1.0
-Mapusa,Bardez,Town,5,1.0
-Gululem,Satari,Village,18,1.0
-Ravona,Satari,Village,18,1.0
-Gonteli,Satari,Village,18,1.0
-Ona,Bicholim,Village,16,1.0
-Dongurli,Satari,Village,18,1.0
-Bicholim,Bicholim,Town,3,1.0
-Marna,Bardez,Village,6,1.0
-Sirigao,Bicholim,Village,3,0.19
-Sirigao,Bicholim,Village,4,0.1
-Sirigao,Bicholim,Village,16,0.7
-Querim,Satari,Village,18,1.0
-Aldona,Bardez,Town,10,1.0
-Corjuem,Bardez,Village,10,1.0
-Curchirem,Bicholim,Village,18,0.3
-Curchirem,Bicholim,Village,16,0.67
-Maem,Bicholim,Village,16,1.0
-Poriem,Satari,Village,18,1.0
-Anjuna,Bardez,Village,6,1.0
-Pale,Satari,Village,18,1.0
-Moira,Bardez,Village,10,1.0
-Sigonem,Satari,Village,19,1.0
-Morlem,Satari,Village,18,1.0
-Sarvona,Bicholim,Village,16,1.0
-Vainguinim,Satari,Village,19,1.0
-Xelopo-Buzruco,Satari,Village,19,1.0
-Nachinola,Bardez,Village,10,1.0
-Zormen,Satari,Village,18,1.0
-Verla,Bardez,Village,6,1.0
-Bastora,Bardez,Village,10,1.0
-Ucassaim,Bardez,Village,10,1.0
-Maloli,Satari,Village,19,1.0
-Naneli,Satari,Village,18,1.0
-Canca,Bardez,Village,5,1.0
-Podocem,Satari,Village,18,1.0
-Nanorem,Satari,Village,19,1.0
-Punola,Bardez,Village,10,1.0
-Parra,Bardez,Village,8,1.0
-Carapur,Bicholim,Town,18,0.05
-Carapur,Bicholim,Town,16,0.44
-Carapur,Bicholim,Town,17,0.51
-Compordem,Satari,Village,18,1.0
-Saleli,Satari,Village,18,1.0
-Carambolim-Brama,Satari,Village,19,1.0
-Arpora,Bardez,Village,8,1.0
-Guirim,Bardez,Town,7,1.0
-Zarani,Satari,Village,19,1.0
-Paliem,Bardez,Village,10,1.0
-Pomburpa,Bardez,Village,10,1.0
-Olaulim,Bardez,Village,10,1.0
-Ponolem,Bardez,Village,10,1.0
-Calvim,Bardez,Village,10,1.0
-Socorro (Serula),Bardez,Town,9,1.0
-Onda,Satari,Village,18,1.0
-Calangute,Bardez,Town,8,1.0
-Edorem,Satari,Village,19,1.0
-Sanquelim,Bicholim,Town,17,1.0
-Vainguinim,Bicholim,Village,16,1.0
-Ustem,Satari,Village,19,1.0
-Dabem,Satari,Village,18,1.0
-Nagargao,Satari,Village,19,1.0
-Piligao,Bicholim,Village,16,1.0
-Chorao,Tiswadi,Village,16,0.64
-Ambarim,Tiswadi,Village,16,1.0
-Naroa,Bicholim,Village,16,1.0
-Satorem,Satari,Village,19,1.0
-Codvol,Satari,Village,19,1.0
-Davem,Satari,Village,19,1.0
-Ambedem,Satari,Village,19,1.0
-Aturli,Bicholim,Village,16,1.0
-Pendral,Satari,Village,19,1.0
-Nagoa,Bardez,Village,7,1.0
-Caranzol,Satari,Village,19,1.0
-Sangolda,Bardez,Village,7,1.0
-Saligao,Bardez,Town,7,1.0
-Mauzi,Satari,Village,18,1.0
-Salvador do Mundo,Bardez,Village,9,1.0
-Buimpal,Satari,Village,18,1.0
-Sonal,Satari,Village,19,1.0
-Caraim,Tiswadi,Village,16,0.63
-Bombedem,Satari,Village,19,1.0
-Cudnem,Bicholim,Village,17,1.0
-Valpoi,Satari,Town,19,1.0
-Jua,Tiswadi,Village,15,1.0
-Cudcem,Satari,Village,19,1.0
-Capao,Tiswadi,Village,16,0.1
-Capao,Tiswadi,Village,15,0.25
-Amone,Bicholim,Village,17,1.0
-Malar,Tiswadi,Village,15,1.0
-Cumarconda,Satari,Village,18,1.0
-Pissurlem,Satari,Village,18,1.0
-Naguem,Satari,Village,18,1.0
-Candola,Ponda,Village,20,1.0
-Pilerne,Bardez,Village,7,1.0
-Naroa,Tiswadi,Village,15,1.0
-Goltim,Tiswadi,Village,15,1.0
-Navelim,Tiswadi,Village,15,0.68
-Navelim,Bicholim,Village,17,1.0
-Sonus-Vonvoliem,Satari,Village,18,1.0
-Marra,Bardez,Village,7,1.0
-Sanvordem,Satari,Village,19,1.0
-Penha-de-Franca,Bardez,Town,9,0.63
-Candolim,Bardez,Town,8,1.0
-Velguem,Satari,Village,19,1.0
-Orgao,Ponda,Village,20,1.0
-Surla,Bicholim,Village,17,1.0
-Ansolem,Satari,Village,18,0.59
-Ansolem,Satari,Village,19,0.41
-Codiem,Satari,Village,18,1.0
-Ella,Tiswadi,Village,15,1.0
-Nerul,Bardez,Village,7,1.0
-Betqui,Ponda,Village,20,1.0
-Reis Magos,Bardez,Town,7,0.64
-Reis Magos,Bardez,Town,9,0.06
-Cumbarjua,Tiswadi,Village,15,1.0
-Gandaulim,Tiswadi,Village,15,1.0
-Carambolim-Buzruco,Satari,Village,19,1.0
-Advoi,Satari,Village,18,1.0
-Vaguriem,Satari,Village,18,1.0
-Codqui,Satari,Village,19,1.0
-Sanvorcem,Satari,Village,18,1.0
-Velguem,Bicholim,Village,17,1.0
-Chimbel,Tiswadi,Town,13,1.0
-Bambolim,Tiswadi,Town,13,1.0
-Corlim,Tiswadi,Village,15,1.0
-Tivrem,Ponda,Village,20,1.0
-Panaji,Tiswadi,Town,13,0.08
-Panaji,Tiswadi,Town,11,0.31
-Panaji,Tiswadi,Town,12,0.43
-Bainguinim,Tiswadi,Village,15,0.68
-Bainguinim,Tiswadi,Village,13,0.27
-Bainguinim,Tiswadi,Village,14,0.03
-Ponocem,Satari,Village,18,1.0
-Savoi-Verem,Ponda,Village,20,1.0
-Siranguli,Satari,Village,19,1.0
-Vantem,Satari,Village,18,1.0
-Xelopo-Curdo,Satari,Village,19,1.0
-Volvoi,Ponda,Village,20,1.0
-Birondem,Satari,Village,18,1.0
-Pale,Bicholim,Town,19,0.28
-Pale,Bicholim,Town,17,0.71
-Sirsodem,Satari,Village,19,1.0
-Carambolim,Tiswadi,Village,15,1.0
-Cotorem,Satari,Village,19,1.0
-Adcolna,Ponda,Village,20,1.0
-Padeli,Satari,Village,18,1.0
-Cotombi,Bicholim,Village,17,1.0
-Querim,Ponda,Village,20,1.0
-Surla,Sanguem,Village,38,1.0
-Talaulim,Tiswadi,Village,14,1.0
-Calapor,Tiswadi,Town,13,1.0
-Boma,Ponda,Village,20,1.0
-Damocem,Satari,Village,19,1.0
-Assodem,Satari,Village,19,1.0
-Goalim Moula,Tiswadi,Village,14,1.0
-Guleli,Satari,Village,19,1.0
-Cuncoliem,Ponda,Village,20,1.0
-Melauli,Satari,Village,19,1.0
-Conquirem,Satari,Village,19,1.0
-Vagurbem,Ponda,Village,20,1.0
-Govanem,Satari,Village,19,1.0
-Azossim,Tiswadi,Village,14,1.0
-Usgao,Ponda,Village,19,1.0
-Ambeli,Satari,Village,19,1.0
-Curca,Tiswadi,Village,14,1.0
-Gangem,Ponda,Village,19,1.0
-Cundaim,Ponda,Village,23,1.0
-Gancim,Tiswadi,Village,14,1.0
-Batim,Tiswadi,Village,14,1.0
-Mandur,Tiswadi,Village,14,1.0
-Malpona,Satari,Village,19,1.0
-Priol,Ponda,Village,20,1.0
-Candepar,Ponda,Village,21,1.0
-Neura-O-Grande,Tiswadi,Village,15,0.04
-Neura-O-Grande,Tiswadi,Village,14,0.64
-Goa Velha,Tiswadi,Town,14,1.0
-Siridao,Tiswadi,Village,14,1.0
-Neura-O-Pequeno,Tiswadi,Village,14,1.0
-Aglote,Sanguem,Village,38,1.0
-Velinga,Ponda,Village,20,1.0
-Marcaim,Ponda,Village,23,1.0
-Darbandora,Sanguem,Village,38,1.0
-Mercurim,Tiswadi,Village,14,0.73
-Piliem,Sanguem,Village,38,1.0
-Curti,Ponda,Town,21,1.0
-Bandora,Ponda,Town,23,1.0
-Sancordem,Sanguem,Village,38,1.0
-Molem,Sanguem,Village,38,1.0
-Ponda,Ponda,Town,21,1.0
-Chicalim,Mormugao,Town,24,0.12
-Chicalim,Mormugao,Town,25,0.42
-Chicalim,Mormugao,Town,26,0.36
-Cortalim,Mormugao,Village,27,1.0
-Mormugao,Mormugao,Town,24,0.22
-Mormugao,Mormugao,Town,25,0.49
-Mormugao,Mormugao,Town,26,0.27
-Codar,Ponda,Village,22,1.0
-Betora,Ponda,Village,22,1.0
-Quelossim,Mormugao,Village,27,1.0
-Sancoale,Mormugao,Town,27,1.0
-Sao Jacinto Island,Mormugao,Village,26,1.0
-Queula,Ponda,Town,23,0.51
-Queula,Ponda,Town,21,0.27
-Queula,Ponda,Town,22,0.22
-Dabolim,Mormugao,Village,26,1.0
-Durbhat,Ponda,Village,23,1.0
-Telaulim,Ponda,Village,23,1.0
-Nirancal,Ponda,Village,22,1.0
-Caranzol,Sanguem,Village,38,1.0
-Issorcim,Mormugao,Village,26,0.27
-Issorcim,Mormugao,Village,27,0.7
-Vadi,Ponda,Village,23,0.37
-Vadi,Ponda,Village,22,0.63
-Sangod,Sanguem,Village,38,1.0
-Borim,Ponda,Village,22,1.0
-Chicolna,Mormugao,Village,26,1.0
-Loutulim,Salcete,Village,28,1.0
-Colem,Sanguem,Village,38,1.0
-Nagoa,Salcete,Village,28,1.0
-Pale,Mormugao,Village,27,1.0
-Cuelim,Mormugao,Village,27,1.0
-Verna,Salcete,Village,28,1.0
-Codli,Sanguem,Village,38,1.0
-Velsao,Mormugao,Village,27,1.0
-Siroda,Ponda,Village,22,1.0
-Conxem,Ponda,Village,22,1.0
-Sigao,Sanguem,Village,38,1.0
-Sao jorge Island,Mormugao,Village,25,1.0
-Cansaulim,Mormugao,Village,27,1.0
-Arossim,Mormugao,Village,27,1.0
-Calem,Sanguem,Village,38,1.0
-Cormonem,Sanguem,Village,38,1.0
-Sonauli,Sanguem,Village,38,1.0
-Camurlim,Salcete,Village,29,1.0
-Utorda,Salcete,Village,28,1.0
-Camarconda,Sanguem,Village,38,1.0
-Nuvem,Salcete,Village,28,1.0
-Rachol,Salcete,Village,29,1.0
-Raia,Salcete,Village,29,1.0
-Majorda,Salcete,Village,28,1.0
-Ponchavadi,Ponda,Village,22,1.0
-Bandoli,Sanguem,Village,38,1.0
-Calata,Salcete,Village,28,1.0
-Boma,Sanguem,Village,38,1.0
-Santona,Sanguem,Village,38,1.0
-Betalbatim,Salcete,Village,28,1.0
-Gonsua,Salcete,Village,28,1.0
-Moissal,Sanguem,Village,38,1.0
-Curtorim,Salcete,Village,29,1.0
-Duncolim,Salcete,Village,32,1.0
-Margao,Salcete,Town,30,0.38
-Margao,Salcete,Town,31,0.51
-Margao,Salcete,Town,33,0.08
-Oxel,Sanguem,Village,38,1.0
-Macasana,Salcete,Village,34,1.0
-Rumbrem,Sanguem,Village,38,1.0
-Seraulim,Salcete,Village,32,1.0
-Colva,Salcete,Village,32,1.0
-Gandaulim,Salcete,Village,32,1.0
-Dongurli,Sanguem,Village,38,1.0
-Sernabatim,Salcete,Village,32,1.0
-Antoriem,Sanguem,Village,38,1.0
-Dudal,Sanguem,Village,38,1.0
-Sanvordem,Sanguem,Town,38,1.0
-Aquem,Salcete,Town,33,1.0
-Guirdolim,Salcete,Village,34,1.0
-Davorlim,Salcete,Town,33,1.0
-Benaulim,Salcete,Town,32,1.0
-Sao Jose-de-Areal,Salcete,Town,35,1.0
-Chandor,Salcete,Village,34,0.65
-Chandor,Salcete,Village,37,0.13
-Chandor,Salcete,Village,36,0.23
-Vanelim,Salcete,Village,32,1.0
-Xelvona,Quepem,Village,37,1.0
-Assolda,Quepem,Village,37,1.0
-Costi,Sanguem,Village,38,1.0
-Coranginim,Sanguem,Village,38,1.0
-Cana,Salcete,Village,32,1.0
-Maulinguem,Sanguem,Village,38,1.0
-Curchorem Cacora,Quepem,Town,37,1.0
-Odar,Quepem,Village,37,1.0
-Adsulim,Salcete,Village,32,1.0
-Comproi,Sanguem,Village,38,0.15
-Comproi,Sanguem,Village,37,0.41
-Comproi,Sanguem,Village,39,0.44
-Patiem,Sanguem,Village,39,1.0
-Xic-Xelvona,Quepem,Village,37,1.0
-Navelim,Salcete,Town,33,1.0
-Cavorim,Salcete,Village,34,1.0
-Muguli,Sanguem,Village,39,1.0
-Dicarpale,Salcete,Village,35,1.0
-Xeldem,Quepem,Village,37,1.0
-Uguem,Sanguem,Village,39,1.0
-Cotombi,Quepem,Village,36,1.0
-Talaulim,Salcete,Village,33,1.0
-Dramapur,Salcete,Village,35,1.0
-Mulem,Salcete,Village,34,1.0
-Avedem,Quepem,Village,36,1.0
-Tudou,Sanguem,Village,39,1.0
-Varca,Salcete,Town,32,1.0
-Sanguem,Sanguem,Town,39,1.0
-Chaifi,Quepem,Village,36,1.0
-Potrem,Sanguem,Village,39,1.0
-Quepem,Quepem,Town,34,0.2
-Quepem,Quepem,Town,37,0.04
-Quepem,Quepem,Town,36,0.73
-Sarzora,Salcete,Village,35,1.0
-Sirlim,Salcete,Village,35,1.0
-Paroda,Salcete,Village,34,1.0
-Cotarli,Sanguem,Village,39,1.0
-Orlim,Salcete,Village,32,1.0
-Chinchinim,Salcete,Town,35,1.0
-Sirvoi,Quepem,Village,37,1.0
-Deussua,Salcete,Village,35,1.0
-Nagvem,Quepem,Village,39,1.0
-Xelpem,Sanguem,Village,39,1.0
-Bati,Sanguem,Village,39,1.0
-Ambaulim,Quepem,Village,34,1.0
-Cuncolim,Salcete,Town,34,1.0
-Salauli,Sanguem,Village,39,1.0
-Carmona,Salcete,Village,32,1.0
-Zanodem,Quepem,Village,39,1.0
-Cavelossim,Salcete,Village,32,1.0
-Molcarnem,Quepem,Village,39,1.0
-Porteem,Sanguem,Village,39,1.0
-Undorna,Quepem,Village,39,1.0
-Cumbari,Sanguem,Village,39,1.0
-Assolna,Salcete,Village,35,1.0
-Rivona,Sanguem,Village,39,1.0
-Molcopona,Quepem,Village,39,1.0
-Curdi,Sanguem,Village,39,1.0
-Adnem,Quepem,Village,36,1.0
-Viliena,Sanguem,Village,39,1.0
-Bali,Quepem,Village,34,1.0
-Ambelim,Salcete,Village,35,1.0
-Colomba,Sanguem,Village,39,1.0
-Velim,Salcete,Village,35,1.0
-Naiquinim,Sanguem,Village,39,1.0
-Cavorem,Quepem,Village,39,1.0
-Dongor,Sanguem,Village,39,1.0
-Fatorpa,Quepem,Village,36,1.0
-Tiloi,Quepem,Village,36,1.0
-Curpem,Sanguem,Village,39,1.0
-Quitol,Quepem,Village,36,1.0
-Sigonem,Sanguem,Village,39,1.0
-Bendordem,Quepem,Village,36,1.0
-Maina,Quepem,Village,39,1.0
-Morpila,Quepem,Village,36,1.0
-Naquerim,Quepem,Village,36,1.0
-Cordem,Quepem,Village,36,1.0
-Sulcorna,Quepem,Village,39,1.0
-Pirla,Quepem,Village,39,1.0
-Netorli,Sanguem,Village,39,1.0
-Cola,Canacona,Village,36,1.0
-Vichundrem,Sanguem,Village,39,1.0
-Padi,Quepem,Village,36,1.0
-Quedem,Quepem,Village,36,1.0
-Gocoldem,Quepem,Village,36,1.0
-Verlem,Sanguem,Village,39,1.0
-Quisconda,Quepem,Village,36,0.73
-Quisconda,Quepem,Village,40,0.27
-Cazur,Quepem,Village,39,1.0
-Corla,Quepem,Village,39,0.28
-Corla,Quepem,Village,36,0.44
-Corla,Quepem,Village,40,0.29
-Mangal,Quepem,Village,39,1.0
-Barcem,Quepem,Village,36,1.0
-Nundem,Sanguem,Village,39,1.0
-Gaodongrem,Canacona,Village,40,1.0
-Agonda,Canacona,Village,40,1.0
-Canacona,Canacona,Village,40,1.0
-Cotigao,Canacona,Village,40,1.0
-Canacona,Canacona,Town,40,1.0
-Poinguinim,Canacona,Village,40,1.0
-Loliem,Canacona,Village,40,1.0
+village_or_town,taluka,type,ac_no_2008,share,method
+Torxem,Pernem,Village,2,1.0,whole village
+Mopa,Pernem,Village,2,1.0,whole village
+Tamboxem,Pernem,Village,2,1.0,whole village
+Uguem,Pernem,Village,2,1.0,whole village
+Chandel,Pernem,Village,2,1.0,whole village
+Alorna,Pernem,Village,2,1.0,whole village
+Varconda,Pernem,Village,2,1.0,whole village
+Amberem,Pernem,Village,2,1.0,whole village
+Poroscodem,Pernem,Village,2,1.0,whole village
+Pernem(Rural),Pernem,Village,2,1.0,whole village
+Corgao,Pernem,Village,2,1.0,whole village
+Cansarvornem,Pernem,Village,2,1.0,whole village
+Casnem,Pernem,Village,2,1.0,whole village
+Tiracol,Pernem,Village,1,1.0,whole village
+Parcem,Pernem,Town,2,1.0,whole village
+Querim,Pernem,Village,1,1.0,whole village
+Paliem,Pernem,Village,1,1.0,whole village
+Ibrampur,Pernem,Village,2,1.0,whole village
+Ozorim,Pernem,Village,2,1.0,whole village
+Dargalim,Pernem,Village,2,1.0,whole village
+Mencurem,Bicholim,Village,3,1.0,whole village
+Salem,Bicholim,Village,3,1.0,whole village
+Virnora,Pernem,Village,1,1.0,whole village
+Arambol,Pernem,Village,1,1.0,whole village
+Dumacem,Bicholim,Village,3,1.0,whole village
+Tuem,Pernem,Village,1,1.0,whole village
+Mandrem,Pernem,Village,1,1.0,whole village
+Pernem,Pernem,Town,1,1.0,town split by 2008 seat outline
+Latambarcem,Bicholim,Village,3,1.0,whole village
+Pirna,Bardez,Village,4,1.0,whole village
+Nadora,Bardez,Village,4,1.0,whole village
+Surla,Satari,Village,18,1.0,whole village
+Revora,Bardez,Village,4,1.0,whole village
+Satrem,Satari,Village,19,1.0,whole village
+Adwalpale,Bicholim,Village,3,1.0,whole village
+Golauli,Satari,Village,18,1.0,whole village
+Colvale,Bardez,Town,4,1.0,whole village
+Tivim,Bardez,Village,4,1.0,whole village
+Camurlim,Bardez,Village,4,1.0,whole village
+Morgim,Pernem,Village,1,1.0,whole village
+Agarvado,Pernem,Village,1,1.0,whole village
+Choraundem,Satari,Village,18,1.0,whole village
+Ivrem-Curdo,Satari,Village,18,1.0,whole village
+Ivrem-Buzruco,Satari,Village,18,1.0,whole village
+Chopdem,Pernem,Village,1,1.0,whole village
+Quelaudem,Satari,Village,18,1.0,whole village
+Ponsuli,Satari,Village,18,1.0,whole village
+Oxel,Bardez,Village,6,1.0,whole village
+Anjunem,Satari,Village,18,1.0,whole village
+Sircaim,Bardez,Village,4,1.0,whole village
+Siolim,Bardez,Town,6,1.0,whole village
+Rivem,Satari,Village,18,1.0,whole village
+Moitem,Bardez,Village,4,1.0,corrected
+Assonora,Bardez,Village,4,1.0,whole village
+Siroli,Satari,Village,18,1.0,whole village
+Mulgao,Bicholim,Village,3,1.0,whole village
+Assagao,Bardez,Village,6,1.0,whole village
+Codal,Satari,Village,19,1.0,whole village
+Maulinguem North,Bicholim,Village,16,1.0,whole village
+Derodem,Satari,Village,19,1.0,whole village
+Mapusa,Bardez,Town,5,0.9,town split by 2008 seat outline
+Mapusa,Bardez,Town,10,0.05,town split by 2008 seat outline
+Gululem,Satari,Village,18,1.0,whole village
+Ravona,Satari,Village,18,1.0,whole village
+Gonteli,Satari,Village,18,1.0,whole village
+Ona,Bicholim,Village,16,1.0,whole village
+Dongurli,Satari,Village,18,1.0,whole village
+Bicholim,Bicholim,Town,3,0.85,town split by 2008 seat outline
+Bicholim,Bicholim,Town,16,0.15,town split by 2008 seat outline
+Marna,Bardez,Village,6,1.0,whole village
+Sirigao,Bicholim,Village,16,1.0,whole village
+Querim,Satari,Village,18,1.0,whole village
+Aldona,Bardez,Town,10,1.0,whole village
+Corjuem,Bardez,Village,10,1.0,whole village
+Curchirem,Bicholim,Village,16,1.0,whole village
+Maem,Bicholim,Village,16,1.0,whole village
+Poriem,Satari,Village,18,1.0,whole village
+Anjuna,Bardez,Village,6,1.0,whole village
+Pale,Satari,Village,18,1.0,whole village
+Moira,Bardez,Village,10,1.0,whole village
+Sigonem,Satari,Village,19,1.0,whole village
+Morlem,Satari,Village,18,1.0,whole village
+Sarvona,Bicholim,Village,16,1.0,whole village
+Vainguinim,Satari,Village,19,1.0,whole village
+Xelopo-Buzruco,Satari,Village,19,1.0,whole village
+Nachinola,Bardez,Village,10,1.0,whole village
+Zormen,Satari,Village,18,1.0,whole village
+Verla,Bardez,Village,6,1.0,whole village
+Bastora,Bardez,Village,10,1.0,whole village
+Ucassaim,Bardez,Village,10,1.0,whole village
+Maloli,Satari,Village,19,1.0,whole village
+Naneli,Satari,Village,18,1.0,whole village
+Canca,Bardez,Village,6,1.0,corrected
+Podocem,Satari,Village,18,1.0,whole village
+Nanorem,Satari,Village,19,1.0,whole village
+Punola,Bardez,Village,10,1.0,whole village
+Parra,Bardez,Village,8,1.0,whole village
+Carapur,Bicholim,Town,16,1.0,corrected
+Compordem,Satari,Village,18,1.0,whole village
+Saleli,Satari,Village,18,1.0,whole village
+Carambolim-Brama,Satari,Village,19,1.0,whole village
+Arpora,Bardez,Village,8,1.0,whole village
+Guirim,Bardez,Town,7,1.0,whole village
+Zarani,Satari,Village,19,1.0,whole village
+Paliem,Bardez,Village,10,1.0,whole village
+Pomburpa,Bardez,Village,10,1.0,whole village
+Olaulim,Bardez,Village,10,1.0,whole village
+Ponolem,Bardez,Village,10,1.0,whole village
+Calvim,Bardez,Village,10,1.0,whole village
+Socorro (Serula),Bardez,Town,9,1.0,whole village
+Onda,Satari,Village,18,1.0,whole village
+Calangute,Bardez,Town,8,1.0,whole village
+Edorem,Satari,Village,18,1.0,corrected
+Sanquelim,Bicholim,Town,17,0.87,town split by 2008 seat outline
+Sanquelim,Bicholim,Town,18,0.13,town split by 2008 seat outline
+Vainguinim,Bicholim,Village,16,1.0,whole village
+Ustem,Satari,Village,19,1.0,whole village
+Dabem,Satari,Village,18,1.0,whole village
+Nagargao,Satari,Village,19,1.0,whole village
+Piligao,Bicholim,Village,16,1.0,whole village
+Chorao,Tiswadi,Village,16,1.0,whole village
+Ambarim,Tiswadi,Village,16,1.0,whole village
+Naroa,Bicholim,Village,16,1.0,whole village
+Satorem,Satari,Village,19,1.0,whole village
+Codvol,Satari,Village,19,1.0,whole village
+Davem,Satari,Village,19,1.0,whole village
+Ambedem,Satari,Village,19,1.0,whole village
+Aturli,Bicholim,Village,16,1.0,whole village
+Pendral,Satari,Village,19,1.0,whole village
+Nagoa,Bardez,Village,8,1.0,corrected
+Caranzol,Satari,Village,19,1.0,whole village
+Sangolda,Bardez,Village,7,1.0,whole village
+Saligao,Bardez,Town,7,1.0,whole village
+Mauzi,Satari,Village,18,1.0,whole village
+Salvador do Mundo,Bardez,Village,9,1.0,whole village
+Buimpal,Satari,Village,18,1.0,whole village
+Sonal,Satari,Village,19,1.0,whole village
+Caraim,Tiswadi,Village,16,1.0,whole village
+Bombedem,Satari,Village,19,1.0,whole village
+Cudnem,Bicholim,Village,17,1.0,whole village
+Valpoi,Satari,Town,19,1.0,town split by 2008 seat outline
+Jua,Tiswadi,Village,15,1.0,whole village
+Cudcem,Satari,Village,19,1.0,whole village
+Capao,Tiswadi,Village,15,1.0,whole village
+Amone,Bicholim,Village,17,1.0,whole village
+Malar,Tiswadi,Village,15,1.0,whole village
+Cumarconda,Satari,Village,18,1.0,whole village
+Pissurlem,Satari,Village,18,1.0,whole village
+Naguem,Satari,Village,18,1.0,whole village
+Candola,Ponda,Village,20,1.0,whole village
+Pilerne,Bardez,Village,7,1.0,whole village
+Naroa,Tiswadi,Village,15,1.0,whole village
+Goltim,Tiswadi,Village,15,1.0,whole village
+Navelim,Tiswadi,Village,15,1.0,whole village
+Navelim,Bicholim,Village,17,1.0,whole village
+Sonus-Vonvoliem,Satari,Village,18,1.0,whole village
+Marra,Bardez,Village,7,1.0,whole village
+Sanvordem,Satari,Village,19,1.0,whole village
+Penha-de-Franca,Bardez,Town,9,1.0,whole village
+Candolim,Bardez,Town,8,1.0,whole village
+Velguem,Satari,Village,19,1.0,whole village
+Orgao,Ponda,Village,20,1.0,whole village
+Surla,Bicholim,Village,17,1.0,whole village
+Ansolem,Satari,Village,19,1.0,corrected
+Codiem,Satari,Village,18,1.0,whole village
+Ella,Tiswadi,Village,15,1.0,whole village
+Nerul,Bardez,Village,7,1.0,whole village
+Betqui,Ponda,Village,20,1.0,whole village
+Reis Magos,Bardez,Town,7,1.0,whole village
+Cumbarjua,Tiswadi,Village,15,1.0,whole village
+Gandaulim,Tiswadi,Village,15,1.0,whole village
+Carambolim-Buzruco,Satari,Village,19,1.0,whole village
+Advoi,Satari,Village,18,1.0,whole village
+Vaguriem,Satari,Village,18,1.0,whole village
+Codqui,Satari,Village,19,1.0,whole village
+Sanvorcem,Satari,Village,19,1.0,corrected
+Velguem,Bicholim,Village,17,1.0,whole village
+Chimbel,Tiswadi,Town,13,1.0,whole village
+Bambolim,Tiswadi,Town,13,1.0,whole village
+Corlim,Tiswadi,Village,15,1.0,whole village
+Tivrem,Ponda,Village,20,1.0,whole village
+Panaji,Tiswadi,Town,12,0.52,town split by 2008 seat outline
+Panaji,Tiswadi,Town,11,0.38,town split by 2008 seat outline
+Panaji,Tiswadi,Town,13,0.1,town split by 2008 seat outline
+Bainguinim,Tiswadi,Village,15,1.0,whole village
+Ponocem,Satari,Village,18,1.0,whole village
+Savoi-Verem,Ponda,Village,20,1.0,whole village
+Siranguli,Satari,Village,19,1.0,whole village
+Vantem,Satari,Village,18,1.0,whole village
+Xelopo-Curdo,Satari,Village,19,1.0,whole village
+Volvoi,Ponda,Village,20,1.0,whole village
+Birondem,Satari,Village,18,1.0,whole village
+Pale,Bicholim,Town,17,1.0,whole village
+Sirsodem,Satari,Village,19,1.0,whole village
+Carambolim,Tiswadi,Village,15,1.0,whole village
+Cotorem,Satari,Village,19,1.0,whole village
+Adcolna,Ponda,Village,20,1.0,whole village
+Padeli,Satari,Village,18,1.0,whole village
+Cotombi,Bicholim,Village,17,1.0,whole village
+Querim,Ponda,Village,20,1.0,whole village
+Surla,Sanguem,Village,38,1.0,whole village
+Talaulim,Tiswadi,Village,14,1.0,whole village
+Calapor,Tiswadi,Town,13,1.0,whole village
+Boma,Ponda,Village,20,1.0,whole village
+Damocem,Satari,Village,19,1.0,whole village
+Assodem,Satari,Village,19,1.0,whole village
+Goalim Moula,Tiswadi,Village,14,1.0,whole village
+Guleli,Satari,Village,19,1.0,whole village
+Cuncoliem,Ponda,Village,20,1.0,whole village
+Melauli,Satari,Village,19,1.0,whole village
+Conquirem,Satari,Village,19,1.0,whole village
+Vagurbem,Ponda,Village,20,1.0,whole village
+Govanem,Satari,Village,19,1.0,whole village
+Azossim,Tiswadi,Village,14,1.0,whole village
+Usgao,Ponda,Village,19,1.0,whole village
+Ambeli,Satari,Village,19,1.0,whole village
+Curca,Tiswadi,Village,14,1.0,whole village
+Gangem,Ponda,Village,19,1.0,whole village
+Cundaim,Ponda,Village,23,1.0,whole village
+Gancim,Tiswadi,Village,14,1.0,whole village
+Batim,Tiswadi,Village,14,1.0,whole village
+Mandur,Tiswadi,Village,14,1.0,whole village
+Malpona,Satari,Village,19,1.0,whole village
+Priol,Ponda,Village,20,1.0,whole village
+Candepar,Ponda,Village,21,1.0,whole village
+Neura-O-Grande,Tiswadi,Village,14,1.0,whole village
+Goa Velha,Tiswadi,Town,14,1.0,whole village
+Siridao,Tiswadi,Village,14,1.0,whole village
+Neura-O-Pequeno,Tiswadi,Village,14,1.0,whole village
+Aglote,Sanguem,Village,38,1.0,whole village
+Velinga,Ponda,Village,20,1.0,whole village
+Marcaim,Ponda,Village,23,1.0,whole village
+Darbandora,Sanguem,Village,38,1.0,whole village
+Mercurim,Tiswadi,Village,14,1.0,whole village
+Piliem,Sanguem,Village,38,1.0,whole village
+Curti,Ponda,Town,21,1.0,whole village
+Bandora,Ponda,Town,23,1.0,whole village
+Sancordem,Sanguem,Village,38,1.0,whole village
+Molem,Sanguem,Village,38,1.0,whole village
+Ponda,Ponda,Town,21,0.97,town split by 2008 seat outline
+Chicalim,Mormugao,Town,26,1.0,corrected
+Cortalim,Mormugao,Village,27,1.0,whole village
+Mormugao,Mormugao,Town,25,0.5,town split by 2008 seat outline
+Mormugao,Mormugao,Town,26,0.28,town split by 2008 seat outline
+Mormugao,Mormugao,Town,24,0.22,town split by 2008 seat outline
+Codar,Ponda,Village,22,1.0,whole village
+Betora,Ponda,Village,22,1.0,whole village
+Quelossim,Mormugao,Village,27,1.0,whole village
+Sancoale,Mormugao,Town,27,1.0,whole village
+Sao Jacinto Island,Mormugao,Village,26,1.0,whole village
+Queula,Ponda,Town,23,1.0,whole village
+Dabolim,Mormugao,Village,26,1.0,whole village
+Durbhat,Ponda,Village,23,1.0,whole village
+Telaulim,Ponda,Village,23,1.0,whole village
+Nirancal,Ponda,Village,22,1.0,whole village
+Caranzol,Sanguem,Village,38,1.0,whole village
+Issorcim,Mormugao,Village,27,1.0,whole village
+Vadi,Ponda,Village,23,1.0,corrected
+Sangod,Sanguem,Village,38,1.0,whole village
+Borim,Ponda,Village,22,1.0,whole village
+Chicolna,Mormugao,Village,26,1.0,whole village
+Loutulim,Salcete,Village,28,1.0,whole village
+Colem,Sanguem,Village,38,1.0,whole village
+Nagoa,Salcete,Village,28,1.0,whole village
+Pale,Mormugao,Village,27,1.0,whole village
+Cuelim,Mormugao,Village,27,1.0,whole village
+Verna,Salcete,Village,28,1.0,whole village
+Codli,Sanguem,Village,38,1.0,whole village
+Velsao,Mormugao,Village,27,1.0,whole village
+Siroda,Ponda,Village,22,1.0,whole village
+Conxem,Ponda,Village,22,1.0,whole village
+Sigao,Sanguem,Village,38,1.0,whole village
+Sao jorge Island,Mormugao,Village,25,1.0,whole village
+Cansaulim,Mormugao,Village,27,1.0,whole village
+Arossim,Mormugao,Village,27,1.0,whole village
+Calem,Sanguem,Village,38,1.0,whole village
+Cormonem,Sanguem,Village,38,1.0,whole village
+Sonauli,Sanguem,Village,38,1.0,whole village
+Camurlim,Salcete,Village,29,1.0,whole village
+Utorda,Salcete,Village,28,1.0,whole village
+Camarconda,Sanguem,Village,38,1.0,whole village
+Nuvem,Salcete,Village,28,1.0,whole village
+Rachol,Salcete,Village,29,1.0,whole village
+Raia,Salcete,Village,29,1.0,whole village
+Majorda,Salcete,Village,28,1.0,whole village
+Ponchavadi,Ponda,Village,22,1.0,whole village
+Bandoli,Sanguem,Village,38,1.0,whole village
+Calata,Salcete,Village,28,1.0,whole village
+Boma,Sanguem,Village,38,1.0,whole village
+Santona,Sanguem,Village,38,1.0,whole village
+Betalbatim,Salcete,Village,28,1.0,whole village
+Gonsua,Salcete,Village,28,1.0,whole village
+Moissal,Sanguem,Village,38,1.0,whole village
+Curtorim,Salcete,Village,29,1.0,whole village
+Duncolim,Salcete,Village,32,1.0,whole village
+Margao,Salcete,Town,31,0.51,town split by 2008 seat outline
+Margao,Salcete,Town,30,0.38,town split by 2008 seat outline
+Margao,Salcete,Town,33,0.08,town split by 2008 seat outline
+Oxel,Sanguem,Village,39,1.0,corrected
+Macasana,Salcete,Village,34,1.0,whole village
+Rumbrem,Sanguem,Village,38,1.0,whole village
+Seraulim,Salcete,Village,32,1.0,whole village
+Colva,Salcete,Village,32,1.0,whole village
+Gandaulim,Salcete,Village,32,1.0,whole village
+Dongurli,Sanguem,Village,39,1.0,corrected
+Sernabatim,Salcete,Village,32,1.0,whole village
+Antoriem,Sanguem,Village,38,1.0,whole village
+Dudal,Sanguem,Village,38,1.0,whole village
+Sanvordem,Sanguem,Town,38,1.0,whole village
+Aquem,Salcete,Town,33,1.0,whole village
+Guirdolim,Salcete,Village,34,1.0,whole village
+Davorlim,Salcete,Town,33,1.0,whole village
+Benaulim,Salcete,Town,32,1.0,whole village
+Sao Jose-de-Areal,Salcete,Town,35,1.0,whole village
+Chandor,Salcete,Village,34,1.0,whole village
+Vanelim,Salcete,Village,32,1.0,whole village
+Xelvona,Quepem,Village,37,1.0,whole village
+Assolda,Quepem,Village,37,1.0,whole village
+Costi,Sanguem,Village,38,1.0,whole village
+Coranginim,Sanguem,Village,38,1.0,whole village
+Cana,Salcete,Village,32,1.0,whole village
+Maulinguem,Sanguem,Village,38,1.0,whole village
+Curchorem Cacora,Quepem,Town,37,0.97,town split by 2008 seat outline
+Odar,Quepem,Village,37,1.0,whole village
+Adsulim,Salcete,Village,32,1.0,whole village
+Comproi,Sanguem,Village,38,1.0,corrected
+Patiem,Sanguem,Village,39,1.0,whole village
+Xic-Xelvona,Quepem,Village,37,1.0,whole village
+Navelim,Salcete,Town,33,1.0,whole village
+Cavorim,Salcete,Village,34,1.0,whole village
+Muguli,Sanguem,Village,39,1.0,whole village
+Dicarpale,Salcete,Village,35,1.0,whole village
+Xeldem,Quepem,Village,37,1.0,whole village
+Uguem,Sanguem,Village,39,1.0,whole village
+Cotombi,Quepem,Village,36,1.0,whole village
+Talaulim,Salcete,Village,33,1.0,whole village
+Dramapur,Salcete,Village,35,1.0,whole village
+Mulem,Salcete,Village,34,1.0,whole village
+Avedem,Quepem,Village,36,1.0,whole village
+Tudou,Sanguem,Village,39,1.0,whole village
+Varca,Salcete,Town,32,1.0,whole village
+Sanguem,Sanguem,Town,39,1.0,town split by 2008 seat outline
+Chaifi,Quepem,Village,36,1.0,whole village
+Potrem,Sanguem,Village,39,1.0,whole village
+Quepem,Quepem,Town,36,0.73,town split by 2008 seat outline
+Quepem,Quepem,Town,34,0.2,town split by 2008 seat outline
+Quepem,Quepem,Town,37,0.04,town split by 2008 seat outline
+Sarzora,Salcete,Village,35,1.0,whole village
+Sirlim,Salcete,Village,35,1.0,whole village
+Paroda,Salcete,Village,34,1.0,whole village
+Cotarli,Sanguem,Village,39,1.0,whole village
+Orlim,Salcete,Village,32,1.0,whole village
+Chinchinim,Salcete,Town,35,1.0,whole village
+Sirvoi,Quepem,Village,36,1.0,corrected
+Deussua,Salcete,Village,35,1.0,whole village
+Nagvem,Quepem,Village,39,1.0,whole village
+Xelpem,Sanguem,Village,39,1.0,whole village
+Bati,Sanguem,Village,39,1.0,whole village
+Ambaulim,Quepem,Village,34,1.0,whole village
+Cuncolim,Salcete,Town,34,0.85,town split by 2008 seat outline
+Cuncolim,Salcete,Town,35,0.12,town split by 2008 seat outline
+Salauli,Sanguem,Village,39,1.0,whole village
+Carmona,Salcete,Village,32,1.0,whole village
+Zanodem,Quepem,Village,39,1.0,whole village
+Cavelossim,Salcete,Village,32,1.0,whole village
+Molcarnem,Quepem,Village,39,1.0,whole village
+Porteem,Sanguem,Village,39,1.0,whole village
+Undorna,Quepem,Village,39,1.0,whole village
+Cumbari,Sanguem,Village,39,1.0,whole village
+Assolna,Salcete,Village,35,1.0,whole village
+Rivona,Sanguem,Village,39,1.0,whole village
+Molcopona,Quepem,Village,39,1.0,whole village
+Curdi,Sanguem,Village,39,1.0,whole village
+Adnem,Quepem,Village,36,1.0,whole village
+Viliena,Sanguem,Village,39,1.0,whole village
+Bali,Quepem,Village,34,1.0,whole village
+Ambelim,Salcete,Village,35,1.0,whole village
+Colomba,Sanguem,Village,39,1.0,whole village
+Velim,Salcete,Village,35,1.0,whole village
+Naiquinim,Sanguem,Village,39,1.0,whole village
+Cavorem,Quepem,Village,39,1.0,whole village
+Dongor,Sanguem,Village,39,1.0,whole village
+Fatorpa,Quepem,Village,36,1.0,whole village
+Tiloi,Quepem,Village,36,1.0,whole village
+Curpem,Sanguem,Village,39,1.0,whole village
+Quitol,Quepem,Village,36,1.0,whole village
+Sigonem,Sanguem,Village,39,1.0,whole village
+Bendordem,Quepem,Village,36,1.0,whole village
+Maina,Quepem,Village,39,1.0,whole village
+Morpila,Quepem,Village,36,1.0,whole village
+Naquerim,Quepem,Village,36,1.0,whole village
+Cordem,Quepem,Village,36,1.0,whole village
+Sulcorna,Quepem,Village,39,1.0,whole village
+Pirla,Quepem,Village,39,1.0,whole village
+Netorli,Sanguem,Village,39,1.0,whole village
+Cola,Canacona,Village,36,1.0,whole village
+Vichundrem,Sanguem,Village,39,1.0,whole village
+Padi,Quepem,Village,36,1.0,whole village
+Quedem,Quepem,Village,36,1.0,whole village
+Gocoldem,Quepem,Village,36,1.0,whole village
+Verlem,Sanguem,Village,39,1.0,whole village
+Quisconda,Quepem,Village,36,1.0,whole village
+Cazur,Quepem,Village,39,1.0,whole village
+Corla,Quepem,Village,39,1.0,corrected
+Mangal,Quepem,Village,39,1.0,whole village
+Barcem,Quepem,Village,36,1.0,whole village
+Nundem,Sanguem,Village,39,1.0,whole village
+Gaodongrem,Canacona,Village,40,1.0,whole village
+Agonda,Canacona,Village,40,1.0,whole village
+Canacona,Canacona,Village,40,1.0,whole village
+Cotigao,Canacona,Village,40,1.0,whole village
+Canacona,Canacona,Town,40,1.0,town split by 2008 seat outline
+Poinguinim,Canacona,Village,40,1.0,whole village
+Loliem,Canacona,Village,40,1.0,whole village

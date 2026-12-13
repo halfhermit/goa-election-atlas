@@ -287,7 +287,7 @@ footer a{color:#fff}
   </div>
   <div class="card" id="gdet" aria-live="polite"></div>
  </div>
- <p class="note">Boundaries: DataMeet assembly constituency outlines (from ECI polling station maps) refined with DataMeet's Census 2011 village and town boundaries, so most seat edges follow real village lines. Where a village or town is split between seats, the edge is approximate. Area figures are computed from these shapes. Demographic rates are taluka averages (Census 2011).</p>
+ <p class="note">Boundaries are built from Census 2011 village and town outlines (DataMeet). Each village sits whole in one seat, as in the 2008 Delimitation Order. Village-to-seat matches were checked against published village lists for each seat (Assembly factbooks built on the Delimitation Order and Census 2011), and 14 villages were corrected. The 14 statutory towns, such as Panaji, Margao and Mapusa, are split by ward between seats; ward maps are not public, so those town edges follow the coarser 2008 seat outlines and are approximate. Area figures are computed from these shapes. Demographic rates are taluka averages (Census 2011).</p>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -648,7 +648,7 @@ function gdet(){const no=gsel,a=acInfo(no),t=D.T.find(x=>x.name===a.taluka),g=GE
  <p style="margin:12px 0 4px;font-weight:600">Recent results</p><div class="hist">${res}</div>
  <p style="margin:12px 0 4px;font-weight:600">In the 60-seat model</p><p style="margin:0">${ns.map(s=>`${esc(s.name)}${s.res!=='GEN'?' ('+s.res+')':''}`).join(', ')}</p>
  <p class="note" style="margin-top:10px">* ${esc(a.taluka)} taluka rate, Census 2011. Population is estimated from the seat's share of its taluka's 2022 electors. † District total, MoSPI Economic Census 2013-14. ‡ Whole state, MoSPI PLFS 2025 (age 15+ and 15-29).</p>
- <p style="margin:14px 0 2px;font-weight:600">Villages and towns in this seat (${(V40[no]||[]).length})</p>${vchips(V40[no]||[],'a',gvs,v=>(v.a.find(x=>x[0]===no)||[0,0])[1])}<p class="note" style="margin-top:6px">Towns in bold. * Only part of it falls in this seat. Tap a name to find it on the map. Matched from Census 2011 village maps to the 2008 seat outlines, so villages on a seat edge may be off.</p>`;
+ <p style="margin:14px 0 2px;font-weight:600">Villages and towns in this seat (${(V40[no]||[]).length})</p>${vchips(V40[no]||[],'a',gvs,v=>(v.a.find(x=>x[0]===no)||[0,0])[1])}<p class="note" style="margin-top:6px">Towns in bold. * Only part of it falls in this seat. Tap a name to find it on the map. Checked against published village lists for each seat. Big towns are split by ward, so their share is approximate.</p>`;
  $('gdet').insertAdjacentHTML('afterbegin',vbox(gvs))}
 $('gdet').addEventListener('click',e=>{const b=e.target.closest('.vchips button');if(!b)return;gvs=+b.dataset.v;gdraw();gdet()});
 function gpick(no,zoom){gsel=no;$('gs').value=no;if(zoom){const g=GEO.acs.find(x=>x.no===no);const w=Math.max(240,Math.sqrt(g.km2)*90);VB=[g.cx-w/2,g.cy-w/2*GEO.H/GEO.W*0.75,w,w*GEO.H/GEO.W*0.75]}gdraw();gdet()}
