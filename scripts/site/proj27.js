@@ -52,7 +52,7 @@ function det(){const j=P.seats.findIndex(s=>s.no===sel),s=P.seats[j],w=R.win[j],
  <p style="margin:12px 0 4px;font-weight:600">2022 Assembly, top candidates</p><div class="kv">${c22}</div>
  <p style="margin:12px 0 4px;font-weight:600">2024 Lok Sabha in this seat</p><div class="kv"><span>BJP</span><span>${s.ls.BJP.toFixed(1)}%</span><span>Congress</span><span>${s.ls.INC.toFixed(1)}%</span><span>Others</span><span>${s.ls.OTH.toFixed(1)}%</span></div>
  ${bs.mv?`<p class="note">${esc(s.w22)} won in 2022 for ${esc(s.p22)} and is now with ${esc(s.party)}. The model moves ${pctx(bs.mv)} of the vote with them.</p>`:''}
- ${s.party==='VACANT'?'<p class="note">The seat is vacant: the by-election was cancelled.</p>':''}`}
+ ${s.party==='VACANT'?'<p class="note">The seat is vacant and no by-election will be held before the 2027 polls.</p>':''}`}
 function init(){
 for(const [k] of CTL)$('pj_'+k).oninput=e=>{S[k]=+e.target.value;render()};
 $('pjReset').onclick=()=>{S={...DEF};for(const [k] of CTL)$('pj_'+k).value=S[k];render()};
