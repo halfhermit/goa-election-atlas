@@ -1,11 +1,11 @@
 # Goa Assembly election atlas
 
-An interactive public website on Goa Legislative Assembly elections from 1963 to 2022, plus a modelled 60-seat delimitation map based on Census 2011.
+An interactive public website on the 2027 Goa Assembly election and every Assembly election since 1963.
 
 Created by **Ajay Manerkar**.
 
 ## What's in the site
-- **60-seat model**: a boundary map of 60 projected seats (6 ST, 1 SC) drawn from Census 2011 village boundaries. This is a model, not an official map.
+- **Home**: countdown, a clickable map of the 40 seats, upcoming dates, latest news, the closest seats, alliances, survey issues and turnout. Built from `data/tracker.json`, so the daily update refreshes it.
 - **Today's 40 seats**: a clickable map of the 2008 constituencies with demographics and recent results.
 - **Results 1963–2022**: party tallies, vote shares and seat-by-seat winners for all 14 elections.
 - **Seat lookup** and **taluka demographics** (Census 2011).
@@ -13,6 +13,7 @@ Created by **Ajay Manerkar**.
 - **2027 tracker**: sitting MLAs, alliances, key dates, candidate news with sources, and moderated reader tips.
 - **2027 projection** (unofficial model): 2022 seat results regrouped into 2027 alliances, party-switching MLAs, a blend with the 2024 Lok Sabha segment results, and 2,000 random-swing simulations. Sliders let readers change the assumptions.
 - **Booth results**: polling-station results from the Form 20 sheets (CEO Goa), read by OCR and checked row by row. Seats are added as they pass the checks.
+- **60-seat model**: a boundary map of 60 projected seats (6 ST, 1 SC) drawn from Census 2011 village boundaries. This is a model, not an official map.
 
 ## Deploy
 `index.html` is a single self-contained static page. On Vercel, import this repository with framework preset "Other". No build command is needed and the output directory is the root.
